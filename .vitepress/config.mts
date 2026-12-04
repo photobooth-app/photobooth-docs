@@ -52,7 +52,7 @@ export default defineConfig({
         logo: "/assets/logo-notext-blue-transparent.png",
         search: { provider: "local" },
         nav: [
-            { text: "Introduction", link: "/introduction" },
+            { text: "Introduction", link: "/introduction/" },
 
             { text: "Setup", link: "/setup/" },
 
@@ -74,7 +74,7 @@ export default defineConfig({
 
         sidebar: {
             "/introduction/": [
-                { text: "Introduction", link: "/introduction" },
+                { text: "Introduction", link: "/introduction/" },
                 { text: "Feature Comparison", link: "/introduction/features" },
                 { text: "Projects", link: "/introduction/projects" },
                 { text: "Screenshots", link: "/introduction/screenshots" },

@@ -13,7 +13,7 @@ hero:
     actions:
         - theme: brand
           text: Find out more
-          link: ./introduction
+          link: ./introduction/
         # - theme: alt
         #   text: Installation
         #   link: ./setup/installation
@@ -28,7 +28,7 @@ features:
     - icon: 😎
       title: Create 3d Wigglegrams
       details: Create stunning 3d wigglegrams using a multicamera array! Available since v8.5.
-      link: /wigglegramcamera
+      link: /wigglegramcamera/
     - icon: 📸
       title: All camera types supported
       details: Use your DSLR, webcamera or Raspberry Pi Camera with the photobooth-app. You can even use 2 cameras at the same time, one for liveview, one for stills.
