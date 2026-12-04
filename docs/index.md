@@ -2,6 +2,12 @@
 title: "Photobooth-App"
 lightbox: false
 aside: false
+head:
+    - - link
+      - rel: preload
+        as: image
+        href: /assets/logo-text-blue-transparent.png
+        fetchpriority: high
 
 layout: home
 hero:

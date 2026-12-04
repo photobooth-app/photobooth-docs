@@ -49,7 +49,7 @@ export default defineConfig({
     // ignoreDeadLinks: true,
     themeConfig: {
         // https://vitepress.dev/reference/default-theme-config
-        logo: "/assets/logo-notext-blue-transparent.png",
+        logo: { src: "/assets/logo-notext-blue-transparent.png", width: 24, height: 24 },
         search: { provider: "local" },
         nav: [
             { text: "Introduction", link: "/introduction/" },
