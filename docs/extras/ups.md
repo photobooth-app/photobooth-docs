@@ -55,4 +55,4 @@ dtoverlay=i2c-rtc,ds1307
 
 :::
 
-In current bookworm system this should be all whats needed. Earlier OS versions might need more tweaking, follow the [Geekworm Wiki for more details](https://wiki.geekworm.com/How_to_enable_RTC).
+In current Raspberry Pi OS (Trixie, Bookworm) this should be all whats needed. Earlier OS versions might need more tweaking, follow the [Geekworm Wiki for more details](https://wiki.geekworm.com/How_to_enable_RTC).

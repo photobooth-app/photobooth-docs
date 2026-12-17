@@ -87,7 +87,7 @@ pipx install --force --system-site-packages git+https://github.com/photobooth-ap
 Or to install a specific version using pipx:
 
 ```sh
-pipx inject photobooth-app photobooth-app==2.0.7
+pipx install --force --system-site-packages photobooth-app==9.2.1
 ```
 
 Or activate local venv before update if installed in venv

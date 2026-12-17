@@ -14,13 +14,17 @@ Let's go...
 
 ## Prerequisites
 
-- [Python](https://www.python.org/) 3.10 or later.
-- System: Raspberry Pi 4 or 5 recommended with latest 64bit OS. Also, more performant hardware is fine using a generic Debian/Windows. Raspberry Pi 3 could work but might be slow.
+- [Python](https://www.python.org/) 3.11 or later. Raspberry Pi OS Trixie (Python 3.13) and Bookworm (Python 3.11) meet this requirement. Older distributions like Ubuntu 22.04 ship Python 3.10 and need a newer Python installed first.
+- System: Raspberry Pi 4 or 5 recommended with latest 64bit OS (Raspberry Pi OS Trixie). Also, more performant hardware is fine using a generic Debian/Ubuntu or Windows. Raspberry Pi 3 could work but might be slow.
 - Screen: A touchscreen is highly recommended. Recommended minimum resolution is 1024x600.
 - Camera. You can use one or two cameras. Using two cameras allows to dedicate one camera to stills and one to livepreview/videos. Supported cameras:
     - DSLR via [gphoto2](http://www.gphoto.org/proj/libgphoto2/support.php) on Linux
     - Raspberry Pi [camera modules](https://www.raspberrypi.com/documentation/accessories/camera.html) via [picamera2](https://github.com/raspberrypi/picamera2).
     - USB-webcameras via [linuxpy](https://github.com/tiagocoutinho/linuxpy) or PyAV/ffmpeg.
+    - Wi-Fi enabled Olympus/OM System cameras via [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) on Linux.
+    - A multicamera array to capture [3d wigglegrams](../wigglegramcamera/index.md).
+
+  See the [camera setup](./configuration/camera_setup.md) for all backends and platforms.
 
 ## Raspberry Pi OS Trixie
 
@@ -44,6 +48,7 @@ Customize for debian/ubuntu. Picamera2 is only available for Raspberry Pi.
 sudo apt -y install ffmpeg libturbojpeg0 libgl1 libgphoto2-dev fonts-noto-color-emoji
 sudo apt -y install libexif12 libgphoto2-6t64 libgphoto2-port12t64 libltdl7
 sudo apt -y install python3-dev
+sudo apt -y install chromium
 ```
 
 #### Tweak system settings
@@ -236,6 +241,11 @@ until curl -s http://localhost:8000 >/dev/null; do sleep 1; done; chromium --kio
 
 There is no dedicated installation guide.
 It should work similar to a Raspberry Pi installation, so please use the Pi installation method as reference.
+
+## macOS
+
+macOS is not officially supported, but the automated tests run on macOS. DSLRs via gphoto2 and webcams via PyAV are available as camera backends.
+There is no dedicated installation guide. Install Python 3.11 or later, [pipx](https://pipx.pypa.io/) and the system dependencies `ffmpeg`, `libgphoto2` and `jpeg-turbo` (for example using [Homebrew](https://brew.sh/)), then install the app using pipx as described for the Raspberry Pi.
 
 ## Windows
 

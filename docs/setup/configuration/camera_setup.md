@@ -9,6 +9,8 @@ The photobooth-app supports many cameras types utilizing different backends:
 | DSLR                        | `digicamcontrol` (deprecated, digicamcontrol unmaintained) | Windows             |
 | USB Webcams                 | `pyav`                                                     | Windows, Linux, Mac |
 | USB Webcams                 | `v4l2`                                                     | Linux               |
+| Olympus/OM System Wi-Fi     | `olympus`                                                  | Linux, Windows |
+| Wigglegram camera array     | `wigglecam`                                                | Windows, Linux, Mac |
 
 Multiple backends can be used simultaneously. For example, the first backend is used for high quality still images,
 the second backend is used to stream video preview only.
@@ -155,6 +157,27 @@ Now finish setup:
 - Set the backend to WebcamV4l
 - Set the camera identifier, there should be a dropdown to choose from
 - Change the resolution to a supported resolution
+
+## Olympus Wi-Fi
+
+Wi-Fi enabled Olympus (OM System) cameras are supported using the [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) library (since v9.1).
+The camera's live view is used as preview and stills are downloaded from the camera via Wi-Fi after capture.
+Check the [olympus-wifi documentation](https://olympus-wifi.readthedocs.io) for cameras known to work.
+
+The camera acts as its own Wi-Fi access point. Connect the photobooth computer to the camera's Wi-Fi network.
+On a Raspberry Pi the built-in Wi-Fi adapter is then used for the camera connection, so consider a second adapter or ethernet if the photobooth needs network access in addition.
+
+Now finish setup:
+
+- Set the backend to Olympus
+- Set the device IP of the camera. The default `192.168.0.10` is the address Olympus cameras usually use.
+- The live view is streamed via RTP/UDP to the local port `40000` by default. Allow the port in a firewall if one is active.
+- Increase the download timeout if transferring large images via Wi-Fi is slow.
+
+## Wigglecam
+
+The wigglecam backend connects to an array of camera nodes to capture [3d wigglegrams](../../wigglegramcamera/index.md).
+The setup is described in detail in the [wigglegram camera chapter](../../wigglegramcamera/setup-photobooth.md).
 
 ## Digicamcontrol
 

@@ -86,9 +86,15 @@ When using the background removal step, the removed background is empty and tran
 
 Images captured can be overlaid by a frame. For this step you provide a PNG with transparent area. The captured image will be mounted to the frame covering the transparent area while keeping the aspect ratio. The transparent area is automatically detected by the app. If the aspect ratio of the captured image and the transparent area are very different, large parts of the captured image are cropped.
 
-### Texts
+### Text and Image Elements
 
-Texts that are overlaid the finished image. Use it to easily individualize the images without having to create a new background images where a picture would get inserted to. Custom fonts are supported.
+Texts and images like logos or smileys that are overlaid on the finished image. Use it to easily individualize the images without having to create a new background image where a picture would get inserted to.
+Elements are drawn in list order, later elements on top. Each element is placed by the pixel position of its top-left corner and can be rotated around its center.
+
+- **Text**: Custom fonts and colors are supported. Use `{date}` and `{time}` in the text to add dynamic content.
+- **Image**: Select an image from `userdata`, transparent PNGs are supported. The image is fit into the given width/height keeping its aspect ratio. The opacity can be adjusted.
+
+Since v9.2 images can be placed in addition to texts. Text settings from previous versions are migrated automatically.
 
 ### Watermark
 
