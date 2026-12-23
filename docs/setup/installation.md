@@ -24,7 +24,7 @@ Let's go...
     - Wi-Fi enabled Olympus/OM System cameras via [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) on Linux.
     - A multicamera array to capture [3d wigglegrams](../wigglegramcamera/index.md).
 
-  See the [camera setup](./configuration/camera_setup.md) for all backends and platforms.
+    See the [camera setup](./configuration/camera_setup.md) for all backends and platforms.
 
 ## Raspberry Pi OS Trixie
 

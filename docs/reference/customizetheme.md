@@ -113,9 +113,7 @@ If you want to add a custom frame with transparency above the livestream, apply 
     pointer-events: none; /* frame is no target, allow interaction with other elements */
     z-index: 1; /* ensure frame is above stream */
     opacity: 1; /* optional transparency for frame */
-    transform: scaleX(
-        -1
-    ); /* flip horizontal if mirror effect is enabled this is needed */
+    transform: scaleX(-1); /* flip horizontal if mirror effect is enabled this is needed */
 }
 ```
 

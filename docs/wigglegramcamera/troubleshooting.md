@@ -1,4 +1,3 @@
-
 # Troubleshooting
 
 ## Test the communication

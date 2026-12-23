@@ -29,17 +29,18 @@ See an example using the 4x4 led matrix module:
 ### Wiring
 
 The ring light needs 5V, GND and a signal line to control the colors.
+
 ::: tip Use IO lines not connected internally
 On the [D1 mini board](https://www.wemos.cc/en/latest/d1/d1_mini_lite.html#pin), the GPIO2 labelled D4 is closest to 5V/GND so it would be convenient to use. But it is connected to a builtin led. Since the LED is not needed, and might shine through the 3d printed case, it is recommended to use a different IO.
 :::
 
 <figure>
-  <img src="../assets/wled/photo-wled-ringlight.jpg">
+  <img alt="WLED ring light for the photobooth-app" src="../assets/wled/photo-wled-ringlight.jpg">
   <figcaption>Photo of the setup using a WS2812 ringlight: The ESP is connected via USB to power the device and communicate with the app. The ringlight is mounted around the camera lens in the 3d printed box.</figcaption>
 </figure>
 
 <figure>
-  <img src="../assets/wled/photo-wled-4x4-matrix.jpg">
+  <img alt="WLED 4x4 matrix for the photobooth-app" src="../assets/wled/photo-wled-4x4-matrix.jpg">
   <figcaption>Example setup using a WS2812 4x4 matrix: The LED/ESP (here a ESP32) works same as the ringlight, just has a different shape and allows for other animations, like illuminate half of the matrix to display an arrow.</figcaption>
 </figure>
 

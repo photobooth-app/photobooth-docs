@@ -64,7 +64,7 @@ To disable the monitoring services, execute following commands:
 
 ```sh
 systemctl --user stop gvfs-gphoto2-volume-monitor
-systemctl --user disable gvfs-gphoto2-volume-monitor 
+systemctl --user disable gvfs-gphoto2-volume-monitor
 systemctl --user mask gvfs-gphoto2-volume-monitor.service
 
 # after a reboot, the gvfs-gphoto2-volume-monitor will be enabled automatically again :(
@@ -139,6 +139,7 @@ iw dev wlan0 set power_save off
 :::
 
 Check if power management is off by checking the output of the following command:
+
 ```bash
 iwconfig wlan0
 ```

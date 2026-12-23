@@ -1,4 +1,6 @@
 {
-    "prettier.tabWidth": 4,
-    "editor.formatOnSave": true
+    "[markdown]": {
+        "editor.defaultFormatter": "oxc.oxc-vscode",
+        "editor.formatOnSave": true
+    }
 }

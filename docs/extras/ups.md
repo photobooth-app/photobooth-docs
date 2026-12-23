@@ -10,9 +10,9 @@ Following is a recommendation how to implement a UPS. The features of the refere
 
 ## Reference setup
 
-| UPS | Pi supported | Auto power on | Auto shutdown | Cut power | Notes |
-| --- | - | ---- | ---- | ---- | -- |
-| Geekworm X728 | Pi 3,4,5 | ✅ | ✅ | ✅ | - |
+| UPS           | Pi supported | Auto power on | Auto shutdown | Cut power | Notes |
+| ------------- | ------------ | ------------- | ------------- | --------- | ----- |
+| Geekworm X728 | Pi 3,4,5     | ✅            | ✅            | ✅        | -     |
 
 You tested another setup? [Please tell us all the details so we can add the solution here!](https://github.com/photobooth-app/photobooth-app/discussions)
 

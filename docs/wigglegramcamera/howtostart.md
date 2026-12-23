@@ -5,7 +5,7 @@
 The build is described on the subsections here. Following is a helpful collection of links and hints, what to consider before starting.
 
 1. You need the [photobooth-app](https://github.com/photobooth-app/photobooth-app) v8.5 or later installed.
-  The photobooth-app is the frontend to the user when creating wigglegrams. Follow the [installation](../setup/installation.md) or [upgrade](../setup/update.md) guide install the app.
+   The photobooth-app is the frontend to the user when creating wigglegrams. Follow the [installation](../setup/installation.md) or [upgrade](../setup/update.md) guide install the app.
 2. Build the Camera Array
     1. [Build the camera nodes](./build.md). The main components is a Pi Zero 2 and the camera module.
     2. [Build a 3d printed camera array](https://github.com/photobooth-app/photobooth-3d). You may go for the reference design or create your own solution to build the array.

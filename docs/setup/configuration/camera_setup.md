@@ -9,7 +9,7 @@ The photobooth-app supports many cameras types utilizing different backends:
 | DSLR                        | `digicamcontrol` (deprecated, digicamcontrol unmaintained) | Windows             |
 | USB Webcams                 | `pyav`                                                     | Windows, Linux, Mac |
 | USB Webcams                 | `v4l2`                                                     | Linux               |
-| Olympus/OM System Wi-Fi     | `olympus`                                                  | Linux, Windows |
+| Olympus/OM System Wi-Fi     | `olympus`                                                  | Linux, Windows      |
 | Wigglegram camera array     | `wigglecam`                                                | Windows, Linux, Mac |
 
 Multiple backends can be used simultaneously. For example, the first backend is used for high quality still images,

@@ -63,7 +63,7 @@ git clone https://github.com/photobooth-app/ansible.git
 ```
 
 ```sh
-ansible-playbook playbooks/install_nodes.yaml -i inventories/hosts.ini 
+ansible-playbook playbooks/install_nodes.yaml -i inventories/hosts.ini
 ```
 
 If, for any reason you just want to run the playbook on one host instead all the ones listed in hosts.ini, just add the --limit parameter:
@@ -71,7 +71,6 @@ If, for any reason you just want to run the playbook on one host instead all the
 ```sh
 ansible-playbook playbooks/install_nodes.yaml -i inventories/hosts.ini --limit wiggle0
 ```
-
 
 ### Advanced Configuration
 

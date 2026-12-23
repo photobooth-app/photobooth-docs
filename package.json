@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "oxfmt": "^0.84.0",
     "vitepress": "^2.0.0-alpha.19",
     "vitepress-plugin-lightbox": "^1.0.3"
   },
