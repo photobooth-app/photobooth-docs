@@ -1,4 +1,4 @@
-# Actions and Trigger
+# Actions and Triggers
 
 The photobooth-app offers different modes to capture:
 
@@ -6,14 +6,14 @@ The photobooth-app offers different modes to capture:
 - Collages,
 - Animations,
 - Videos and
-- Multicamera 3d-wigglegrams.
+- Multicamera 3D wigglegrams.
 
 Each action can be triggered by one or more of the following triggers:
 
 - Touch buttons on the main screen of the app (frontpage),
 - GPIO pins on a Raspberry Pi,
 - Keyboard input or
-- via your custom solution that calls the actions on the [Rest-API endpoints](../../reference/api.md).
+- via your custom solution that calls the actions on the [REST API endpoints](../../reference/api.md).
 
 ## Actions
 
@@ -21,22 +21,22 @@ Each action can be triggered by one or more of the following triggers:
 
 Single images are captured stills in one shot.
 
-The image can be modified, eg. add a new frame on top of the image and some custom text like in the example below.
-Also, the background can be removed using an AI algorithm and replace it by an image.
+The image can be modified, e.g. add a new frame on top of the image and some custom text like in the example below.
+Also, the background can be removed using an AI algorithm and replaced with an image.
 
 ![image demo](../../assets/mediaprocessing/image_demo.jpg)
 
 ### Collages
 
-Collages are compiled from several images. These can mix of captured images from the camera and predefined images.
-Each capture can be modified, eg. remove the background and fill it with a solid color before merging it in the collage.
+Collages are compiled from several images. These can be a mix of captured images from the camera and predefined images.
+Each capture can be modified, e.g. remove the background and fill it with a solid color before merging it in the collage.
 Following is an example for a collage with two captures (left/right) and a predefined image in the center.
 
 ![collage demo](../../assets/mediaprocessing/collage_demo.jpg)
 
 ### Animations
 
-The animations are burst captures of several images and replayed like a GIF. It's also possible to use predefined images that are embedded in every animation instead a capture. You can apply a frame and add texts to the final image as well as a color-filters.
+Animations are burst captures of several images, replayed like a GIF. It's also possible to use predefined images that are embedded in every animation instead of a capture. You can apply a frame and add texts to the final image as well as color filters.
 
 ### Videos
 
@@ -46,9 +46,9 @@ Videos (no sound unfortunately, yet) can be captured from the livestream. After 
 
 ![wigglegram taken with the photobooth-app, example](../../wigglegramcamera/assets/wigglegram-demo1.webp)
 
-This very unique feature allows to capture a scene from multiple cameras at the same time. The result is a wigglegram, see the [separate section for more details](../../wigglegramcamera/index.md).
+This unique feature captures a scene from multiple cameras at the same time. The result is a wigglegram, see the [separate section for more details](../../wigglegramcamera/index.md).
 
-## Trigger
+## Triggers
 
 ### Touch buttons on the screen
 

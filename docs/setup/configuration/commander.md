@@ -1,25 +1,25 @@
 # Commander
 
-The commander plugin allows to hook
+The commander plugin lets you bind
 
 - HTTP calls and
 - local commands
 
-to be bound to events.
+to events.
 
 ## Available Events
 
 | Event            | Triggers                                                                                                                                           |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | init             | Once during app initialization.                                                                                                                    |
-| start            | When the services are started/restarted. If config changes apply, this is triggered, while init is not retriggered.                                |
-| stop             | When the services are stopped/restarted. If config changes apply, this is triggered.                                                               |
+| start            | When the services are started/restarted. Also triggered when config changes are applied; init is not.                                              |
+| stop             | When the services are stopped/restarted. Also triggered when config changes are applied.                                                           |
 | counting         | Countdown for a capture started.                                                                                                                   |
 | capture          | Just before any capture.                                                                                                                           |
 | capture_still    | Just before still captures.                                                                                                                        |
 | capture_multicam | Just before multicam captures.                                                                                                                     |
 | capture_video    | Just before video captures.                                                                                                                        |
-| captured         | Just after any capture taken.                                                                                                                      |
+| captured         | Just after any capture has been taken.                                                                                                             |
 | finished         | When the overall job is finished. For example when multiple stills are collected for a collage, finished will trigger once all captures are taken. |
 
 ## Configuration

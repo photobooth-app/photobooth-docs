@@ -20,8 +20,8 @@ aside: false
 </figure>
 
 <figure>
-  <img data-zoomable src="/assets/screenshots/admin_config_ui.png" alt="Easy to configure your photobooth in config dashboard" width=400>
-  <figcaption>Easy to configure your photobooth in config dashboard</figcaption>
+  <img data-zoomable src="/assets/screenshots/admin_config_ui.png" alt="Easy configuration in the config dashboard" width=400>
+  <figcaption>Easy configuration in the config dashboard</figcaption>
 </figure>
 
 <figure>

@@ -6,18 +6,18 @@
 
 Depending on your installation method, select the update method.
 
-Updates are tested only from the last major version to current major (v8->v9).
+Updates are tested only from the last major version to the current one (v8->v9).
 
-Prior to an update, backup your data is highly recommended.
+Backing up your data before an update is highly recommended.
 :::
 
 ## Backup
 
 Backing up your data is as easy as copying the working directory of the app.
-All data the app creates/uses is stored within the working directory - if you backup this directory, everything is covered.
+All data the app creates/uses is stored within the working directory - if you back up this directory, everything is covered.
 If you installed according to the installation guide, the working directory is `~/photobooth-data/`.
 
-On Linux you can create a backup for example with the following command:
+On Linux you can create a backup, for example, with the following command:
 
 ```sh
 cp -r ~/photobooth-data photobooth-data_backup_$(date +%Y-%m-%d_%H-%M-%S)
@@ -70,9 +70,9 @@ If the app doesn't show up again, check the [troubleshooting](../help/troublesho
 
 ## Update to development versions
 
-Stable releases are published at [PyPI registry](https://pypi.org/project/photobooth-app/) usually. Update to development versions only if requested or you know what you do.
+Stable releases are usually published on [PyPI](https://pypi.org/project/photobooth-app/). Only update to development versions if asked to, or if you know what you are doing.
 
-To test the latest development version update directly from git:
+To test the latest development version, update directly from git:
 
 Example if installed via pip or pipx
 
@@ -90,7 +90,7 @@ Or to install a specific version using pipx:
 pipx install --force --system-site-packages photobooth-app==9.2.1
 ```
 
-Or activate local venv before update if installed in venv
+Or, if installed in a venv, activate it first:
 
 ```sh
 source ~/photobooth-app/.venv/bin/activate

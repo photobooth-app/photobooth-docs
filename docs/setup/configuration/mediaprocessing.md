@@ -5,7 +5,7 @@ When all captures of the action (like normal capture, collage, animations, etc) 
 ## Pipelines
 
 Each action has a predefined post-processing pipeline consisting of several predefined steps. The steps can be enabled or disabled and offer additional settings like colors, texts, fonts, etc.
-The post-processing is configured per action in the admin center. Since each action has it's own settings, you can have multiple collages each themed with a different frame.
+The post-processing is configured per action in the admin center. Since each action has its own settings, you can have multiple collages each themed with a different frame.
 
 When a pixel coordinate needs to be given, the coordinate origin is top/left, so (0/0) refers to the top-left edge of an image.
 
@@ -13,8 +13,8 @@ When a pixel coordinate needs to be given, the coordinate origin is top/left, so
 
 The single image pipeline runs steps in the following sequence:
 
-1. Background removal using AI (can remove all backgrounds and greenscreen), replace by transparency
-2. Apply [pilgram2 filter (instagram like filters)](https://github.com/mgineer85/pilgram2)
+1. Background removal using AI (removes any background, including green screens) replacing it with transparency
+2. Apply [pilgram2 filter (Instagram-like filters)](https://github.com/mgineer85/pilgram2)
 3. Fill the background with a solid color
 4. Add a background image. This is useful only if no solid color was added prior.
 5. Overlay a frame with transparent areas. The captured image is mounted to cover the transparent area while keeping the aspect ratio. If required the capture will be cropped to match the transparent area. Use PNGs with transparency.
@@ -40,30 +40,30 @@ The collage pipeline runs steps in the following sequence:
 The animation pipeline runs steps in the following sequence:
 
 1. Run single image steps (background removal, pilgram2, etc).
-2. Build a sequence of the captures and predefined images to create an animation. The animations can be exported in several fileformats like MP4, GIF, WebP, AVIF. In this step an additional mediaitem is generated.
+2. Build a sequence of the captures and predefined images to create an animation. The animations can be exported in several file formats like MP4, GIF, WebP, AVIF. In this step an additional mediaitem is generated.
 
 ### Videos
 
 The videos are created from the camera's livestream. Sound is currently not supported, the default video pipeline is to create a boomerang which works well without audio.
-There are basic options currently available:
+Some basic options are currently available:
 
-1. The maximum duration of a video. The caputure process is stoppable by the user before the maximum duration is reached but will be stopped latest when the maximum duration elapsed.
-2. Boomerang option enable to append the video in reverse.
-3. Choose a framerate of the video.
+1. The maximum duration of a video. The capture process is stoppable by the user before the maximum duration is reached but will be stopped at the latest when the maximum duration has elapsed.
+2. Enable the boomerang option to append the video in reverse.
+3. Choose the frame rate of the video.
 
 ### 3D Wigglegram-Pipeline in Multicamera Setups
 
 The wigglegram pipeline runs steps in the following sequence:
 
 1. Run single image steps (Pilgram2 filter currently only).
-2. Build a sequence of the captures to create the wigglegram an animation. The sequence for a 4 camera array is 1-2-3-4-3-2 and then repeat. The wigglegram can be exported in several fileformats like MP4, GIF, WebP, AVIF. In this step an additional mediaitem is generated.
+2. Build a sequence of the captures to create the wigglegram animation. The sequence for a 4 camera array is 1-2-3-4-3-2 and then repeats. The wigglegram can be exported in several file formats like MP4, GIF, WebP, AVIF. In this step an additional mediaitem is generated.
 
 ## Steps
 
 ### Background Removal
 
 In v8 the previous chromakeying/greenscreen removal was replaced by a more universal AI background removal tool.
-It is to remove background parts from captured images so the removed parts of the image are transparent. The now transparent areas can be filled with solid colors or other background images in subsequent steps.
+It removes background parts from captured images and makes them transparent. The now transparent areas can be filled with solid colors or other background images in subsequent steps.
 
 ### Color-Filter
 
@@ -88,7 +88,7 @@ Images captured can be overlaid by a frame. For this step you provide a PNG with
 
 ### Text and Image Elements
 
-Texts and images like logos or smileys that are overlaid on the finished image. Use it to easily individualize the images without having to create a new background image where a picture would get inserted to.
+Texts and images like logos or smileys can be overlaid on the finished image. Use it to easily individualize the images without having to create a new background image into which the picture would be inserted.
 Elements are drawn in list order, later elements on top. Each element is placed by the pixel position of its top-left corner and can be rotated around its center.
 
 - **Text**: Custom fonts and colors are supported. Use `{date}` and `{time}` in the text to add dynamic content.

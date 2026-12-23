@@ -1,10 +1,10 @@
 # Printer Setup
 
-The following is a detailed example of how to setup a Dai Nippon Printing (DNP) DS-RX1HS printer for use with photobooth-app. The DS-RX1HS is a very popular dye sublimation photo printer commonly used for on-site event printing. This guide may also assist you in setting up any other type of printer that works with standard print spooling services on your operating system.
+The following is a detailed example of how to set up a Dai Nippon Printing (DNP) DS-RX1HS printer for use with photobooth-app. The DS-RX1HS is a very popular dye sublimation photo printer commonly used for on-site event printing. This guide may also assist you in setting up any other type of printer that works with standard print spooling services on your operating system.
 
 ## Print Function Setup
 
-Please follow the initial steps in the [Share and Print](../setup/configuration/share_print.md) guide to enable Print functionality in the photobooth app. Once you have the Print button enabled, continue following this guide to setup the print command suitable for your OS and printing needs.
+Please follow the initial steps in the [Share and Print](../setup/configuration/share_print.md) guide to enable Print functionality in the photobooth app. Once you have the Print button enabled, continue following this guide to set up the print command suitable for your OS and printing needs.
 
 ## Image Output Setup
 
@@ -54,7 +54,7 @@ Once you've configured the printer defaults, you may print a test page by clicki
 
 #### 3. Writing the Print Command
 
-Once you are happy with your test prints, we can proceed to write an `lp` command to print image files using the settings you prefer. Note that while we'll be explicit with invoking the print options we previously set, it should be that using `lp` without those options added should simply default to the options you setup before.
+Once you are happy with your test prints, we can proceed to write an `lp` command to print image files using the settings you prefer. Note that while we'll be explicit with invoking the print options we previously set, it should be that using `lp` without those options added should simply default to the options you set up before.
 
 We start with the core of the `lp` command:
 
@@ -74,7 +74,7 @@ You should see a long list of option names and values with \* next to the defaul
 6. `-o StpImageType=Photo`
 7. `-o StpLaminate=Glossy` (`Matte` to add a matte texture at the cost of longer print time)
 
-Now, we can put this together into a single command to test printing from the commandline:
+Now, we can put this together into a single command to test printing from the command line:
 
     lp -d PRINTER_NAME {filename} -o PageSize=w288h432 -o orientation-requested=4 -o StpColorPrecision=Best -o Resolution=300dpi -o StpiShrinkOutput=Expand -o StpImageType=Photo -o StpLaminate=Glossy
 

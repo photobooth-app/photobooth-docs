@@ -1,9 +1,9 @@
 # Photobooth-App Buzzer
 
-Use this bluetooth buzzer to trigger actions in the photobooth-app.
+Use this Bluetooth buzzer to trigger actions in the photobooth-app.
 
 This gadget is based on an ESP board powered by battery.
-It emulates a bluetooth keyboard and thus can be used with the photobooth-app or other photobooth projects that use keyboard input to trigger actions.
+It emulates a Bluetooth keyboard and thus can be used with the photobooth-app or other photobooth projects that use keyboard input to trigger actions.
 
 ![buzzer overview for the photobooth-app](../assets/buzzer/buzzer_overview.jpg){ width="300" }
 

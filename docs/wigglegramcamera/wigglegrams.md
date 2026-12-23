@@ -2,12 +2,12 @@
 
 <figure>
   <img src="./assets/wigglegram-example-charuco-calibrated.webp" alt="wigglegram made with the photobooth-app and calibration applied" width="400">
-  <figcaption>Me holding the ChAruCo board with the automatic calibration applied resulting in smooth results.</figcaption>
+  <figcaption>Me holding the ChArUco board with the automatic calibration applied resulting in smooth results.</figcaption>
 </figure>
 
 <figure>
-  <img src="./assets/wigglegram-example-charuco-not-calibrated.webp" alt="Before calibration, the raw camera images combined to a very rough animation." width="400">
-  <figcaption>Before calibration, the raw camera images combined to a very rough animation.</figcaption>
+  <img src="./assets/wigglegram-example-charuco-not-calibrated.webp" alt="Before calibration, the raw camera images combine into a very rough animation." width="400">
+  <figcaption>Before calibration, the raw camera images combine into a very rough animation.</figcaption>
 </figure>
 
 <figure>

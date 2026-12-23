@@ -1,14 +1,13 @@
 # Parametric Box
 
-The parametric design was first released in 2024.
-The design was [hosted on Github earlier](https://github.com/photobooth-app/photobooth-3d),
+The parametric design dates back to 2022; v2 was released in 2024.
+The design was [hosted on GitHub earlier](https://github.com/photobooth-app/photobooth-3d),
 but moved to this site to bundle all designs in one place.
 
-![photobooth 3d printed](images/10inch-overview.png){ width="400" }
-
-/// caption
-3d printed photobooth
-///
+<figure>
+  <img src="./images/10inch-overview.png" alt="3D-printed photobooth" width="400">
+  <figcaption>3D-printed photobooth</figcaption>
+</figure>
 
 ## :heart_eyes: Features
 
@@ -30,12 +29,12 @@ There are two different depth variants:
 
 There are two different width variants:
 
-- wide that allows for 10" screens
-- narrow that allows for 7" screens only
+- wide, which allows for 10" screens
+- narrow, which allows for 7" screens only
 
 ### Download model
 
-The recommended variants are provided as STEP file for direct 3d printing.
+The recommended variants are provided as STEP files for direct 3D printing.
 STEP files can be imported in the Slicer and split into single objects before printing.
 
 | Camera    | Width  | Depth | Screen                                                             | STEP file                                                                                             |
@@ -58,23 +57,23 @@ If you want to modify the model, download the [Solidworks files](/cad/2024_7-10i
 - Threaded inserts: [threaded inserts](https://www.amazon.de/VIGRUE-Gewindeeinsatz-Einpressmutter-Gewindebuchsen-Kunststoffteiledurch/dp/B08DHYD73Q/)
 - Exhaust cooling fan: any 30x30 5v fan
 - DC jack
-- Sortiment of M2 and M3 screws DIN912
-- Sortiment of tapping screws DIN 7049 ST2 to ST3
+- Assortment of M2 and M3 screws DIN912
+- Assortment of tapping screws DIN 7049 ST2 to ST3
 
-Above are the parts that are hard required by the mechanical design.
+Above are the parts that are strictly required by the mechanical design.
 Of course you need to add your Raspberry Pi or alternative computer and the camera depending on your setup.
 
 ## :camera: CAD images of the box
 
-![3d printed photobooth box 10inch variant with dslr front view](images/10inch-dslr-front.png){ width="400" }
-![3d printed 10inch variant rear view](images/10inch-dslr-rear.png){ width="400" }
-![3d printed photobooth box 7inch variant with pi camera front view](images/7inch-picamera-front.png){ width="400" }
-![3d printed 7inch variant with pi camera rear view](images/7inch-picamera-rear.png){ width="400" }
-![3d printed photobooth box rear view closed](images/rear-closed.png){ width="400" }
+![3D-printed photobooth box 10inch variant with dslr front view](images/10inch-dslr-front.png){ width="400" }
+![3D-printed 10inch variant rear view](images/10inch-dslr-rear.png){ width="400" }
+![3D-printed photobooth box 7inch variant with pi camera front view](images/7inch-picamera-front.png){ width="400" }
+![3D-printed 7inch variant with pi camera rear view](images/7inch-picamera-rear.png){ width="400" }
+![3D-printed photobooth box rear view closed](images/rear-closed.png){ width="400" }
 
 ## :screwdriver: Assembly
 
-Unfortunately, there is no dedicated assembly description available. The design is provided as is. Best is to explore the design in a CAE tool prior printing. If you have specific questions, feel free to ask in the [GitHub discussions](https://github.com/photobooth-app/photobooth-app/discussions).
+Unfortunately, there is no dedicated assembly description available. The design is provided as is. It's best to explore the design in a CAD tool before printing. If you have specific questions, feel free to ask in the [GitHub discussions](https://github.com/photobooth-app/photobooth-app/discussions).
 
 ## :mag: Changelog / Archive
 

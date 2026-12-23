@@ -15,7 +15,7 @@ For new setups, please [use the Rclone synchronization](./synchronize.md). This 
 
 ### Setup the Synchronizer Backends
 
-Currently local filesystem, FTP-Servers and NextCloud instances are supported as target to synchronize the media to.
+Currently local filesystem, FTP-Servers and Nextcloud instances are supported as target to synchronize the media to.
 
 Add a new backend to the list and `Enable` it.
 
@@ -23,13 +23,13 @@ Add a new backend to the list and `Enable` it.
 
 Please ensure to read all the descriptions given next to the configuration elements.
 
-Set the credentials given by your service provider. The `host` and user-login needs to point to a directory on the FTP-Server.
+Set the credentials given by your service provider. The `host` and user-login need to point to a directory on the FTP-Server.
 
 Important: If you want to use the backend to share QR codes, you also need to fill the `media url` setting. The media URL needs to point to a HTTP host that points to the same directory on the host set before.
 
-Example: `ftp.example.com` stores files to the ftp.example.com-host and is accessible via `www.example.com`. The `media url` is set to `https://www.example.com`. HTTP is also possible, but HTTPS usually preferred.
+Example: `ftp.example.com` stores files to the ftp.example.com-host and is accessible via `www.example.com`. The `media url` is set to `https://www.example.com`. HTTP is also possible, but HTTPS is usually preferred.
 
-#### Sync to NextCloud
+#### Sync to Nextcloud
 
 Please ensure to read all the descriptions given next to the configuration elements.
 
@@ -37,7 +37,7 @@ Note: This backend doesn't support serving the downloadportal. If you want to us
 
 #### Sync to the local Filesystem
 
-This backend simply copies files to different directories on the device running the photobooth app. Could be useful for any custom solution, we could not think of until today ;)
+This backend simply copies files to different directories on the device running the photobooth app. Could be useful for a custom solution we haven't thought of yet ;)
 
 ### Setup the Download Portal
 
@@ -52,31 +52,31 @@ Turn on the `autoupload`, after restarting the app,
 the download portal is available at the URL you configured in the `media_url`.
 
 If you choose to manually upload the HTML file, you need to provide the URL to the HTML file in the `downloadportal_url` instead.
-To avoid abuse by third parties, you need to set up the download portal on the same hostname as the NextCloud instance.
+To avoid abuse by third parties, you need to set up the download portal on the same hostname as the Nextcloud instance.
 
 If you disable `use_downloadportal`, the download portal will not be used and the QR code will point
 to the media file directly.
 
 ![setup the download portal with ftp backend](./assets/downloadportal-configuration-ftp.png)
 
-#### NextCloud Backend
+#### Nextcloud Backend
 
-The plugin cannot automatically setup the download portal.
+The plugin cannot automatically set up the download portal.
 If you want to use the download portal, you are required to upload the portal manually.
-Upload the [HTML file](https://github.com/photobooth-app/photobooth-app/tree/main/src/web/sharepage) to the same host as your NextCloud server.
-To avoid abuse by third parties, you need to set up the download portal on the same hostname as the NextCloud instance.
+Upload the [HTML file](https://github.com/photobooth-app/photobooth-app/tree/main/src/web/sharepage) to the same host as your Nextcloud server.
+To avoid abuse by third parties, you need to set up the download portal on the same hostname as the Nextcloud instance.
 
 ![setup the download portal with nextcloud backend](./assets/downloadportal-configuration-nextcloud.png)
 
 ## Setup a Custom Solution
 
 If the synchronizer plugin is not what you want, you could deploy your own solution.
-For example create a local WiFi that allows user access to the photobooth.
-Users log in that WiFi and can download directly from the photobooth without internet services.
-Setup the URL for the QR code to point to the image you would like to let the user download.
+For example create a local Wi-Fi that allows user access to the photobooth.
+Users log in to that Wi-Fi and can download directly from the photobooth without internet services.
+Set up the URL for the QR code to point to the image you would like to let the user download.
 There are several versions of the images available, see the [list of mediaitem's directories](../../reference/datastorage.md).
 
-Below an example URL to use in the QR code. {identifier} gets replaced by the actual filename. Replace the IP and port by the actual data.
+Below is an example URL to use in the QR code. {identifier} gets replaced by the actual filename. Replace the IP and port by the actual data.
 
 Custom solutions are out of scope of the documentation. You need to figure out a way to make the media files accessible.
 Then configure the QR code custom URL to point to the corresponding URL.
@@ -90,29 +90,29 @@ Then configure the QR code custom URL to point to the corresponding URL.
 
 ### Working Principle
 
-It's developed with ease of use in mind and shall work on most systems even with firewalled internet connection on photobooth side like cellular services.
-Once setup, the prinicple is as following:
+It's developed with ease of use in mind and shall work on most systems, even if the photobooth's internet connection is firewalled, as with cellular services.
+Once set up, the principle is as follows:
 
-- photobooth starts and creates a long-term connection via internet (wifi, ethernet or cellular) to a php script on your webhosting service.
-- now if a QR code is scanned, the php script sends an upload request via the long-term connection to the photobooth
+- Photobooth starts and creates a long-term connection via internet (Wi-Fi, Ethernet or cellular) to a PHP script on your webhosting service.
+- Now if a QR code is scanned, the PHP script sends an upload request via the long-term connection to the photobooth
 - the photobooth uploads the requested file
 - once upload is finished, the image is displayed to the user
 
 ### Setup
 
 - [download dl.php](https://github.com/photobooth-app/photobooth-app/blob/v7-oldstable/extras/shareservice/dl.php)
-- edit the config variables on top of dl.php. see the comments in dl.php for reference.
-- place the edited dl.php on a public server, for example your shared hoster. The server must be available to the photobooth and the users downloading photos later.
+- Edit the config variables on top of dl.php. See the comments in dl.php for reference.
+- Place the edited dl.php on a public server, for example your shared hoster. The server must be available to the photobooth and the users downloading photos later.
 - Enable the qr share service in the admin config
-- Pair the dl.php script with photobooth app by configuring the qr shareservice settings in photobooth admin config, tab common:
-    - set shareservice_apikey to same value as in dl.php
-    - set shareservice_url to the public URL pointing to the dl.php script.
-    - choose whether to download the original file or the full processed version.
+- Pair the dl.php script with the photobooth app by configuring the qr shareservice settings in photobooth admin config, tab common:
+    - Set shareservice_apikey to same value as in dl.php
+    - Set shareservice_url to the public URL pointing to the dl.php script.
+    - Choose whether to download the original file or the full processed version.
 - Now restart the photobooth app and try to scan a QR code in the gallery.
 
 ### Troubleshooting
 
-- check php error log in the folder where dl.php is located.
-- ensure the dl.php directory has write-permission for the webserver.
-- check photobooth error log.
+- Check the PHP error log in the folder where dl.php is located.
+- Ensure the dl.php directory has write-permission for the webserver.
+- Check the photobooth error log.
 - nginx needs to be [configured for longrunning http-requests](https://github.com/photobooth-app/photobooth-app/issues/140#issuecomment-1856841684)

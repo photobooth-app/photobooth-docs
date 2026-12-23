@@ -17,12 +17,14 @@ If not, the app might have crashed.
 
 ## Photobooth command not found
 
-If there is a warning as following during pip installation and photobooth can't start check the PATH variable
+If you see a warning like the following during pip installation and photobooth doesn't start, check the PATH variable:
 
+```text
 The script `photobooth` is installed in '/home/pi/.local/bin' which is not on PATH.
 Consider adding this directory to PATH.
+```
 
-See following is fine, might just need a restart after installation because the path .local/bin did not exist on newly installed systems.
+If your `~/.profile` contains the following, that is fine; you might only need to log in again, because `~/.local/bin` does not exist on a new system.
 
 ::: code-group
 
@@ -40,7 +42,7 @@ fi
 On a fresh Linux installation, there might be services running to detect cameras and allow for easy file transfer.
 For the photobooth this needs to be disabled because the application needs access to the camera.
 
-If you find errors in the log as below, read further.
+If you find errors like these in the log, read on.
 
 ```text
 [    INFO] found camera - 0:  usb:001,009  Canon EOS 1100D (gphoto2.py:303)
@@ -74,7 +76,7 @@ sudo chmod -x /usr/lib/gvfs/gvfs-gphoto2-volume-monitor
 reboot
 ```
 
-After a restart there should be no process any more:
+After a restart there should be no process anymore:
 
 ```bash
 $ ps ax | grep gphoto2
@@ -93,50 +95,21 @@ ERROR: Failed building wheel for cmake
       ERROR: Could not build wheels for cmake, which is required to install pyproject.toml-based projects
 ```
 
-During pip installation cmake error can come up if not all prerequisites are complied with.
+A cmake error can come up during pip installation if not all prerequisites are met.
 
-- Check to comply with prerequisites.
-- OpenCV-python fails during installation on 32 bit Raspberry Pi OS. Use 64bit version.
+- Make sure you meet the prerequisites.
+- OpenCV-python fails during installation on 32-bit Raspberry Pi OS. Use the 64-bit version.
 
 [Check discussions for further help!](https://github.com/photobooth-app/photobooth-app/discussions)
 
-## Two webcameras at the same time fail
+## Two webcams at the same time fail
 
-It's possible to use two webcameras at the same time (one for stills, one for livestream). USB cameras can put a lot of load on the USB host and bandwith might not be sufficient. Use two different USB hosts (example 2.0 and 3.0) if errors like these appear.
+It's possible to use two webcams at the same time (one for stills, one for livestream). USB cameras can put a lot of load on the USB host and bandwidth might not be sufficient. Use two different USB hosts (for example 2.0 and 3.0) if one of the cameras fails to open or delivers errors.
 
-```text
-2024-04-29 20:48:21,634 [   ERROR] error setting prop=6 1196444237 (webcamcv2.py:214) proc28584
-2024-04-29 20:48:21,634 [   ERROR] error setting prop=5 30.0 (webcamcv2.py:214) proc28584
-2024-04-29 20:48:21,634 [   ERROR] error setting prop=3 640 (webcamcv2.py:214) proc28584
-2024-04-29 20:48:21,634 [   ERROR] error setting prop=4 480 (webcamcv2.py:214) proc28584
-Process WebcamCv2AquisitionProcess:
-Traceback (most recent call last):
-  File "C:\Program Files\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
-    self.run()
-  File "C:\Program Files\Python311\Lib\multiprocessing\process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "D:\dev\photobooth\photobooth-app\photobooth\services\backends\webcamcv2.py", line 169, in cv2_img_aquisition
-    raise OSError(f"cannot open camera index {_config.device_index}")
-OSError: cannot open camera index 1
+## Wi-Fi connection issues (Raspberry Pi)
 
-[ WARN:2@22.575] global cap_msmf.cpp:475 `anonymous-namespace'::SourceReaderCB::OnReadSample videoio(MSMF): OnReadSample() is called with error status: -1072873822
-[ WARN:2@22.578] global cap_msmf.cpp:487 `anonymous-namespace'::SourceReaderCB::OnReadSample videoio(MSMF): async ReadSample() call is failed with error status: -1072873822
-[ WARN:0@22.582] global cap_msmf.cpp:1768 CvCapture_MSMF::grabFrame videoio(MSMF): can't grab frame. Error: -1072873822
-```
-
-## WiFi connection issues (Raspberry Pi)
-
-If you have issues with the WiFi connection on a Raspberry Pi, it might be due to the power management settings of the WiFi adapter.
-You can disable power management by creating a configuration file:
-
-::: code-group
-
-```bash [/etc/rc.local]
-# Disable WiFi power management might resolve connection issues
-iw dev wlan0 set power_save off
-```
-
-:::
+If you have issues with the Wi-Fi connection on a Raspberry Pi, it might be due to the power management settings of the Wi-Fi adapter.
+[Disable the power-save mode as described in the installation guide](../setup/installation.md#wi-fi).
 
 Check if power management is off by checking the output of the following command:
 

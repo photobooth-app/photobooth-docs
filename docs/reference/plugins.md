@@ -4,21 +4,21 @@ The photobooth-app backend can be extended by plugins since version 6.
 
 ::: info
 
-This page is a guide and documentation on how to develop a plugin. The use of the included plugins is not decribed here but [in the setup section](../setup/index.md).
+This page is a guide and documentation on how to develop a plugin. The use of the included plugins is not described here. See for example [WLED](../extras/wled.md), [Commander](../setup/configuration/commander.md) and [Synchronize](../setup/configuration/synchronize.md).
 
-If you want to develop plugins you need python skills. The support to develop plugins is quite limited but feel free to ask questions in the Github discussions.
+If you want to develop plugins you need Python skills. Support for plugin development is quite limited, but feel free to ask questions in the GitHub Discussions.
 :::
 
 ## Plugins Built-In
 
-There are some plugins built in and can be used as reference to build your own plugins:
+There are some built-in plugins that can be used as a reference to build your own plugins:
 
 - [GPIO](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/gpio_lights) to control lights or other devices via GPIO
 - [WLED](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/wled) signaling countdown, capture and recording
 - [pilgram2 filter](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/filter_pilgram2) apply color filter in post processing
 - [AI Restyler](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/filter_ai_restyler) restyle photos using Replicate, fal.ai, or a local ComfyUI provider
 - [commander](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/commander) hook http requests and commands to events
-- [synchronizer](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/synchronizer) copy media files to local filesystem or remote cloud providers to backup and share using Rclone
+- [synchronizer](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/synchronizer) copy media files to local filesystem or remote cloud providers to back up and share using Rclone
 
 ## Plugin Architecture
 
@@ -39,12 +39,13 @@ Plugins listen to [event-hooks](https://github.com/photobooth-app/photobooth-app
 
 ### Available hooks
 
-Plugins can register to hooks, so called [hookspecs](https://github.com/photobooth-app/photobooth-app/blob/main/src/photobooth/plugins/__init__.py). The hookspecs are categorized currently as follows:
+Plugins can register to hooks, so-called [hookspecs](https://github.com/photobooth-app/photobooth-app/blob/main/src/photobooth/plugins/__init__.py). The hookspecs are currently categorized as follows:
 
-- `PluginManagementSpec`: Start and Stop the Plugin during app startup/shutdown
+- `PluginManagementSpec`: Start and stop the plugin during app startup/shutdown
 - `PluginStatemachineSpec`: Hooks triggered during actions like countdown start, capture, finished, ...
 - `PluginAcquisitionSpec`: Hooks directly triggered by the backends when a capture is triggered and capture is done.
 - `PluginMediaprocessingSpec`: Hooks triggered for post processing images to apply filter.
+- `PluginMediacollectionSpec`: Hooks triggered when files are added, updated or deleted in the media collection, and to create share links.
 
 ## Plugin Skeleton
 
@@ -60,7 +61,7 @@ from .config import PluginNameConfig    # if the plugin shall have a config, cre
 
 logger = logging.getLogger(__name__) # use to emit log messages
 
-# NOTE: name the class following to the folder name -> plugin_name will require the class to be PluginName
+# NOTE: name the class after the folder name -> plugin_name will require the class to be PluginName
 class PluginName(BasePlugin[PluginNameConfig]):
     def __init__(self):
         super().__init__()
@@ -124,7 +125,7 @@ from .config import FilterStableConfig, available_filter
 
 logger = logging.getLogger(__name__)
 
-# NOTE: name the class following to the folder name -> plugin_filter will require the class to be PluginFilter
+# NOTE: name the class after the folder name -> plugin_filter will require the class to be PluginFilter
 class PluginFilter(BaseFilter[FilterStableConfig]):
     def __init__(self):
         super().__init__()
@@ -159,7 +160,7 @@ class PluginFilter(BaseFilter[FilterStableConfig]):
 
 :::
 
-The configuration consists of a class and one bool variable to enable the plugin.
+The configuration consists of a class with a bool to offer the filters to users and a list of the filters to offer.
 
 ::: code-group
 
@@ -199,4 +200,4 @@ class FilterStableConfig(BaseConfig):
 ## Publish Plugins
 
 Functionality not tested yet.
-Basically you can package the plugin and use the entry group 'photobooth.plugins' which is scanned during photobooth-app startup. If the plugin is detected, it will be used.
+Basically you can package the plugin and use the entry point group `photobooth11` which is scanned during photobooth-app startup. If the plugin is detected, it will be used.

@@ -7,17 +7,17 @@
 
 <figure>
   <img src="./assets/camera-array-pi-zeros-network-detail.webp" width="400">
-  <figcaption>Camera array with 4 Raspberry Pi Camera module 3 hooked each to a Pi Zero 2W. The Pi Zeros are connected to the ethernet using an USB-Ethernet adapter.</figcaption>
+  <figcaption>Camera array with 4 Raspberry Pi Camera module 3 hooked each to a Pi Zero 2W. The Pi Zeros are connected to the Ethernet using a USB-Ethernet adapter.</figcaption>
 </figure>
 
 ## Prepare Components
 
-To capture wigglegrams you need a camera array. There is a 3d printed reference design that would give you a starting point.
+To capture wigglegrams you need a camera array. There is a 3D-printed reference design that gives you a starting point.
 Find the latest design files in the [photobooth-app/photobooth-3d repository](https://github.com/photobooth-app/photobooth-3d).
 
 ### Bill of Materials (BOM)
 
-Following items should cover most of the parts needed. You might need additional screws or other minor parts not mentioned here. We do not describe how to power the hardware as it is very specific to the custom setup usually.
+The following items should cover most of the parts needed. You might need additional screws or other minor parts not mentioned here. We do not describe how to power the hardware as it is very specific to the custom setup usually.
 
 ::: info
 
@@ -28,7 +28,7 @@ The wigglecam is a new feature and subject to change. You can help to improve by
 
 - 1x Network Switch with at least 5 ports
 - 1x Ethernet cable
-- 1x Rasbperry Pi 4/5 running the photobooth-app
+- 1x Raspberry Pi 4/5 running the photobooth-app
 
 #### Per Node
 
@@ -42,7 +42,7 @@ Depending on the number of cameras in your array, multiply the amount. The stand
 
 #### Camera Array
 
-- 1x 3d printed parts
+- 1x set of 3D-printed parts
 
 ## Assembly
 
@@ -50,21 +50,9 @@ Depending on the number of cameras in your array, multiply the amount. The stand
 
 ## Network Setup
 
-The nodes and the system with the photobooth-app need to be able to talk reliably with each other. WiFi works also, but it is not recommended in a final setup.
+The nodes and the system with the photobooth-app need to be able to talk reliably with each other. The [playbook that installs the node software](./install-nodes.md) disables Wi-Fi on the nodes, so connect them via Ethernet.
 
 Please note, the nodes should be able to access the internet later so they can receive updated software. It is recommended to use a router in the photobooth during events. If the router also provides internet access you can use it to update the software when needed.
 If not, for update purposes, the router in the photobooth could be disconnected and instead the photobooth-network is connected to the home router with internet.
 
 ![wigglecam nodes network diagram](./assets/camera-array-network.webp)
-
-### Setup with DHCP (using router as DHCP server, recommended)
-
-TODO
-
-### Setup with DHCP (using the photobooth-app host as DHCP server)
-
-TODO
-
-### Setup static IPs without router (not recommended)
-
-TODO

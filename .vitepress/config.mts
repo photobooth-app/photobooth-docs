@@ -147,6 +147,7 @@ export default defineConfig({
                 { text: "UPS", link: "/extras/ups" },
                 { text: "Printer Example", link: "/extras/printerexample" },
                 { text: "WLED", link: "/extras/wled" },
+                { text: "Wi-Fi and Hotspot", link: "/extras/wifi" },
             ],
 
             "/wigglegramcamera/": [

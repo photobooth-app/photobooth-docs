@@ -1,7 +1,7 @@
 # 3D Printed Photobooth
 
-Are you ready to build your own 3d printed photobooth box?
-You can use the designs provided here as starting point.
+Are you ready to build your own 3D-printed photobooth box?
+You can use the designs provided here as a starting point.
 
 ## Designs
 
@@ -23,6 +23,6 @@ Revised 10" screen only design including an assembly group for 4 Pi Cameras to b
 
 ### Explore other projects
 
-User's of the app built awesome boxes!
+Users of the app built awesome boxes!
 
 [Check out the projects and examples section 📣](/introduction/projects.md)

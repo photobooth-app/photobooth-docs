@@ -2,7 +2,7 @@
 
 [![current release](https://img.shields.io/pypi/v/wigglecam)](https://pypi.org/project/wigglecam/)
 
-Wiggle, wiggle, wiggle! 😜There’s so much more to your photobooth-app than you can imagine!
+Wiggle, wiggle, wiggle! 😜 There’s so much more to your photobooth-app than you can imagine!
 
 Starting with version 8.5, the photobooth-app introduces an incredible new feature: wigglegrams created through seamless integration with the [wigglecam nodes](https://github.com/photobooth-app/wigglecam). Several nodes form a camera array that captures a scene from slightly different perspectives.
 
@@ -20,29 +20,27 @@ The result? An awesome short animated image with a breathtaking 3D effect. Just 
   <figcaption>Camera array with 4 Raspberry Pi Camera module 3 to capture wigglegrams and a Insta Link 2C Pro to capture high quality photos.</figcaption>
 </figure>
 
-Browse through the other documents to get the full idea, how to build and setup the camera array to create wigglegrams.
+Browse through the other documents to get the full idea, how to build and set up the camera array to create wigglegrams.
 
 :::info
 
-This is in development. It works but things are likely to change until all stabilizes.
+This is in development. It works but things are likely to change until everything stabilizes.
 
 :::
 
 ## 😍 Features
 
-<div class="grid cards" markdown>
-
 - 💨 **Reference Setup to start**
 
     Use the reference setup to get started quickly. You can always add more cameras later.
 
-    [:octicons-arrow-right-24: Build the hardware](./build.md)
+    [→ Build the hardware](./build.md)
 
 - 🤖 **Orchestrate using Ansible**
 
     Although each camera in the array uses a dedicated Pi Zero, Ansible simplifies maintenance by keeping all nodes up to date.
 
-    [:octicons-arrow-right-24: Installation](./install-nodes.md)
+    [→ Installation](./install-nodes.md)
 
 - 📸 **Raspberry Pi Camera supported**
 
@@ -56,9 +54,7 @@ This is in development. It works but things are likely to change until all stabi
 
     After installing the wigglecam software on each camera node, users can create awesome wigglegrams using the photobooth-app.
 
-    [:octicons-arrow-right-24: Setup in the photobooth-app](./setup-photobooth.md)
-
-</div>
+    [→ Setup in the photobooth-app](./setup-photobooth.md)
 
 ## More on wigglegrams
 
@@ -69,6 +65,6 @@ This is in development. It works but things are likely to change until all stabi
 ## Find more information
 
 - [photobooth-app/wigglecam GitHub Repository](https://github.com/photobooth-app/wigglecam/)
-- [3d printable case](https://github.com/photobooth-app/wigglecam-3d)
+- [3D-printable case](https://github.com/photobooth-app/wigglecam-3d)
 - [Issues](https://github.com/photobooth-app/wigglecam/issues)
 - [Discussions](https://github.com/photobooth-app/photobooth-app/discussions)

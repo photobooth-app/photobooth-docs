@@ -8,21 +8,21 @@ outline: [2, 3]
 
 The application is available as a [PyPI package](https://pypi.org/project/photobooth-app/). Follow this guide to install.
 
-Still need a box? [Check out the 3d printed photobooth box!](https://github.com/photobooth-app/photobooth-3d)
+Still need a box? [Check out the 3D-printed photobooth box!](https://github.com/photobooth-app/photobooth-3d)
 
 Let's go...
 
 ## Prerequisites
 
 - [Python](https://www.python.org/) 3.11 or later. Raspberry Pi OS Trixie (Python 3.13) and Bookworm (Python 3.11) meet this requirement. Older distributions like Ubuntu 22.04 ship Python 3.10 and need a newer Python installed first.
-- System: Raspberry Pi 4 or 5 recommended with latest 64bit OS (Raspberry Pi OS Trixie). Also, more performant hardware is fine using a generic Debian/Ubuntu or Windows. Raspberry Pi 3 could work but might be slow.
+- System: Raspberry Pi 4 or 5 recommended with latest 64-bit OS (Raspberry Pi OS Trixie). More powerful hardware running Debian/Ubuntu or Windows works too. Raspberry Pi 3 could work but might be slow.
 - Screen: A touchscreen is highly recommended. Recommended minimum resolution is 1024x600.
-- Camera. You can use one or two cameras. Using two cameras allows to dedicate one camera to stills and one to livepreview/videos. Supported cameras:
+- Camera: You can use one or two cameras. Using two cameras lets you dedicate one camera to stills and one to live preview/video. Supported cameras:
     - DSLR via [gphoto2](http://www.gphoto.org/proj/libgphoto2/support.php) on Linux
     - Raspberry Pi [camera modules](https://www.raspberrypi.com/documentation/accessories/camera.html) via [picamera2](https://github.com/raspberrypi/picamera2).
-    - USB-webcameras via [linuxpy](https://github.com/tiagocoutinho/linuxpy) or PyAV/ffmpeg.
+    - USB webcams via [linuxpy](https://github.com/tiagocoutinho/linuxpy) or PyAV/ffmpeg.
     - Wi-Fi enabled Olympus/OM System cameras via [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) on Linux.
-    - A multicamera array to capture [3d wigglegrams](../wigglegramcamera/index.md).
+    - A multicamera array to capture [3D wigglegrams](../wigglegramcamera/index.md).
 
     See the [camera setup](./configuration/camera_setup.md) for all backends and platforms.
 
@@ -30,7 +30,7 @@ Let's go...
 
 ### System Preparation
 
-On a fresh 64-bit Raspberry Pi OS Trixie system, run following commands:
+On a fresh 64-bit Raspberry Pi OS Trixie system, run the following commands:
 
 #### Update System
 
@@ -41,8 +41,8 @@ sudo apt upgrade
 
 #### Install system dependencies
 
-The following dependencies need to be installed for Raspberry Pi OS 64bit.
-Customize for debian/ubuntu. Picamera2 is only available for Raspberry Pi.
+The following dependencies need to be installed for Raspberry Pi OS 64-bit.
+Adjust the list for Debian/Ubuntu. Picamera2 is only available for Raspberry Pi.
 
 ```sh
 sudo apt -y install ffmpeg libturbojpeg0 libgl1 libgphoto2-dev fonts-noto-color-emoji
@@ -55,27 +55,44 @@ sudo apt -y install chromium
 
 ##### Touchscreen
 
-Depending on which display server (X, Wayland) and input (labwc) is used, you might run into touch screen issues.
-If scrolling doesn't work, consider to [switch back to multitouch instead mouse emulation](https://github.com/photobooth-app/photobooth-app/issues/559).
+Depending on which display server (X11, Wayland) and compositor (e.g. labwc) is used, you might run into touchscreen issues.
+If scrolling doesn't work, consider [switching from mouse emulation back to multitouch](https://github.com/photobooth-app/photobooth-app/issues/559).
 
-##### WiFi
+##### Wi-Fi
 
-By default, the Pi OS has a power-save mode enabled for the WiFi adapter. This causes the WiFi do disconnect after some time and leads to unreliable connectivity.
-It's recommended to disable the power-save mode. Add the following line to `/etc/rc.local` right before the `exit` line:
+By default, Raspberry Pi OS has a power-save mode enabled for the Wi-Fi adapter. This causes Wi-Fi to disconnect after some time and leads to unreliable connectivity.
+It's recommended to disable the power-save mode. Create the following service file (needs `sudo`):
 
 ::: code-group
 
-```sh [/etc/rc.local]
-iw dev wlan0 set power_save off
+```ini [/etc/systemd/system/wifi-powersave-off.service]
+[Unit]
+Description=Disable WiFi power save mode
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=iw dev wlan0 set power_save off
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
 ```
 
 :::
 
-Afterwards confirm the power management is `off` by checking the output of `iwconfig` in the terminal for the wifi adapter.
+Then enable and start it:
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable --now wifi-powersave-off.service
+```
+
+Afterwards, confirm that power management is `off` in the `iwconfig` output for the Wi-Fi adapter.
 
 ### Install using pipx
 
-It's preferred to install pypi packages in virtual environments. The latest Linux operating systems are starting to implement [externally managed base environments](https://peps.python.org/pep-0668/). The easiest way to install it is to use pipx.
+It's preferred to install PyPI packages in virtual environments. The latest Linux operating systems are starting to implement [externally managed base environments](https://peps.python.org/pep-0668/). The easiest way to install the app is to use pipx.
 
 Use the following commands to install pipx in a virtual environment.
 
@@ -90,7 +107,7 @@ Now check if you can run pipx. If not, you may need to logout/login or reboot.
 pipx
 ```
 
-Run the photobooth installation. Allow the import of system-site packages, as picamera2 is installed globally via apt in system-site.
+Run the photobooth installation. Allow access to system site-packages, because picamera2 is installed globally via apt.
 
 ```sh
 pipx install --system-site-packages photobooth-app --pip-args='--prefer-binary'
@@ -154,9 +171,9 @@ After=default.target
 [Service]
 Type=simple
 Restart=always
-#you might want to adjust following lines
+# you might want to adjust the following lines
 WorkingDirectory=%h/photobooth-data/
-ExecStart=python -O -m photobooth
+ExecStart=%h/.local/bin/photobooth
 
 [Install]
 WantedBy=default.target
@@ -173,13 +190,13 @@ systemctl --user enable photobooth-app.service
 
 ##### Start/Stop the Service
 
-Independent if automatic or manual installation of the service, the app can be started using the service as follows.
+Whether you installed the service automatically or manually, you can start it as follows.
 
 ```sh
 systemctl --user start photobooth-app.service
 ```
 
-If you want to check the service started properly, invoke systemctl with the `status` parameter:
+If you want to check that the service started properly, invoke systemctl with the `status` parameter:
 
 ```sh
 systemctl --user status photobooth-app.service
@@ -252,27 +269,27 @@ There is no dedicated installation guide. Install Python 3.11 or later, [pipx](h
 Install Python including the development headers (tick the box during the installation).
 
 ::: note
-Digicamcontrol is integrated to support DSLR cameras on Windows platform. The Digicamcontrol is not maintained any more,
-so if the software fails to work in the future, the backend is removed from the app. Until then you can use it to use it, but it will not receive new features.
+digiCamControl is integrated to support DSLR cameras on Windows. It is no longer maintained,
+so if it stops working, the backend will be removed from the app. Until then you can keep using it, but it will not receive new features.
 
-Of course, you can use Webcams on Windows any time.
+Of course, you can use webcams on Windows at any time.
 :::
 
 ### System Preparation
 
 - Ensure the system has standby disabled and the monitor is not turned off.
-- Consider using [autologin to windows desktop](https://learn.microsoft.com/de-de/sysinternals/downloads/autologon).
+- Consider using [autologin to Windows desktop](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon).
 
 #### Install system dependencies
 
-To use the photobooth first install following system dependencies:
+To use the photobooth, first install the following system dependencies:
 
-- [Latest stable Python](https://www.python.org/downloads/) Please use the link, the Microsoft Store version is not recommended.
+- [Latest stable Python](https://www.python.org/downloads/). Please use the link; the Microsoft Store version is not recommended.
 - That's it ✔️
 
 ### Install using pip
 
-On Windows, using a global installation is most conventient. The global installation is described below. Of course, you can install the app using pipx or venvs on Windows also.
+On Windows, using a global installation is most convenient. The global installation is described below. Of course, you can install the app using pipx or venvs on Windows also.
 
 ```sh
 pip install --prefer-binary photobooth-app
@@ -307,4 +324,4 @@ Having trouble accessing the website or seeing error messages during installatio
 
 ### Setup Kiosk Mode
 
-There is no dedicated description to setup a kiosk mode on, yet.
+There is no dedicated guide for setting up kiosk mode on Windows yet.

@@ -1,7 +1,7 @@
 # Share and Print
 
 Sharing and printing media items are unified in the share configuration since v4.
-Similar to the actions for collages, images, ... the configuration allows multiple share settings. Every setting can be triggered by
+Similar to the actions for collages, images, etc., the configuration allows multiple share settings. Every setting can be triggered by
 
 - Touchscreen buttons in the gallery
 - [GPIO (Raspberry Pi only)](./gpio.md)
@@ -12,8 +12,11 @@ Similar to the actions for collages, images, ... the configuration allows multip
 
 The user can choose an item in the gallery to share or print. In the background, the photobooth-app invokes a custom command that needs to be set in the configuration beforehand.
 This way, sharing/printing works on all platforms for which a command is available.
-There is no feedback to the photobooth app about the status of the print job or the printer itself.
-If the paper is empty, the photobooth app will not know.
+The photobooth app gets no feedback about the print job itself.
+
+If you print to a real printer, you can let the app check the printer before a job: set **Printer Name** and enable **Check If Printer Is Idle**. The print is then rejected while the printer is not idle (for example still printing or out of paper, depending on what the printer driver reports), so jobs don't pile up in the print queue. The printer name is also available as `{printer_name}` in the command.
+
+Set **Max Shares** to limit the number of shares or prints (0 = unlimited).
 
 The configured command is split into an executable and arguments; it is **not run through a shell**. Placeholders such as `{filename}` and user-entered values are passed as single arguments, so values containing spaces remain intact. Shell features such as pipes, redirection, variable expansion, and command chaining are not supported. Put those operations in a separate script and configure the script path and its arguments here.
 
@@ -45,19 +48,19 @@ lp -d PRINTER_NAME_HERE -o landscape -o fit-to-page "{filename}"
 
 :::
 
-Set the command verified in the terminal to work well now in the app including the `{filename}` placeholder.
+Once the command works in the terminal, set it in the app, including the `{filename}` placeholder.
 
-If you use other commands, that work better in your installation, let me know in [GitHub Discussions](https://github.com/photobooth-app/photobooth-app/discussions/).
+If you use other commands that work better in your installation, let me know in [GitHub Discussions](https://github.com/photobooth-app/photobooth-app/discussions/).
 
 ::: info
 You might want to update to more recent driver packages. See following guide:
 <https://www.peachyphotos.com/blog/stories/building-modern-gutenprint/>
-Also you might need a ppd file. Here is one for [Canon Selphy CP1300](https://github.com/reuterbal/photobooth/blob/master/supplementals/Canon_SELPHY_CP1300.ppd) that works.
+Also, you might need a ppd file. Here is one for [Canon Selphy CP1300](https://github.com/reuterbal/photobooth/blob/master/supplementals/Canon_SELPHY_CP1300.ppd) that works.
 :::
 
 ### Example Setup Printing on Windows
 
-As first start use mspaint to test printing. Use following print command on windows.
+As a first test, use mspaint. Use the following print command on Windows.
 
 ::: code-group
 
@@ -67,9 +70,9 @@ mspaint /p "{filename}"
 
 :::
 
-Set the command verified in the terminal to work well now in the app including the `{filename}` placeholder.
+Once the command works in the terminal, set it in the app, including the `{filename}` placeholder.
 
-If you use other commands, that work better in your installation, let me know in [GitHub Discussions](https://github.com/photobooth-app/photobooth-app/discussions/).
+If you use other commands that work better in your installation, let me know in [GitHub Discussions](https://github.com/photobooth-app/photobooth-app/discussions/).
 
 ### Example Share to Telegram Group
 
@@ -111,14 +114,14 @@ send_photo "$1" "$2" > /dev/null
 
 :::
 
-Set following as command in the configuration of the app:
+Set the following as the command in the configuration of the app:
 
 ```sh
 /usr/local/bin/send_photo_to_tg {filename} "Here is the photo!"
 ```
 
-- Reference: [Github Discussions, thanks to baumrasen](https://github.com/photobooth-app/photobooth-app/discussions/275#discussioncomment-9582709)
+- Reference: [GitHub Discussions, thanks to baumrasen](https://github.com/photobooth-app/photobooth-app/discussions/275#discussioncomment-9582709)
 
 ## Troubleshooting
 
-- check photobooth error log
+- Check the photobooth error log.

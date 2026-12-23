@@ -2,8 +2,8 @@
 
 ## Standalone Gallery
 
-If you need a second screen for users to browse the gallery, this standalone gallery URL shall be a good entry point.
-It will not allow to escape the gallery as there is no button to return to frontpage.
+If you need a second screen for users to browse the gallery, this standalone gallery URL is a good entry point.
+It does not let users leave the gallery as there is no button to return to frontpage.
 
 <video controls loop muted autoplay >
   <source src="./assets/landingpage-standalone-gallery.mp4" type="video/mp4" />
@@ -13,7 +13,7 @@ It will not allow to escape the gallery as there is no button to return to front
 
 ## Standalone Slideshow
 
-Random slideshow to be used on second display in standalone mode. It will not allow to escape the gallery, there is no button to return to frontpage.
+Random slideshow to be used on second display in standalone mode. It does not let users leave the slideshow, there is no button to return to frontpage.
 
 <video controls loop muted autoplay >
   <source src="./assets/landingpage-standalone-slideshow.mp4" type="video/mp4" />

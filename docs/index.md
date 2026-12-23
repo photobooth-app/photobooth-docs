@@ -29,15 +29,15 @@ hero:
 features:
     - icon: 🏃
       title: Set up in 5 minutes
-      details: Install the photobooth-app and run it in minutes! If you have never used Python before, no worries, there is a complete installation guide available!
+      details: "Install the photobooth-app and run it in minutes! If you have never used Python before, no worries: there is a complete installation guide!"
       link: /setup/installation
     - icon: 😎
-      title: Create 3d Wigglegrams
-      details: Create stunning 3d wigglegrams using a multicamera array! Available since v8.5.
+      title: Create 3D Wigglegrams
+      details: Create stunning 3D wigglegrams using a multicamera array! Available since v8.5.
       link: /wigglegramcamera/
     - icon: 📸
       title: All camera types supported
-      details: Use your DSLR, webcamera or Raspberry Pi Camera with the photobooth-app. You can even use 2 cameras at the same time, one for liveview, one for stills.
+      details: "Use your DSLR, webcam or Raspberry Pi Camera with the photobooth-app. You can even use 2 cameras at the same time: one for live preview, one for stills."
 ---
 
 <div style="margin-top:50px;"></div>

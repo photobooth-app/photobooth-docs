@@ -1,3 +1,3 @@
 # Reference
 
-See references on sub chapters.
+See the subpages for reference material.
