@@ -6,16 +6,13 @@ head:
     - - link
       - rel: preload
         as: image
-        href: /assets/logo-text-blue-transparent.png
+        href: /assets/hero/app.webp
         fetchpriority: high
 
 layout: home
 hero:
     name: Photobooth-App
     text: Open-source, perfect for your DIY build!
-    image:
-        src: /assets/logo-text-blue-transparent.png
-        alt: The Photobooth-App
     actions:
         - theme: brand
           text: Find out more
