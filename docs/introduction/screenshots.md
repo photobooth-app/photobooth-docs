@@ -30,6 +30,6 @@ aside: false
 </figure>
 
 <figure>
-  <img data-zoomable src="/assets/screenshots/admin_status.png" alt="View latest logs and status information in the admin panel" width=400>
-  <figcaption>View latest logs and status information in the admin panel</figcaption>
+  <img data-zoomable src="/assets/screenshots/admin_status.png" alt="View the latest logs in the admin panel" width=400>
+  <figcaption>View the latest logs in the admin panel</figcaption>
 </figure>

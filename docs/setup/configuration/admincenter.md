@@ -25,7 +25,7 @@ The default password to log in to the admin center is `0000`.
     - Install service: Install the systemd service automatically.
     - Uninstall service: If the service should not start on boot, uninstall the service. The webfrontend is not accessible until manually started again or the service is installed like described in the installation.
 
-### Local UI Settings
+### Language
 
 The app supports several languages, many of these are translated automatically using AI.
 If the translation is off and you want to improve it, [you are very much invited 🤝](https://github.com/photobooth-app/photobooth-app/blob/main/CONTRIBUTING.md#help-to-translate-the-app)
@@ -71,8 +71,9 @@ The filebrowser allows you to
 
 ## Help
 
-Collection of information that might be helpful.
-Also the REST-API documentation is linked. It's interactive, so you can test the REST-API right in your browser.
+Collection of links that might be helpful to get started. Open the menu (arrow next to `Logs`) to find the help page, the REST-API documentation and the link to this website.
+
+The [REST-API documentation](../../reference/api.md) is available at <http://localhost:8000/api/doc>. It's interactive, so you can test the REST-API right in your browser.
 
 <figure>
   <img src="/assets/screenshots/admincenter-help.jpg" width="500">
