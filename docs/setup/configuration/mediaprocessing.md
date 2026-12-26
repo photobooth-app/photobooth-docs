@@ -74,7 +74,7 @@ How much is needed differs from camera to camera.
 Instead of trying out values, let the photobooth measure it with any smartphone:
 
 1. Open the camera settings in the admin center, save pending changes and press **Calibrate audio delay with a phone** below Audio Delay.
-2. Scan one of the QR codes. The test video comes either from the photobooth (same network) or from [this website](https://photobooth-app.org/audio-delay-calibration/) (needs internet). Press start on the phone and turn up its volume.
+2. Scan the QR code with the phone, it opens the [test video](./audio_delay_calibration) (needs internet). Start the video and turn up the volume of the phone.
 3. Hold the screen of the phone in front of the camera and press **Start recording**. It takes about ten seconds.
 4. Apply the suggested value and save.
 
