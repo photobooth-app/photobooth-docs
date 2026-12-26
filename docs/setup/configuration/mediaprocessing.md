@@ -69,6 +69,17 @@ Only complete silence counts. A normal microphone always picks up a little noise
 
 How much is needed differs from camera to camera.
 
+#### Calibrate the audio delay with a phone
+
+Instead of trying out values, let the photobooth measure it with any smartphone:
+
+1. Open the camera settings in the admin center, save pending changes and press **Calibrate audio delay with a phone** below Audio Delay.
+2. Scan one of the QR codes. The test video comes either from the photobooth (same network) or from [this website](https://photobooth-app.org/audio-delay-calibration/) (needs internet). Press start on the phone and turn up its volume.
+3. Hold the screen of the phone in front of the camera and press **Start recording**. It takes about ten seconds.
+4. Apply the suggested value and save.
+
+The screen flashes while a voice says "ta", the photobooth compares when it sees and hears it. If the measurement is doubtful, you get the reason instead of a value. Calibrate again after changing the camera or the microphone.
+
 ### 3D Wigglegram-Pipeline in Multicamera Setups
 
 The wigglegram pipeline runs steps in the following sequence:
