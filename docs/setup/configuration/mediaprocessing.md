@@ -60,7 +60,14 @@ Videos start muted on the photobooth screen and in the gallery, a button turns t
 
 If there is no microphone or it delivers only silence, for example because it is muted, the video is saved anyway and a warning is shown.
 
-If you hear something before you see it, increase **Audio Delay** in the camera settings. Cameras deliver their pictures later than the microphone delivers the sound, and how much later differs from camera to camera.
+Only complete silence counts. A normal microphone always picks up a little noise, so a quiet room does not trigger the warning. Some microphones have a noise suppression that removes all of it, for example the Insta360 Link 2C Pro webcam. With such a microphone the warning also appears if no speech was detected during a video, although the microphone works. To test it, say something while the video is recorded.
+
+**Audio Delay** in the camera settings shifts the sound against the picture, in both directions:
+
+- You hear something before you see it: increase the value. Cameras often deliver their pictures later than the microphone delivers the sound.
+- You hear something only after you see it: use a negative value. The Insta360 Link 2C Pro on a Linux PC needs about -145, for example.
+
+How much is needed differs from camera to camera.
 
 ### 3D Wigglegram-Pipeline in Multicamera Setups
 
