@@ -50,9 +50,9 @@ Some basic options are currently available:
 1. The maximum duration of a video. The capture process is stoppable by the user before the maximum duration is reached but will be stopped at the latest when the maximum duration has elapsed.
 2. Enable the boomerang option to append the video in reverse.
 3. Choose the frame rate of the video.
-4. Record audio. It is off by default. Boomerang videos have no sound, so disable the boomerang option as well.
+4. New since v10: Record audio. It is off by default. Boomerang videos have no sound, so disable the boomerang option as well.
 
-#### Audio
+#### Audio (New in v10)
 
 The photobooth records with the default microphone of the system, choose it in the sound settings of your operating system. The system must allow the app to use the microphone (privacy settings on Windows and macOS). On Linux the PortAudio library is required (`libportaudio2`).
 
