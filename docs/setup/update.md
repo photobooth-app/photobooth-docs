@@ -29,6 +29,16 @@ Or zip the photobooth-data directory:
 zip -r photobooth-data_backup_$(date +%Y-%m-%d_%H-%M-%S).zip ~/photobooth-data
 ```
 
+## New system dependency in v10
+
+Videos can have sound since v10. On Linux this needs the PortAudio library, install it once:
+
+```sh
+sudo apt -y install libportaudio2
+```
+
+Without it the photobooth runs as before, videos are saved without sound.
+
 ## Update with pipx
 
 ```sh

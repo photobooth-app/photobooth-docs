@@ -45,7 +45,7 @@ The following dependencies need to be installed for Raspberry Pi OS 64-bit.
 Adjust the list for Debian/Ubuntu. Picamera2 is only available for Raspberry Pi.
 
 ```sh
-sudo apt -y install ffmpeg libturbojpeg0 libgl1 libgphoto2-dev fonts-noto-color-emoji
+sudo apt -y install ffmpeg libturbojpeg0 libgl1 libgphoto2-dev fonts-noto-color-emoji libportaudio2
 sudo apt -y install libexif12 libgphoto2-6t64 libgphoto2-port12t64 libltdl7
 sudo apt -y install python3-dev
 sudo apt -y install chromium
