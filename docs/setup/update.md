@@ -4,10 +4,18 @@
 
 ::: info
 
-Back up your data before updating. Only upgrades from the previous major version to the current one (v9 to v10) have been tested.
+Stop the booth and back up your data before updating. Only upgrades from the previous major version to the current one (v9 to v10) have been tested.
 
-Choose the method you used to install the app: [pipx](#update-with-pipx), [a virtual environment](#upgrade-in-virtual-environment) or [a global installation](#upgrade-global).
+Choose the method you used to install the app: [pipx](#update-with-pipx) (Linux and macOS), [a global installation](#upgrade-global) (Windows) or [a virtual environment](#upgrade-in-virtual-environment) you created yourself.
 :::
+
+## Stop the booth
+
+If the app runs as a service on Linux, stop it. If you started it in a terminal or PowerShell, press **Ctrl+C** there.
+
+```sh
+systemctl --user stop photobooth-app.service
+```
 
 ## Backup
 
@@ -23,6 +31,12 @@ Or zip the photobooth-data directory:
 
 ```sh
 zip -r photobooth-data_backup_$(date +%Y-%m-%d_%H-%M-%S).zip ~/photobooth-data
+```
+
+On Windows, copy the folder with PowerShell:
+
+```powershell
+Copy-Item -Recurse "$HOME\photobooth-data" "$HOME\photobooth-data_backup_$(Get-Date -Format yyyy-MM-dd)"
 ```
 
 ## From v9 to v10
@@ -76,14 +90,21 @@ pip install --upgrade photobooth-app
 
 ## Upgrade global
 
-To upgrade to the latest release, use pip:
+This is how the [Windows installation](./installation.md#windows) works. To upgrade to the latest release, use pip in PowerShell:
 
-```sh
-pip install --upgrade photobooth-app
+```powershell
+py -m pip install --upgrade --prefer-binary photobooth-app
 ```
 
-Afterwards, restart the photobooth.
-If the app doesn't show up again, check the [troubleshooting](../help/troubleshooting.md) page.
+## Start the booth again
+
+Start the service, or [start the app by hand](./installation.md#stop-and-restart) as before.
+
+```sh
+systemctl --user start photobooth-app.service
+```
+
+Open the gallery to check that your photos are there, then take a test photo. If the app doesn't show up again, check the [troubleshooting](../help/troubleshooting.md) page.
 
 ## Update to development versions
 

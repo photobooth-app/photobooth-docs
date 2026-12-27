@@ -78,7 +78,7 @@ The default configuration already contains triggers for the default actions.
 
 ### UI buttons
 
-For a photo-only booth, open **Configuration → App → Triggers → UI buttons**. Leave **Image** enabled and turn off **Enabled** for the other capture buttons. Save and check the home screen. You can turn the buttons back on later.
+For a photo-only booth, open **Configuration → App → Triggers → UI buttons**. Leave **Image** enabled and turn off **Enabled** for the other capture buttons. Save and check the home screen. You can turn the buttons back on later. The same list holds the [share and print buttons](./share_print.md) of the gallery, which do nothing useful until you set them up.
 
 To add a button for a new action, add an entry under **UI buttons**, select the **Action**, enter a **Title** and save. Test the button and check that it starts the intended countdown.
 

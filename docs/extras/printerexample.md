@@ -4,7 +4,7 @@ This example uses a Dai Nippon Printing (DNP) DS-RX1HS dye-sublimation printer o
 
 ## Print Function Setup
 
-Follow the [Share and Print guide](../setup/configuration/share_print.md) to enable the **Print** button. Then return here to configure the print command.
+Follow the [Share and Print guide](../setup/configuration/share_print.md) to see how the gallery's **Direct Print** button works. Then return here to set up the printer.
 
 ## Image Output Setup
 
@@ -92,8 +92,8 @@ Note: you can also create and use named _printer instances_ that map to a predef
 
 #### 4. Finish Print Setup in Photobooth
 
-1. In the Admin Center, go to **Configuration → App → Share** and open the print action you created earlier.
+1. In the Admin Center, go to **Configuration → App → Share** and open the **Printing** action.
 2. Paste the command into **Share Command** and save.
-3. Open a photo in the gallery and press the print button to test it.
+3. Open a photo in the gallery and press **Direct Print** to test it.
 
 To offer different print quality, finishes or numbers of copies, create a separate print action for each option.

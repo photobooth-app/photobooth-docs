@@ -5,11 +5,20 @@
 Open <http://localhost:8000> on the photobooth first. The app listens on port `8000` by default.
 
 - **The page opens locally.** On another device, connect to the same network and replace `localhost` with the photobooth's hostname or IP address. If the page still doesn't open, check the network connection.
-- **The page doesn't open locally.** Check the app configuration and [review the logs](./troubleshooting.md). The app may have stopped.
+- **The page doesn't open locally.** The app may have stopped or failed to start. [Start it by hand](./troubleshooting.md#manually-start-the-app) and read the messages in the terminal.
+- **Only other devices can't connect to a Windows booth.** Check that Windows Firewall allows Python on your network.
 
 ## Photobooth command not found
 
-If you see a warning like the following during pip installation and photobooth doesn't start, check the PATH variable:
+If you installed the app with pipx, run the following command, then close and reopen the terminal:
+
+```sh
+pipx ensurepath
+```
+
+On Windows, start the app with `py -m photobooth` instead.
+
+If you installed with pip on Linux and see a warning like the following during pip installation and photobooth doesn't start, check the PATH variable:
 
 ```text
 The script `photobooth` is installed in '/home/pi/.local/bin' which is not on PATH.
@@ -103,8 +112,8 @@ It's possible to use two webcams at the same time (one for stills, one for the l
 If you have issues with the Wi-Fi connection on a Raspberry Pi, it might be due to the power management settings of the Wi-Fi adapter.
 [Disable the power-save mode as described in the installation guide](../setup/installation.md#wi-fi).
 
-Check if power management is off by checking the output of the following command:
+Check that power saving is off. If your adapter has a different name, replace `wlan0`.
 
 ```bash
-iwconfig wlan0
+iw dev wlan0 get power_save
 ```

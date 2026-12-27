@@ -2,6 +2,8 @@
 
 The photobooth supports Raspberry Pi GPIO to trigger actions.
 
+GPIO buttons are off on a new installation. [Wire your buttons](#raspberry-pi-gpio-wiring), then [turn on the bindings](#configure).
+
 ## Default Pins
 
 | Action                      | GPIO | Trigger on |

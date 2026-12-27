@@ -4,15 +4,15 @@ A backend is the part of the app that talks to a camera. If you haven't taken a 
 
 Connect your camera, close other apps using it and follow the link for your model below. Once you know the device and settings, [assign the camera to its tasks](#add-and-assign-the-cameras).
 
-| Camera                      | Backend          | Platforms           |
-| --------------------------- | ---------------- | ------------------- |
-| Raspberry Pi Camera Modules | [`picamera2`](#picamera2)      | Raspberry Pi        |
-| DSLR                        | [`gphoto2`](#gphoto2)        | Linux, macOS          |
-| DSLR                        | [`digicamcontrol`](#digicamcontrol) | Windows             |
-| USB Webcams                 | [`pyav`](#webcam-pyav)           | Windows, Linux, macOS |
-| USB Webcams                 | [`v4l2`](#webcam-v4l2)           | Linux               |
-| Olympus/OM System Wi-Fi     | [`olympus`](#olympus-wi-fi)        | Linux               |
-| Wigglegram camera array     | [`wigglecam`](#wigglecam)      | Windows, Linux, macOS |
+| Camera                      | Backend                             | Platforms             |
+| --------------------------- | ----------------------------------- | --------------------- |
+| Raspberry Pi Camera Modules | [`picamera2`](#picamera2)           | Raspberry Pi          |
+| DSLR                        | [`gphoto2`](#gphoto2)               | Linux, macOS          |
+| DSLR                        | [`digicamcontrol`](#digicamcontrol) | Windows               |
+| USB Webcams                 | [`pyav`](#webcam-pyav)              | Windows, Linux, macOS |
+| USB Webcams                 | [`v4l2`](#webcam-v4l2)              | Linux                 |
+| Olympus/OM System Wi-Fi     | [`olympus`](#olympus-wi-fi)         | Linux                 |
+| Wigglegram camera array     | [`wigglecam`](#wigglecam)           | Windows, Linux, macOS |
 
 You can use one camera for all tasks or combine backends. For example, use a DSLR for still photos and a webcam for live preview and video.
 
@@ -151,6 +151,13 @@ If the camera does not support live preview, consider setting up the app with tw
 The main camera would be the DSLR to take high-quality images, while the live stream is captured from a secondary backend.
 A webcam or Raspberry Pi camera module is best suited as the secondary backend.
 
+Before you add the camera, connect it by USB, switch it on and turn off its automatic power-off. To check that Linux finds it, install the gphoto2 command and list the cameras:
+
+```bash
+sudo apt -y install gphoto2
+gphoto2 --auto-detect
+```
+
 Now finish the setup:
 
 - Add a camera backend of type **Gphoto2**
@@ -285,6 +292,5 @@ Restart digiCamControl after configuring it.
 
 DSLR cameras from different manufacturers may behave differently. There are some settings that might need to be adjusted if autofocus is slow or a preview cannot be generated.
 If adjusting the settings doesn't resolve the issue, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
-
 
 After configuring the backend, [assign the camera and take a test photo](#add-and-assign-the-cameras).

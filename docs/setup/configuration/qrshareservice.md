@@ -146,7 +146,7 @@ Create a public folder link in Nextcloud. For example, if the link is `https://n
 
 For local sharing, connect the photobooth and guests' phones to a network that lets phones reach the booth. No cloud remote is required. The Synchronizer plugin still generates the QR code.
 
-First, find the booth’s local IPv4 address. Run `hostname -I` on the Pi or `ipconfig` on Windows and look for the address of the connected adapter. For example, if it is `192.168.1.42`, open `http://192.168.1.42:8000` on the phone. If the home screen doesn’t load, check whether the Wi-Fi network isolates devices from each other. A QR code will only work once the phone can reach that address.
+First, find the booth’s local IPv4 address. Run `hostname -I` on Linux or `ipconfig` on Windows and look for the address of the connected adapter. On a Mac, the address is shown in the network settings. For example, if it is `192.168.1.42`, open `http://192.168.1.42:8000` on the phone. If the home screen doesn’t load, check whether the Wi-Fi network isolates devices from each other. A QR code will only work once the phone can reach that address.
 
 1. Open **Configuration → Synchronizer → Common**.
 2. Turn on **Enabled**, **Enable Share Links** and **Use Custom QR URL**.
@@ -158,6 +158,6 @@ http://photobooth:8000/sharepage/#?url=http://photobooth:8000/media/full/{identi
 
 Replace both occurrences of `photobooth:8000` with the same reachable hostname or IP address and port. The app substitutes the item's UUID for `{identifier}` and its revision for `{revision}` so edits refresh in the browser. The optional `{filename}` placeholder is for custom servers that use filenames. The [built-in media route](../../reference/datastorage.md) uses the UUID.
 
-Keep **Show QR Code in Gallery** enabled under **Configuration → App → User Interface**. Open a photo in the gallery and scan its code from the phone. Check that the correct photo downloads. If you move to another network, check the booth’s address again and update both occurrences in the template.
+Keep **Show QR Code in Gallery** enabled under **Configuration → App → User Interface**. Open a photo in the gallery and scan its code from the phone. Check that the correct photo downloads. The address can change after a restart or on another network. Reserve it for the booth in your router, or check it before each event and update both occurrences in the template.
 
 The built-in sharepage supports downloads over HTTP. Its **Share** button requires HTTPS and browser support for web sharing.

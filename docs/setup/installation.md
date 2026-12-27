@@ -250,7 +250,7 @@ sudo apt install python3-dev python3-venv pipx ffmpeg libturbojpeg0 libgl1 libgp
 pipx ensurepath
 ```
 
-Reopen the terminal, run `pipx install photobooth-app --pip-args='--prefer-binary'` and follow the [Linux first start steps](#first-start). Use your existing browser. The Picamera2 and labwc instructions are specific to the Pi setup.
+Reopen the terminal, run `pipx install photobooth-app --pip-args='--prefer-binary'` and follow the [Linux first start steps](#first-start). Use your existing browser and press **F11** for full screen. To start the app automatically, use the [automatic service setup](#automatic-service-setup). The Picamera2 and labwc instructions are specific to the Pi setup.
 
 ## macOS
 
@@ -277,7 +277,9 @@ Set-Location "$HOME\photobooth-data"
 py -m photobooth
 ```
 
-Leave PowerShell open while the booth is running. For an event, disable sleep and the display timeout. Try a [USB webcam](./configuration/camera_setup.md#webcam-pyav) first if you have one. The Windows DSLR backend requires [digiCamControl](./configuration/camera_setup.md#digicamcontrol), which is no longer maintained.
+Leave PowerShell open while the booth is running. If Windows Firewall asks about network access, allow it on private networks so phones and other devices can reach the booth.
+
+For an event, disable sleep and the display timeout and press **F11** in the browser for full screen. There is no guide for starting the app and browser automatically on Windows yet, so start them by hand after a reboot. Try a [USB webcam](./configuration/camera_setup.md#webcam-pyav) first if you have one. The Windows DSLR backend requires [digiCamControl](./configuration/camera_setup.md#digicamcontrol), which is no longer maintained.
 
 ## Take your first photo
 
