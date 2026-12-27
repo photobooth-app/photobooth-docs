@@ -13,37 +13,37 @@ layout: page
 
 <h2>What your guests do</h2>
 <div class="tour-row">
-<img src="../assets/tour/countdown.jpg" alt="Live preview with the countdown running">
+<img data-zoomable src="../assets/tour/countdown.jpg" alt="Live preview with the countdown running">
 <div><h3>Tap and smile</h3><p>A countdown over the live preview, so everyone knows when to smile.</p></div>
 </div>
 <div class="tour-row flip">
-<img src="../assets/tour/more-than-photos.jpg" alt="A collage, an animation, a video recording and a wigglegram">
+<img data-zoomable src="../assets/tour/more-than-photos.jpg" alt="A collage, an animation, a video recording and a wigglegram">
 <div><h3>More than photos</h3><p>Collages, animations, videos with sound and 3D <a href="/wigglegramcamera/">wigglegrams</a>.</p></div>
 </div>
 <div class="tour-row">
-<img src="../assets/tour/filter.jpg" alt="The filter selection showing the same picture in nine looks">
+<img data-zoomable src="../assets/tour/filter.jpg" alt="The filter selection showing the same picture in nine looks">
 <div><h3>Pick a look</h3><p>Change the filter after the shot.</p></div>
 </div>
 <div class="tour-row flip">
-<img src="../assets/tour/background.jpg" alt="The same picture before and after the background was replaced by a starry sky">
+<img data-zoomable src="../assets/tour/background.jpg" alt="The same picture before and after the background was replaced by a starry sky">
 <div><h3>A new backdrop</h3><p>AI removes the background and puts you somewhere else, right on the booth.</p></div>
 </div>
 <div class="tour-row">
-<img src="../assets/tour/take-home.jpg" alt="A finished picture with QR code, print and mail buttons">
+<img data-zoomable src="../assets/tour/take-home.jpg" alt="A finished picture with QR code, print and mail buttons">
 <div><h3>Take it home</h3><p>Scan the QR code, print or mail the picture.</p></div>
 </div>
 
 <h2>What you do</h2>
 <div class="tour-row">
-<img src="../assets/screenshots/layout_editor.png" alt="The layout editor with a collage">
+<img data-zoomable src="../assets/screenshots/layout_editor.png" alt="The layout editor with a collage">
 <div><h3>Design your own layouts</h3><p>Place photos, texts and images right in the browser.</p></div>
 </div>
 <div class="tour-row flip">
-<img src="../assets/screenshots/admin_config_ui.png" alt="User interface settings in the admin center">
+<img data-zoomable src="../assets/screenshots/admin_config_ui.png" alt="User interface settings in the admin center">
 <div><h3>Make it yours</h3><p>Colors, theme and what the home screen shows, cameras and triggers: it's all in the admin center. The app speaks 23 languages.</p></div>
 </div>
 <div class="tour-row">
-<img src="../assets/projects/reference/reference_img3.jpg" alt="The 3D-printed photobooth on a tripod at a party">
+<img data-zoomable src="../assets/projects/reference/reference_img3.jpg" alt="The 3D-printed photobooth on a tripod at a party">
 <div><h3>Build your booth</h3><p>Use a DSLR, Raspberry Pi camera or webcam on Raspberry Pi, Linux or Windows. Or print our <a href="/3dprintedphotobooth/">reference box</a> in 3D.</p></div>
 </div>
 
