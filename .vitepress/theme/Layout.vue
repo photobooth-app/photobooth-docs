@@ -4,6 +4,7 @@ import { onMounted } from "vue";
 import { useRouter } from "vitepress";
 import mediumZoom from "medium-zoom";
 import HeroWindows from "./HeroWindows.vue";
+import NotFound from "./notfound/NotFound.vue";
 
 const { Layout } = DefaultTheme;
 const router = useRouter();
@@ -26,6 +27,9 @@ router.onAfterRouteChange = setupMediumZoom;
   <Layout>
     <template #home-hero-image>
       <HeroWindows />
+    </template>
+    <template #not-found>
+      <NotFound />
     </template>
   </Layout>
 </template>
