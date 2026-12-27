@@ -8,8 +8,8 @@ See an example using the 4x4 led matrix module:
 
 <figure>
   <video controls playsinline>
-    <source src="../assets/wled/wled-4x4-matrix-demo.mp4" type="video/mp4">
-    <source src="../assets/wled/wled-4x4-matrix-demo.webm" type="video/webm">
+    <source src="../../assets/wled/wled-4x4-matrix-demo.mp4" type="video/mp4">
+    <source src="../../assets/wled/wled-4x4-matrix-demo.webm" type="video/webm">
     </video>
   <figcaption>This is a dummy frontplate. First, a still is captured using the left "camera". Second is a multicamera capture to create a wigglegram. Last, a video is taken.</figcaption>
 </figure>
@@ -35,12 +35,12 @@ On the [D1 mini board](https://www.wemos.cc/en/latest/d1/d1_mini_lite.html#pin),
 :::
 
 <figure>
-  <img alt="WLED ring light for the photobooth-app" src="../assets/wled/photo-wled-ringlight.jpg">
+  <img alt="WLED ring light for the photobooth-app" src="../../assets/wled/photo-wled-ringlight.jpg">
   <figcaption>Photo of the setup using a WS2812 ring light: The ESP is connected via USB to power the device and communicate with the app. The ring light is mounted around the camera lens in the 3D-printed box.</figcaption>
 </figure>
 
 <figure>
-  <img alt="WLED 4x4 matrix for the photobooth-app" src="../assets/wled/photo-wled-4x4-matrix.jpg">
+  <img alt="WLED 4x4 matrix for the photobooth-app" src="../../assets/wled/photo-wled-4x4-matrix.jpg">
   <figcaption>Example setup using a WS2812 4x4 matrix: The LED/ESP (here an ESP32) works the same way as the ring light but has a different shape and allows for other animations, such as lighting half of the matrix to display an arrow.</figcaption>
 </figure>
 

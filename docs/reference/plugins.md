@@ -3,7 +3,7 @@
 Use Python plugins to extend the app's backend (available since v6). Support for plugin development is limited, but you can ask questions in GitHub Discussions.
 
 ::: info
-To configure an existing plugin, see [AI Restyler](../setup/plugins/ai-restyler.md), [GPIO Lights](../setup/plugins/gpio-lights.md), [Pilgram2](../setup/configuration/mediaprocessing.md#color-filter), [WLED](../extras/wled.md), [Commander](../setup/configuration/commander.md) or [Synchronize](../setup/configuration/synchronize.md).
+To configure an existing plugin, see [AI Restyler](../setup/plugins/ai-restyler.md), [GPIO Lights](../setup/plugins/gpio-lights.md), [Pilgram2](../setup/configuration/mediaprocessing.md#color-filter), [WLED](../setup/plugins/wled.md), [Commander](../setup/plugins/commander.md) or [Synchronize](../setup/configuration/synchronize.md).
 :::
 
 ## Built-in plugins {#plugins-built-in}

@@ -1,6 +1,6 @@
 # GPIO Lights
 
-Use **GPIO Lights** to switch a light on while guests pose and off after the shot. Each light has its own output pin, polarity and list of events. For animated LED effects, see [WLED](../../extras/wled.md).
+Use **GPIO Lights** to switch a light on while guests pose and off after the shot. Each light has its own output pin, polarity and list of events. For animated LED effects, see [WLED](wled.md).
 
 ## Set up a light
 

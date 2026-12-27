@@ -115,9 +115,9 @@ export default defineConfig({
                     collapsed: false,
                     items: [
                         { text: "AI Restyler", link: "/setup/plugins/ai-restyler" },
-                        { text: "Commander", link: "/setup/configuration/commander" },
+                        { text: "Commander", link: "/setup/plugins/commander" },
                         { text: "GPIO Lights", link: "/setup/plugins/gpio-lights" },
-                        { text: "WLED", link: "/extras/wled" },
+                        { text: "WLED", link: "/setup/plugins/wled" },
                     ],
                 },
                 {
@@ -144,7 +144,6 @@ export default defineConfig({
                 { text: "Buzzer", link: "/extras/buzzer" },
                 { text: "UPS", link: "/extras/ups" },
                 { text: "Printer Example", link: "/extras/printerexample" },
-                { text: "WLED", link: "/extras/wled" },
                 { text: "Wi-Fi and Hotspot", link: "/extras/wifi" },
             ],
 

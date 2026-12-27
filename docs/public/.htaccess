@@ -19,3 +19,7 @@ ErrorDocument 404 /404.html
 
 # The "Introduction" section is now "Tour": keep old links working
 RedirectMatch 301 ^/introduction(/.*)?$ /tour$1
+
+# The WLED and Commander pages moved to Setup > Plugins
+RedirectMatch 301 ^/extras/wled(\.html)?/?$ /setup/plugins/wled
+RedirectMatch 301 ^/setup/configuration/commander(\.html)?/?$ /setup/plugins/commander
