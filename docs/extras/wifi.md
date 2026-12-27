@@ -1,15 +1,15 @@
 # Wi-Fi and Hotspot
 
-At home, prefer your local Wi-Fi with endless data. If it is not available, connect to a mobile hotspot for online sync.
+Set Raspberry Pi OS to prefer your home Wi-Fi and use a mobile hotspot for online sync when you're away.
 
-Raspberry Pi OS manages networks with NetworkManager. Add both networks while they are in range:
+Add both networks to NetworkManager while they're in range. Replace the example network names and passwords with your own.
 
 ```sh
 sudo nmcli device wifi connect "homewifi" password "passwordOfhomewifi"
 sudo nmcli device wifi connect "mobileexpensivewifi" password "passwordOfmobileexpensivewifi"
 ```
 
-Then set the priorities. The network with the higher value is preferred:
+Set a higher priority for your home network. In this example, the home network has priority 10 and the hotspot has priority 5.
 
 ```sh
 sudo nmcli connection modify "homewifi" connection.autoconnect-priority 10

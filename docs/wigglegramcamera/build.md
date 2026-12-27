@@ -28,7 +28,7 @@ The wigglecam is a new feature and subject to change. You can help improve it by
 
 - 1x Network Switch with at least 5 ports
 - 1x Ethernet cable
-- 1x Raspberry Pi 4/5 running the photobooth-app
+- 1x Raspberry Pi 4/5 running the app
 
 #### Per Node
 
@@ -50,7 +50,7 @@ Multiply the quantities below by the number of cameras in your array. The standa
 
 ## Network Setup
 
-The nodes and the system with the photobooth-app need to be able to talk reliably with each other. The [playbook that installs the node software](./install-nodes.md) disables Wi-Fi on the nodes, so connect them via Ethernet.
+The nodes and the system with the app need to be able to talk reliably with each other. The [playbook that installs the node software](./install-nodes.md) disables Wi-Fi on the nodes, so connect them via Ethernet.
 
 Please note that the nodes should be able to access the internet later so they can receive updated software. It is recommended to use a router in the photobooth during events. If the router also provides internet access, you can use it to update the software when needed.
 If not, you can disconnect the photobooth router and connect the photobooth network to your home router for updates.

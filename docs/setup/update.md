@@ -4,18 +4,14 @@
 
 ::: info
 
-Depending on your installation method, select the update method.
+Back up your data before updating. Only upgrades from the previous major version to the current one (v9 to v10) have been tested.
 
-Updates are tested only from the last major version to the current one (v9->v10).
-
-Backing up your data before an update is highly recommended.
+Choose the method you used to install the app: [pipx](#update-with-pipx), [a virtual environment](#upgrade-in-virtual-environment) or [a global installation](#upgrade-global).
 :::
 
 ## Backup
 
-Backing up your data is as easy as copying the working directory of the app.
-All data the app creates/uses is stored within the working directory - if you back up this directory, everything is covered.
-If you installed the app according to the installation guide, the working directory is `~/photobooth-data/`.
+Copy the entire working directory to preserve your photos, settings and other app data. If you followed the installation guide, this directory is `~/photobooth-data/`.
 
 On Linux, you can create a backup, for example, with the following command:
 

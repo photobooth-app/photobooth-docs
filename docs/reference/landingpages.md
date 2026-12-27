@@ -1,9 +1,10 @@
 # Landing Pages
 
+For a second screen, choose the standalone gallery or slideshow. Neither includes a button to return to the front page. In the URLs below, replace `IP` with the photobooth's IP address. The `localhost` examples work on the photobooth itself.
+
 ## Standalone Gallery
 
-If you need a second screen for users to browse the gallery, this standalone gallery URL is a good entry point.
-It does not let users leave the gallery as there is no button to return to the front page.
+Use the gallery when guests want to browse photos themselves.
 
 <video controls loop muted autoplay >
   <source src="./assets/landingpage-standalone-gallery.mp4" type="video/mp4" />
@@ -13,7 +14,7 @@ It does not let users leave the gallery as there is no button to return to the f
 
 ## Standalone Slideshow
 
-Use this random slideshow on a second display in standalone mode. It does not let users leave the slideshow because there is no button to return to the front page.
+Use the slideshow to display photos in random order without guest input.
 
 <video controls loop muted autoplay >
   <source src="./assets/landingpage-standalone-slideshow.mp4" type="video/mp4" />
@@ -23,8 +24,9 @@ Use this random slideshow on a second display in standalone mode. It does not le
 
 ## Slideshow on Inactivity
 
-After a configurable timeout, a slideshow is automatically started. There is a button to stop the random slideshow so users can start using the photobooth again.
-While the photobooth is inactive, the livestream is stopped and the camera is also set to standby. This saves energy and avoids overheating the camera's sensor.
+After the inactivity timeout you set, the booth starts a random slideshow. Guests can stop it to use the booth again.
+
+While the slideshow runs, the app stops the live preview and puts the camera in standby to save energy and help prevent overheating.
 
 ![landing page standby slideshow random images display](./assets/landingpage-standby-slideshow-random.png)
 

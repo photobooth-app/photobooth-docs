@@ -1,19 +1,21 @@
 # Post-Processing Captures
 
-When all captures for an action (such as a single photo, collage or animation) are complete, the media is post-processed. Every action offers additional settings to adjust the post-processing to your needs. During finalization, the app applies all steps consecutively to a copy of the captures and finally presents the item to the user. This way, the original capture always remains intact so it can be downloaded from the photobooth after the event.
+After a capture finishes, the app processes a copy and shows the result to the guest. The original stays available for download after the event.
 
 ## Pipelines
 
-Each action has a predefined post-processing pipeline consisting of several predefined steps. The steps can be enabled or disabled and offer additional settings like colors, texts, fonts, etc.
-The post-processing is configured per action in the admin center. Since each action has its own settings, you can have multiple collages, each themed with a different frame.
+A pipeline is the sequence of processing steps for an action. In the Admin Center, you can turn individual steps on or off and choose colors, text and fonts. Each action has its own settings, so two collage actions can use different frames.
 
-When a pixel coordinate needs to be given, the coordinate origin is top/left, so (0/0) refers to the top-left edge of an image.
+If you enter pixel coordinates manually, `(0, 0)` is the top-left corner of the image.
 
 ## Layout Editor
 
-Image, collage and animation actions have a layout editor, so you don't need to work out pixel coordinates by hand. In **Configuration → App → Actions**, press **Open layout editor** on an action.
+For single images, collages and animations, use the layout editor to position elements visually.
 
-In the editor, you set up the canvas, place captures, images and texts with the mouse or by touch, order the layers, fill the layout with sample photos from your camera and render a preview with filters applied. Press the apply button to take over the layout, then **Save** the configuration to keep it.
+1. Go to **Configuration → App → Actions** and select **Open layout editor** for the action.
+2. Set the canvas size. Use a mouse or touchscreen to place captures, images and text, then arrange the layers.
+3. Fill the layout with sample photos from your camera and preview the result with filters applied.
+4. Apply the layout, then select **Save** to keep your changes.
 
 <figure>
   <img data-zoomable src="/assets/screenshots/layout_editor.png" width="500">
@@ -37,7 +39,7 @@ The single-image pipeline runs steps in the following sequence:
 The collage pipeline runs steps in the following sequence:
 
 1. Run the single-image steps (background removal, pilgram2, etc.).
-2. Merge captured images and predefined images on one canvas. In this step, an additional mediaitem is generated.
+2. Merge captured images and predefined images on one canvas. In this step, an additional media item is generated.
 3. Fill the canvas background with a solid color
 4. Add a background image to the canvas. This is useful only if no solid color was added earlier.
 5. Place a PNG image on top. Captured images are visible in the transparent areas of the PNG.
@@ -51,7 +53,7 @@ The collage pipeline runs steps in the following sequence:
 The animation pipeline runs steps in the following sequence:
 
 1. Run the single-image steps (background removal, pilgram2, etc.).
-2. Build a sequence of the captures and predefined images to create an animation. The animations can be exported in several file formats like MP4, GIF, WebP and AVIF. In this step, an additional mediaitem is generated.
+2. Build a sequence of the captures and predefined images to create an animation. The animations can be exported in several file formats like MP4, GIF, WebP and AVIF. In this step, an additional media item is generated.
 
 ### Videos
 
@@ -72,7 +74,7 @@ Videos start muted on the photobooth screen and in the gallery. A button turns t
 
 If there is no microphone or it delivers only silence, for example because it is muted, the video is saved anyway and a warning is shown.
 
-Only complete silence counts. A normal microphone always picks up a little noise, so a quiet room does not trigger the warning. Some microphones, such as the one in the Insta360 Link 2C Pro webcam, use noise suppression that removes all of it. With such a microphone, the warning also appears if no speech was detected during a video, although the microphone works. To test it, say something while the video is recorded.
+The warning appears only when the microphone records complete silence. Most microphones pick up some background noise even in a quiet room. A microphone with noise suppression, such as the one in the Insta360 Link 2C Pro, may filter out all that noise. If you see the warning, record another video while speaking.
 
 **Audio Delay** in the camera settings shifts the sound against the picture, in both directions:
 
@@ -85,7 +87,7 @@ How much is needed differs from camera to camera.
 
 Instead of trying out values, let the photobooth measure the delay with any smartphone:
 
-1. Open the camera settings in the admin center, save pending changes and press **Calibrate audio delay with a phone** below Audio Delay.
+1. Open the camera settings in the Admin Center, save pending changes and press **Calibrate audio delay with a phone** below Audio Delay.
 2. Scan the QR code with the phone to open the [test video](./audio_delay_calibration) (needs internet). Start the video and turn up the volume of the phone.
 3. Hold the screen of the phone in front of the camera and press **Start recording**. It takes about ten seconds.
 4. Apply the suggested value and save.
@@ -97,7 +99,7 @@ The screen flashes while a voice says "ta." The photobooth compares the timing o
 The wigglegram pipeline runs steps in the following sequence:
 
 1. Run the single-image steps (Pilgram2 filter currently only).
-2. Build a sequence of the captures to create the wigglegram animation. The sequence for a 4-camera array is 1-2-3-4-3-2 and then repeats. The wigglegram can be exported in several file formats like MP4, GIF, WebP and AVIF. In this step, an additional mediaitem is generated.
+2. Build a sequence of the captures to create the wigglegram animation. The sequence for a 4-camera array is 1-2-3-4-3-2 and then repeats. The wigglegram can be exported in several file formats like MP4, GIF, WebP and AVIF. In this step, an additional media item is generated.
 
 ## Steps
 

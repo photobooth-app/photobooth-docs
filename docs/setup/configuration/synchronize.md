@@ -1,54 +1,41 @@
 # Synchronize Media Files (since v9)
 
-## Setup the Synchronizer
+## Set up the Synchronizer {#setup-the-synchronizer}
 
-Since v9, the app has used Rclone to synchronize files across several storage types.
+The Synchronizer uses Rclone to copy media files to a local drive or an online service. In Rclone, a **remote** is a named connection to a storage location.
 
-| Storage Type                                                      | Description                                                                                                                                                                                                                                           |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FTP                                                               | Great for immediate online backups. Also very simple to set up QR code sharing if the uploaded files are made automatically accessible via HTTPS by the service provider.                                                                             |
-| Nextcloud                                                         | Could be a good option if the media shall be made accessible in a gallery provided by Nextcloud. The photobooth-app's included sharepage cannot be set up automatically in this scenario.                                                             |
-| S3                                                                | S3 object stores are available from many cloud infrastructure providers. It works well but needs a CDN in front of the bucket for HTTPS and full sharepage functionality. Depending on the provider the costs can be as low as a few cents per month. |
-| local filesystem                                                  | This type is used for data duplication only, not intended to be used to share QR codes.                                                                                                                                                               |
-| [other, see rclone overview](https://rclone.org/overview/) custom |                                                                                                                                                                                                                                                       |
+| Destination | Best for | Setup notes |
+| --- | --- | --- |
+| FTP | Online backups and QR codes | Choose a host that serves uploaded files over HTTPS. |
+| Nextcloud | Sharing through a Nextcloud gallery | The app can't set up its sharepage automatically here. |
+| S3 | Object storage | Use a CDN in front of the bucket for HTTPS and full sharepage support. Costs vary by provider. |
+| [Local folder](#local-filesystem) | Backups on a USB drive | Local copies alone don't provide QR code sharing. |
+| [Other Rclone providers](https://rclone.org/overview/) | Existing storage accounts | Check your provider's setup instructions. |
 
-The general procedure to set up synchronization is as follows. A full example using an FTP/HTTPS server is described in the next chapter.
-
-- In the admin center, go to **Configuration → Synchronizer → Common**, turn on **Enabled** and save.
-- Rclone is started in the background during the app's runtime. You can access the Rclone web-ui on the same device by browsing to <http://localhost:5573>.
-- Configure a remote in Rclone. Rclone supports many storage types. For setup instructions, see the documentation for Rclone and your service provider. The remotes can be configured easily in Rclone's web-ui.
-- After configuring the remote, add its name to the app's synchronization settings.
-- Save the configuration.
-- Take a picture and check the logs for issues during uploading.
-- If there are no errors, double-check on the service provider's website that all media files have been uploaded as expected.
+1. In the Admin Center, go to **Configuration → Synchronizer → Common**, turn on **Enabled** and save.
+2. For online storage, open the [Rclone dashboard](http://localhost:5573) on the photobooth and create a remote. For local storage, skip this step.
+3. Add the remote name or local folder to the app's synchronization settings. Choose a dedicated destination folder. **The app deletes unknown files from that folder without confirmation.**
+4. Save the settings and take a test photo.
+5. Check the logs for errors and verify that the photo appears at the destination.
 
 ## Reference Setups
 
-::: info
-
-The following describes how to set up the file synchronization using Rclone. It is a prerequisite to allow for [QR code sharing to be set up separately](./qrshareservice.md).
-:::
-
-All targets that Rclone supports can be used. Some might work better than others, and not all setups are described here.
-The most straightforward way to allow for QR code shares is probably FTP on a shared web space that supports HTTPS (shared web hosting).
-
-As an example, a setup using an FTP server is described in the following sections. For all supported services, see the [rclone overview](https://rclone.org/overview/).
+The FTP example uses shared web hosting with HTTPS. Once synchronization works, [set up QR code sharing](./qrshareservice.md) if you want guests to download photos.
 
 ### Rclone Remote Setup
 
-::: info Assumptions for the FTP-Server setup example
+::: info Assumptions for the FTP server setup example
 
-- FTP-Server: `ftpserver.example.com`
-- FTP-Subdir: `/photos/`
-- HTTP-URL: `https://photos.example.com/`,
-- Verified: Files uploaded to the folder `photos` on the FTP-Server are available at `https://photos.example.com/`
+- FTP server: `ftpserver.example.com`
+- FTP subdirectory: `/photos/`
+- HTTPS URL: `https://photos.example.com/`
+- Verified: Files uploaded to the folder `photos` on the FTP server are available at `https://photos.example.com/`
 
 :::
 
 #### Rclone Configuration
 
-With the photobooth-app started, open a browser on the same device running the photobooth-app and browse to <http://localhost:5573>.
-It should display the Rclone WebUI Dashboard. You can use it to administer all Rclone-related aspects of the synchronization, such as creating/modifying remotes and monitoring Rclone's status.
+With the app running, open <http://localhost:5573> on the photobooth. In the Rclone dashboard, create an FTP remote using the settings above.
 
 ![example to configure ftp server in the rclone webui](./assets/synchronizer-rclone-config-ftp.png)
 
@@ -65,34 +52,32 @@ pass = GP**************BqKY5
 
 :::
 
-After the configuration is finished, please ensure in the Rclone WebUI → Explorer that the remote loads properly.
-If you encounter issues, please search the internet for how to set up Rclone remotes properly.
+In the Rclone dashboard, open **Explorer** and select the remote. If you can't browse its files, check the connection settings against your provider's instructions.
 
 #### App Configuration
 
 ::: danger
 The app will delete unknown files from the target without further confirmation. Double-check that you've chosen the correct target subdirectory!
-The app needs exclusive access to the folder! It is recommended to lock the ftp-server login credentials to a specific folder only to avoid any data loss and data leakage because the credentials are only obfuscated by Rclone in its configuration file.
+Give the app exclusive access to this folder. Restrict the FTP account to this folder as well. Rclone only obfuscates the credentials in its configuration file.
 :::
 
-The next step is to tell the photobooth-app to use the remote you configured. In the admin center, go to the synchronization configuration and add a new remote to the list:
+In the Admin Center, go to **Configuration → Synchronizer** and add the remote you created in Rclone.
 
 ![example to configure ftp server in the app](./assets/synchronizer-app-config-ftp.png)
 
-We usually recommend enabling all synchronization types:
+Choose which sync options to enable.
 
-- `Enable Immediate Sync` to upload new/modified media files directly - a prerequisite for QR code sharing.
-- `Enable Regular Sync` to check every 5 minutes (default) if any files need to be synchronized. If the internet connection is weak and an immediate upload failed, this could help to ensure a consistent state on the remote. Also, this option is useful for backup copies.
-- `Enable Sharepage Sync` to copy the sharepage to the remote. If you want to use the sharepage, enable this option. Otherwise, disable it. Find [more details in the description of sharing via QR codes](./qrshareservice.md)
+- **Enable Immediate Sync** uploads new or changed files right away. QR code sharing requires this option.
+- **Enable Regular Sync** checks for changes every five minutes by default. This helps recover missed uploads after a connection drops.
+- **Enable Sharepage Sync** copies the sharepage to the remote. Turn it on if you use the [sharepage for QR codes](./qrshareservice.md).
 
 #### Generate QR Codes
 
-Want to display QR codes in the gallery for a remote?
-Check the [separate description of how to generate QR codes](./qrshareservice.md)
+To display QR codes in the gallery, follow the [QR code sharing guide](./qrshareservice.md).
 
 ### Local Filesystem
 
-Synchronizing to the local filesystem could be used to copy data to external USB drives to back up the media files.
+Use a local folder to back up media files to an external USB drive.
 
 #### Rclone Setup (Local)
 
@@ -100,7 +85,9 @@ For a local target, no setup in rclone is required.
 
 #### Synchronizer Setup (Local)
 
-To tell the app to copy to a local folder, set the remote to "/". In the admin center, go to the synchronization configuration and add a local folder to the list. The subdir is interpreted as an absolute path, here `/tmp/localsync` in the example.
+1. In the Admin Center, go to **Configuration → Synchronizer** and add a local folder.
+2. Set the remote to `/`.
+3. Enter the absolute path to the destination in the subdirectory field. This example uses `/tmp/localsync`.
 
 ::: danger
 

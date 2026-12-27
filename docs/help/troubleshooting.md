@@ -18,7 +18,7 @@ cat /proc/meminfo
 
 ## Manually start the app
 
-If the service crashed 💀, stop the service and maybe even kill the Python process:
+If the service crashes, stop it and check for a remaining process. Use the final command only if the photobooth process is unresponsive. It forcibly stops all matching processes.
 
 ```bash
 # stop the photobooth service (if installed)
@@ -31,7 +31,7 @@ ps ax | grep photobooth
 pkill -9 -f photobooth
 ```
 
-Manually start the photobooth-app and watch the terminal.
+Manually start the app and watch the terminal.
 
 ::: info
 The app uses the current directory as its data directory! Make sure to `cd` to the correct directory before starting.
@@ -43,13 +43,11 @@ photobooth
 python -m photobooth
 ```
 
-Watch the terminal for errors and try to debug. If you fail, start a [discussion](https://github.com/photobooth-app/photobooth-app/discussions).
+If you need help interpreting an error, include the message in a [discussion](https://github.com/photobooth-app/photobooth-app/discussions).
 
 ## Bind error during app startup
 
-The app can be started only once, because it will access devices like USB cameras that only allow one connection anyway.
-
-If a second instance is started, the app stops with a bind error message like this:
+Run only one instance of the app at a time. Devices such as USB cameras may allow only one connection. If another process already uses port `8000`, you may see this error.
 
 ```txt
 [Errno 98] error while attempting to bind on address ('0.0.0.0', 8000): address already in use

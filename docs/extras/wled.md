@@ -1,6 +1,6 @@
 # WLED Module
 
-The photobooth-app integrates perfectly with [WLED](https://kno.wled.ge/).
+Connect the app to [WLED](https://kno.wled.ge/).
 Use the integration to add a nice LED countdown animation and indicator lights for still and video capture while the users interact with the booth.
 WLED is installed on inexpensive ESP8266/ESP32 modules to control NeoPixels like WS2812B, WS2811, SK6812 LEDs.
 
@@ -52,7 +52,7 @@ Head over to the [WLED project documentation](https://kno.wled.ge/basics/getting
 
 In short, follow these steps
 
-- Connect the ESP board via USB to the computer running the photobooth-app.
+- Connect the ESP board via USB to the computer running the app.
 - Install WLED using the [web installer](https://install.wled.me/)
 - Connect the WLED device to your Wi-Fi. The web installer asks for the credentials and configures the ESP accordingly.
 - Visit the WLED website on the ESP and configure the device.
@@ -65,13 +65,13 @@ In short, follow these steps
         - [wled_presets](/assets/wled/wled-4x4matrix/wled_presets.json)
         - [ledmap](/assets/wled/wled-4x4matrix/ledmap.json) Check the WLED documentation for instructions on how to upload the ledmap to the device.
 
-- In the photobooth-app's admin center, go to **Configuration → WLED**, turn it on and select the serial port of the ESP.
+- In the app's Admin Center, go to **Configuration → WLED**, turn it on and select the serial port of the ESP.
 
 For more detailed instructions on the WLED device itself, see the [WLED](https://kno.wled.ge/basics/getting-started/) website.
 
 ## Define your own presets
 
-When the photobooth-app starts a countdown, takes a picture or captures a video, it will send commands via the serial interface to the WLED module. The presets are identified by the IDs as follows:
+When the app starts a countdown, takes a picture or captures a video, it will send commands via the serial interface to the WLED module. The presets are identified by the IDs as follows:
 
 - ID 1: standby (usually LEDs off)
 - ID 2: countdown (animates countdown)

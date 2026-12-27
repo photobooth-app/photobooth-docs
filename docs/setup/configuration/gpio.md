@@ -35,7 +35,7 @@ Internally, the gpiozero Python library is used.
 
 ## Raspberry Pi GPIO wiring
 
-To use the hardware triggers, wire a normally open button from GND to the designated GPIO (active low). The photobooth-app enables the Raspberry Pi's internal pull-up resistors if not otherwise noted.
+To use the hardware triggers, wire a normally open button from GND to the designated GPIO (active low). The app enables the Raspberry Pi's internal pull-up resistors if not otherwise noted.
 Example: To shut down the host, connect a button switch to GND and GPIO 17.
 
 ![gpio overview](../../assets/GPIO-Pinout-Diagram-2.png)
@@ -43,4 +43,4 @@ Example: To shut down the host, connect a button switch to GND and GPIO 17.
 
 ## Configure
 
-In the admin center, go to **Configuration → App → Triggers**, turn on **Enable GPIO bindings** and adjust the list of bindings to your wiring. Pins are given as BCM numbers. The editor warns about conflicting assignments.
+In the Admin Center, go to **Configuration → App → Triggers**, turn on **Enable GPIO bindings** and adjust the list of bindings to your wiring. Pins are given as BCM numbers. The editor warns about conflicting assignments.

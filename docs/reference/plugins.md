@@ -1,20 +1,17 @@
 # Plugins
 
-Since version 6, you can extend the photobooth-app backend with plugins.
+Use Python plugins to extend the app's backend (available since v6). Support for plugin development is limited, but you can ask questions in GitHub Discussions.
 
 ::: info
-
-This page is a guide and documentation on how to develop a plugin. The use of the included plugins is not described here. See for example [WLED](../extras/wled.md), [Commander](../setup/configuration/commander.md) and [Synchronize](../setup/configuration/synchronize.md).
-
-If you want to develop plugins, you need Python skills. Support for plugin development is quite limited, but feel free to ask questions in the GitHub Discussions.
+To configure an existing plugin, see [WLED](../extras/wled.md), [Commander](../setup/configuration/commander.md) or [Synchronize](../setup/configuration/synchronize.md).
 :::
 
-## Plugins Built-In
+## Built-in plugins {#plugins-built-in}
 
-There are some built-in plugins that can be used as a reference to build your own plugins:
+Use these plugins as examples when writing your own.
 
 - [GPIO](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/gpio_lights) to control lights or other devices via GPIO
-- [WLED](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/wled) signaling countdown, capture and recording
+- [WLED](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/wled) to signal the countdown, capture and recording
 - [pilgram2 filter](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/filter_pilgram2) to apply a color filter during postprocessing
 - [AI Restyler](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/filter_ai_restyler) to restyle photos using Replicate, fal.ai, Runware or a local ComfyUI provider
 - [commander](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/commander) to hook HTTP requests and commands to events

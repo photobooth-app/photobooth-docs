@@ -5,7 +5,7 @@
 - Ansible installed on your computer to steer the installations and later updates.
 - The nodes are Raspberry Pis.
 - Latest Trixie 64-bit Lite installed on every node. Use the RPi Imager to write the SD-cards. Enable SSH key-based login and set the hostnames to wiggle0, wiggle1, ...
-- The nodes are accessible from your computer and the computer running the photobooth-app by hostname/IP.
+- The nodes are accessible from your computer and the computer running the app by hostname/IP.
 
 ## Software Setup
 
@@ -84,7 +84,7 @@ ansible-playbook playbooks/install_nodes.yaml -i ../hosts.ini --limit wiggle0
 
 ### Update the Nodes
 
-The photobooth-app v10 needs wigglecam 0.5 on the nodes. To update, get the latest playbook and run it again:
+Photobooth-App v10 requires wigglecam 0.5 on the nodes. To update, get the latest playbook and run it again:
 
 ```sh
 cd ~/ansible-wigglenodes/ansible

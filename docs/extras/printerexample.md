@@ -1,23 +1,21 @@
 # Printer Setup
 
-The following is a detailed example of how to set up a Dai Nippon Printing (DNP) DS-RX1HS printer for use with photobooth-app. The DS-RX1HS is a very popular dye sublimation photo printer commonly used for on-site event printing. This guide may also assist you in setting up any other type of printer that works with standard print spooling services on your operating system.
+This example uses a Dai Nippon Printing (DNP) DS-RX1HS dye-sublimation printer on Ubuntu. You can adapt the steps for other printers that use your operating system's print spooler.
 
 ## Print Function Setup
 
-Please follow the initial steps in the [Share and Print](../setup/configuration/share_print.md) guide to enable Print functionality in the photobooth app. Once you have the Print button enabled, continue following this guide to set up a print command suitable for your OS and printing needs.
+Follow the [Share and Print guide](../setup/configuration/share_print.md) to enable the **Print** button. Then return here to configure the print command.
 
 ## Image Output Setup
 
-In addition to setting up your printer, you'll need to make sure your output images from the photobooth app are properly dimensioned for your printer and print media. This includes scaling, cropping, and/or padding the final output image to the correct resolution and aspect ratio as well as leaving the necessary margins for any text, logos, or other print marks given the print expansion applied by most borderless photo printers. See the [Process Mediaitems](../setup/configuration/mediaprocessing.md) page for more guidance.
+Match the image resolution and aspect ratio to your printer and paper. Scale, crop or pad the image as needed. Most borderless printers enlarge the image slightly, so leave space around text, logos and other print marks. See [Media Processing](../setup/configuration/mediaprocessing.md) for layout settings.
 
 ## Printer Setup
 
-With the Print button enabled and image processing configured to your liking, the next part of setup is to generate the proper command to send processed files from the photobooth gallery to your printer. In this example, we'll cover the following steps:
-
-1. Downloading and installing the appropriate printer driver (in this case, for the DS-RX1HS)
-2. Configuring and testing printing outside of photobooth-app
-3. Writing and debugging the print command
-4. Configuring and testing printing in photobooth-app
+1. Install the printer driver.
+2. Configure the printer and print a test page outside the app.
+3. Test the print command in a terminal.
+4. Add the command to the app and print from the gallery.
 
 ### Linux (Ubuntu 24.04 LTS)
 
@@ -78,12 +76,14 @@ Now, we can put this together into a single command to test printing from the co
 
     lp -d PRINTER_NAME {filename} -o PageSize=w288h432 -o orientation-requested=4 -o StpColorPrecision=Best -o Resolution=300dpi -o StpiShrinkOutput=Expand -o StpImageType=Photo -o StpLaminate=Glossy
 
-Test this print command by passing a file in place of the `{filename}` boilerplate. If it works as expected, then you're ready to set up your share actions in the photobooth app to use this command.
+Test this print command by passing a file in place of the `{filename}` boilerplate. If it works as expected, then you're ready to set up your share actions in the app to use this command.
 
 Note: you can also create and use named _printer instances_ that map to a predefined set of configuration options like a preset. For more information, see Creating Saved Options in the [CUPS Command-Line Printing and Options](https://www.cups.org/doc/options.html) page.
 
 #### 4. Finish Print Setup in Photobooth
 
-We can now take the command we crafted in the previous step and add it back to the Print Action we configured in the photobooth app. Navigate to your photobooth admin center and go to **Configuration → App → Share** → (your share action). Paste the command in the **Share Command** box and save.
+1. In the Admin Center, go to **Configuration → App → Share** and open the print action you created earlier.
+2. Paste the command into **Share Command** and save.
+3. Open a photo in the gallery and press the print button to test it.
 
-Once finished, you should now be able to trigger a print of pictures in your gallery by pressing the Print Action you created. For more advanced use cases, consider creating multiple Print Actions with different settings for quality, finishing, and number of copies.
+To offer different print quality, finishes or numbers of copies, create a separate print action for each option.

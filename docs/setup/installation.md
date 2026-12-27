@@ -93,9 +93,9 @@ Afterwards, confirm that power management is `off` in the `iwconfig` output for 
 
 ### Install using pipx
 
-It's preferred to install PyPI packages in virtual environments. The latest Linux operating systems are starting to implement [externally managed base environments](https://peps.python.org/pep-0668/). The easiest way to install the app is to use pipx.
+Use pipx to install the app in its own virtual environment. This also works on Linux distributions with [externally managed base environments](https://peps.python.org/pep-0668/).
 
-Use the following commands to install pipx in a virtual environment.
+Install pipx and add its applications to your path.
 
 ```sh
 sudo apt -y install pipx
@@ -118,8 +118,8 @@ pipx install --system-site-packages photobooth-app --pip-args='--prefer-binary'
 
 #### Create data folder
 
-The photobooth application automatically uses the current folder as the data folder.
-All images, logs, and configuration files are stored in this folder.
+Create a dedicated data folder for the app.
+The app stores photos, logs and settings here.
 
 ```sh
 mkdir ~/photobooth-data && cd ~/photobooth-data
@@ -127,15 +127,15 @@ mkdir ~/photobooth-data && cd ~/photobooth-data
 
 #### Start the app
 
-Launch the application. The current directory will be used as the working directory. If you start the application again later, make sure you start it from the same directory.
+Start the app from the data folder. Use the same folder every time so the app can find your photos and settings.
 
 ```sh
 photobooth
 ```
 
-Browse to <http://localhost:8000> and see if the application works properly.
-By default, the application uses a generated image and streams a demonstration video. No camera is started at this time.
-You will need to [continue setting up the cameras](./configuration/camera_setup.md).
+Open <http://localhost:8000> on the photobooth.
+The app starts with a virtual camera that generates images and streams a demo video.
+Next, [set up your cameras](./configuration/camera_setup.md).
 
 ::: info
 Having trouble accessing the website or seeing error messages during installation and application launch? Check the [troubleshooting guide](../help/troubleshooting.md).
@@ -143,21 +143,19 @@ Having trouble accessing the website or seeing error messages during installatio
 
 ### Setup Kiosk Mode
 
-To set up the kiosk mode, you will need to install the Photobooth application as a service and set up the browser to start automatically at boot time.
-The following advice is intended as a general guide, but since the OS changes from time to time, the guide may be outdated.
+For kiosk mode, run the app as a service and configure the browser to open automatically at startup. The exact steps may vary with your OS version.
 
 #### Service Setup
 
 ##### Automatic Service Setup
 
-Once the Photobooth application has been launched, the service can be installed automatically on Linux systems.
-Select Admin Center -> Dashboard -> Server Control -> Install Service.
-After confirmation, the service will be installed as described below for manual setup.
-If the setup fails, please install the service manually.
+1. Start the app on Linux.
+2. Go to **Admin Center → Dashboard → Server Control → Install Service**.
+3. Confirm the installation. If it fails, follow the manual steps below.
 
 ##### Manual Service Setup
 
-Now that you have made sure that the photobooth application is working properly, it's time to set up the application as a service.
+Before installing the service manually, check that the app starts from your data folder.
 If you installed the application according to the instructions above, the template .service file will work for you.
 
 Create the following file in the specified location:
@@ -300,8 +298,8 @@ pip install --prefer-binary photobooth-app
 
 #### Create data folder
 
-The photobooth application automatically uses the current folder as the data folder.
-All images, logs, and configuration files are stored in this folder.
+Create a dedicated data folder for the app.
+The app stores photos, logs and settings here.
 
 ```sh
 mkdir ~/photobooth-data && cd ~/photobooth-data
@@ -309,15 +307,15 @@ mkdir ~/photobooth-data && cd ~/photobooth-data
 
 #### Start the app
 
-Launch the application. The current directory will be used as the working directory. If you start the application again later, make sure you start it from the same directory.
+Start the app from the data folder. Use the same folder every time so the app can find your photos and settings.
 
 ```sh
 photobooth
 ```
 
-Browse to <http://localhost:8000> and see if the application works properly.
-By default, the application uses a generated image and streams a demonstration video. No camera is started at this time.
-You will need to [continue setting up the cameras](./configuration/camera_setup.md).
+Open <http://localhost:8000> on the photobooth.
+The app starts with a virtual camera that generates images and streams a demo video.
+Next, [set up your cameras](./configuration/camera_setup.md).
 
 ::: info
 Having trouble accessing the website or seeing error messages during installation and application launch? Check the [troubleshooting guide](../help/troubleshooting.md).

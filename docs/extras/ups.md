@@ -1,6 +1,6 @@
 # Clean shutdown using a UPS
 
-The operating system should be shut down properly to avoid data loss and corruption. Often this is neglected and the power is just cut by removing the power cord from the photobooth.
+The operating system should be shut down properly to avoid data loss and corruption. A UPS keeps the photobooth running long enough to shut down when someone unplugs it.
 
 Here is a recommended UPS setup. The features of the reference setup are:
 

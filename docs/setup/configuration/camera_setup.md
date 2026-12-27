@@ -1,23 +1,22 @@
 # Camera Setup
 
-The photobooth-app supports many camera types utilizing different backends:
+Choose the backend that matches your camera and operating system.
 
 | Camera                      | Backend          | Platforms           |
 | --------------------------- | ---------------- | ------------------- |
 | Raspberry Pi Camera Modules | `picamera2`      | Raspberry Pi        |
-| DSLR                        | `gphoto2`        | Linux, Mac          |
+| DSLR                        | `gphoto2`        | Linux, macOS          |
 | DSLR                        | `digicamcontrol` | Windows             |
-| USB Webcams                 | `pyav`           | Windows, Linux, Mac |
+| USB Webcams                 | `pyav`           | Windows, Linux, macOS |
 | USB Webcams                 | `v4l2`           | Linux               |
 | Olympus/OM System Wi-Fi     | `olympus`        | Linux               |
-| Wigglegram camera array     | `wigglecam`      | Windows, Linux, Mac |
+| Wigglegram camera array     | `wigglecam`      | Windows, Linux, macOS |
 
-Multiple backends can be used simultaneously. For example, the first backend is used for high-quality still images, while
-the second backend is used to stream only the video preview.
+You can use one camera for all tasks or combine backends. For example, use a DSLR for still photos and a webcam for live preview and video.
 
-## Add and assign the Cameras
+## Add and assign the cameras
 
-Open the admin center and go to **Configuration → App → Cameras**. A new installation starts with a virtual camera.
+Open the Admin Center and go to **Configuration → App → Cameras**. A new installation starts with a virtual camera.
 
 1. In **Camera Backends**, add an entry for each camera. Give it a **Description** and choose its type under **Backend Settings**.
 2. Assign the cameras to their tasks:
@@ -46,23 +45,23 @@ If you need help setting up a specific camera, first search the web and then [st
 ## Picamera2
 
 Camera modules are supported using picamera2, which is based on the new libcamera stack. Autofocus camera modules are supported.
-The app is tested with OEM cameras from the Raspberry Pi foundation. Alternative modules might also work, but they are untested.
+The app is tested with OEM cameras from the Raspberry Pi Foundation. Alternative modules might also work, but they are untested.
 
-Before you start using a camera in the photobooth-app, ensure the camera is working properly using the libcamera stack:
+Before you start using a camera in the app, ensure the camera is working properly using the libcamera stack:
 
 ```bash
 rpicam-hello
 ```
 
-If it opens the camera properly, the photobooth-app can use it too.
+If it opens the camera properly, the app can use it too.
 If errors come up, fix the camera setup before using it.
 Find [installation instructions](https://www.raspberrypi.com/documentation/accessories/camera.html#installing-a-raspberry-pi-camera) directly from the Raspberry Pi Foundation or the camera manufacturer.
 
 ### Set Up the Camera Module {#setup-the-camera-module}
 
-The latest [Camera Module 3](https://www.raspberrypi.com/products/camera-module-3/) is probably the best camera module to use in the photobooth-app. It supports fast autofocus and comes with a native driver in Raspberry Pi OS.
+The latest [Camera Module 3](https://www.raspberrypi.com/products/camera-module-3/) is probably the best camera module to use in the app. It supports fast autofocus and comes with a native driver in Raspberry Pi OS.
 
-The photobooth-app switches between a high-resolution camera mode for stills and a lower-resolution camera mode for video/live preview.
+The app switches between a high-resolution camera mode for stills and a lower-resolution camera mode for video/live preview.
 Time to find out which resolutions to use! Run the following command in a terminal:
 
 ```bash
@@ -126,7 +125,7 @@ Now finish the setup:
 - **Frame Rate** limits how many live preview pictures are requested per second. Lower it if the log reports `Camera Not Ready`.
 
 DSLR cameras from different manufacturers may behave differently. The parameter lists (**on Startup**, **on Standby**, **for Video** and **for Photos**) write settings to the camera when it changes its mode. Adjust them if the autofocus is slow or no preview can be generated.
-Tinker with the available settings until it works properly. If you run into trouble, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
+If adjusting the settings doesn't resolve the issue, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
 
 ::: info
 Linux systems automatically mount the camera on connection. This interferes with the photobooth, since the app needs exclusive access.
@@ -168,7 +167,7 @@ ffmpeg -hide_banner -f avfoundation -list_devices true -i ""
 Now finish the setup:
 
 - Add a camera backend of type **PyAV**
-- Choose the camera from the suggestions under **Device Identifier**. If you type it by hand, use the device name (Windows), or the index or device path (Linux, Mac). Prefer the suggestions: device numbers can change if you plug cameras in differently.
+- Choose the camera from the suggestions under **Device Identifier**. If you type it by hand, use the device name (Windows), or the index or device path (Linux, macOS). Prefer the suggestions: device numbers can change if you plug cameras in differently.
 - Set **Camera Resolution Width** and **Height** to a resolution the camera supports
 - Optionally set **Preview Resolution Reduce Factor** to scale down the live preview and videos, which saves CPU
 
@@ -254,4 +253,4 @@ The following configuration is mandatory. There may be additional settings neede
 Restart digiCamControl after configuring it.
 
 DSLR cameras from different manufacturers may behave differently. There are some settings that might need to be adjusted if autofocus is slow or a preview cannot be generated.
-Tinker with the available settings until it works properly. If you run into trouble, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
+If adjusting the settings doesn't resolve the issue, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).

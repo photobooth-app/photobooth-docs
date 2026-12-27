@@ -2,18 +2,10 @@
 
 ## Photobooth app website not available
 
-In the default configuration, the app listens on port 8000.
-So the app can be reached from every computer on the same network on port 8000. On the same computer, go to <http://localhost:8000>.
+Open <http://localhost:8000> on the photobooth first. The app listens on port `8000` by default.
 
-If the website is not available, the reason could be
-
-- network issues or
-- bad configuration
-
-Check that the website is available on the device itself via <http://localhost:8000>.
-If that works, the issue is with the network.
-
-If not, the app might have crashed.
+- **The page opens locally.** On another device, connect to the same network and replace `localhost` with the photobooth's hostname or IP address. If the page still doesn't open, check the network connection.
+- **The page doesn't open locally.** Check the app configuration and [review the logs](./troubleshooting.md). The app may have stopped.
 
 ## Photobooth command not found
 

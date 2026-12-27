@@ -2,13 +2,9 @@
 
 [![current release](https://img.shields.io/pypi/v/wigglecam)](https://pypi.org/project/wigglecam/)
 
-Wiggle, wiggle, wiggle! 😜 There’s so much more to your photobooth-app than you can imagine!
+A wigglegram is a short animation that gives a still scene a 3D effect. Several cameras take a photo at the same instant from slightly different angles. The app plays the shots back and forth.
 
-Version 8.5 of the photobooth-app introduced an incredible new feature: wigglegrams created through seamless integration with the [wigglecam nodes](https://github.com/photobooth-app/wigglecam). Several nodes form a camera array that captures a scene from slightly different perspectives.
-
-This technique lets you shoot stunning photos using multiple cameras arranged in perfect sync — all firing at the same time.
-
-The result? An awesome short animated image with a breathtaking 3D effect. Just picture it... see yourself!
+Photobooth-App has supported wigglegrams since v8.5. Each camera connects to a [wigglecam node](https://github.com/photobooth-app/wigglecam), and the nodes work together as a camera array.
 
 <figure>
   <img src="./assets/wigglegram-demo1.webp" width="400" >
@@ -48,13 +44,13 @@ This is in development. It works, but things are likely to change until everythi
 
 - 🎇 **Virtual Mode**
 
-    You don't need the full hardware available to tinker around and set up. As with the photobooth-app, there is an image generator to test the setup.
+    Use the built-in image generator to test your setup before you have all the hardware.
 
 - 🪝 **Hook up with your photobooth-app**
 
-    After installing the wigglecam software on each camera node, users can create awesome wigglegrams using the photobooth-app.
+    After installing the wigglecam software on each camera node, users can create awesome wigglegrams using the app.
 
-    [→ Setup in the photobooth-app](./setup-photobooth.md)
+    [→ Setup in the app](./setup-photobooth.md)
 
 ## More on wigglegrams
 

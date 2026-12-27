@@ -6,7 +6,7 @@ aside: false
 
 <figure>
   <img data-zoomable src="/assets/screenshots/frontpage.png" alt="Photobooth front page" width=400>
-  <figcaption>Front page of the photobooth-app showing the livestream</figcaption>
+  <figcaption>Front page of the app showing the livestream</figcaption>
 </figure>
 
 <figure>

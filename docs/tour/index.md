@@ -36,11 +36,11 @@ layout: page
 <h2>What you do</h2>
 <div class="tour-row">
 <img data-zoomable src="../assets/screenshots/layout_editor.png" alt="The layout editor with a collage">
-<div><h3>Design your own layouts</h3><p>Place photos, texts and images right in the browser.</p></div>
+<div><h3>Design your own layouts</h3><p>Place photos, text and images right in the browser.</p></div>
 </div>
 <div class="tour-row flip">
 <img data-zoomable src="../assets/screenshots/admin_config_ui.png" alt="User interface settings in the admin center">
-<div><h3>Make it yours</h3><p>Colors, theme and what the home screen shows, cameras and triggers: it's all in the admin center. The app speaks 23 languages.</p></div>
+<div><h3>Make it yours</h3><p>Choose colors, customize the home screen and set up cameras and triggers in the Admin Center. The app supports 23 languages.</p></div>
 </div>
 <div class="tour-row">
 <img data-zoomable src="../assets/projects/reference/reference_img3.jpg" alt="The 3D-printed photobooth on a tripod at a party">

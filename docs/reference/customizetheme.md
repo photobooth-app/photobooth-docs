@@ -1,7 +1,7 @@
 # Customize the Theme
 
-To customize the visual appearance of the photobooth app, add your rules to the `./userdata/private.css` file.
-The css file is served from `http://IP:8000/private.css` and the user interface will automatically load it when it exists.
+To customize the visual appearance of the app, add your rules to the `./userdata/private.css` file.
+The CSS file is served from `http://IP:8000/private.css` and the user interface will automatically load it when it exists.
 
 To customize, you can use the browser's developer tools and inspect the page.
 
@@ -67,11 +67,11 @@ With CSS, individual colors can be applied too. The first button is -0. `.action
 
 ## Adjust the Livestream
 
-You may want to change the preview video element to cover the full screen and zoom in a bit. Zooming in is useful in a two-camera setup to adjust the image window of the live preview (needs to capture a larger scene) to the camera capturing the still images.
+With two cameras, the preview camera may show a wider scene than the camera taking the photo. Zoom in on the preview to bring their framing closer together.
 
-While the livestream looks nicer if it covers the full screen, some parts of the livestream can be cropped.
-Thus, the resulting photo shows a different aspect ratio and might not match the end user's intention.
-So the default is to `contain` the background. If you want to change to `cover`, add the following rule to `private.css`.
+By default, `contain` keeps the entire preview visible. Use `cover` to fill the screen. This can crop the preview, so guests may see a different composition in the final photo.
+
+To use `cover`, add this rule to `private.css`.
 
 ::: code-group
 
@@ -88,7 +88,7 @@ So the default is to `contain` the background. If you want to change to `cover`,
 
 ## Add a frame to the front page {#add-a-frame-to-the-frontpage}
 
-To display a custom frame with transparency above the livestream, use the built-in **Livestream Frame Overlay** setting in the user interface settings of the admin center. Place the frame in the userdata, for example in `./userdata/frames/`.
+To display a custom frame with transparency above the livestream, use the built-in **Livestream Frame Overlay** setting in the user interface settings of the Admin Center. Place the frame in the userdata, for example in `./userdata/frames/`.
 
 ![add frame above live preview](../assets/reference/frame_livepreview.png)
 

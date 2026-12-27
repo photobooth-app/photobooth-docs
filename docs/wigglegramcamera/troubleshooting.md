@@ -2,9 +2,9 @@
 
 ## Test the communication
 
-Every node listens on 3 ports, by default 5550, 5551 and 5552. When the software runs on the node, the ports need to be accessible from the main computer on which the photobooth-app is installed.
+The computer running the app must be able to reach each camera node on three ports. The defaults are `5550`, `5551` and `5552`.
 
-On the main computer, enter the following command in the terminal (Linux only) and check the results. If there is an error, either the network or the software is not set up properly.
+On Linux, run the following command on the main computer. If it reports an error, check the network connection and make sure the node software is running.
 
 ```sh
 nc -zv wiggle1_OR_OTHER_HOSTNAME 5550 5551 5552

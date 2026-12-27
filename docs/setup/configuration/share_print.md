@@ -1,22 +1,14 @@
 # Share and Print
 
-Since v4, the share configuration has covered both sharing and printing media items.
-You can configure multiple share actions, just as you can configure multiple actions for collages and images. Define them under **Configuration → App → Share**. Every share action can be started by
+Since v4, printing and sharing use the same type of action. Create one action for each option you want to offer under **Configuration → App → Share**.
 
-- Buttons in the gallery
-- [GPIO (Raspberry Pi only)](./gpio.md)
-- Keyboard shortcuts
-- [API](../../reference/api.md), endpoint `/api/share/...`
-
-Buttons, keys and pins are assigned under [**Triggers**](./actions.md#triggers). A new share action needs a button there to show up in the gallery.
+In [**Triggers**](./actions.md#triggers), assign a gallery button, keyboard shortcut or [GPIO pin](./gpio.md) (Raspberry Pi only). Add a button for each action you want guests to see in the gallery. You can also start actions through the [API](../../reference/api.md) at `/api/share/...`.
 
 ## Working Principle
 
-The user can choose an item in the gallery to share or print. In the background, the photobooth-app invokes a custom command that needs to be set in the configuration beforehand.
-This way, sharing/printing works on all platforms for which a command is available.
-The photobooth app gets no feedback about the print job itself.
+When a guest shares or prints a gallery item, the app runs the command you configured for your platform. The app receives no updates about the print job after it starts.
 
-If you print to a real printer, you can let the app check the printer before a job: set **Printer Name** and enable **Check Printer Status**. The print is then rejected while the printer is not ready (for example, if it is still printing or out of paper, depending on what the printer driver reports), so jobs don't pile up in the print queue. The printer name is also available as `{printer_name}` in the command.
+To check the printer **before** sending a job, set **Printer Name** and enable **Check Printer Status**. If the driver reports that the printer is busy or out of paper, the app rejects the request to prevent a backlog. Use `{printer_name}` in the command to pass the configured name.
 
 Set **Max Shares** to limit the number of shares or prints (0 = unlimited).
 
@@ -24,13 +16,11 @@ The configured command is split into an executable and arguments; it is **not ru
 
 ## Example Setup to Print
 
-The configuration is made in the admin center under **Configuration → App → Share**.
-
-- Turn on **Sharing Enabled**
-- Set a time to block new jobs (**Share Blocked Time**). The user needs to wait this time until a new job can be triggered.
-- The command to share or print is specific to your platform (Windows/Linux) and your setup.
-- In the command, `{filename}` is replaced by the path of the image to print.
-- Test printing with a virtual PDF printer: <https://wiki.ubuntuusers.de/CUPS-PDF/>
+1. Go to **Configuration → App → Share** in the Admin Center.
+2. Turn on **Sharing Enabled**.
+3. Set **Share Blocked Time** to control how long guests must wait between jobs.
+4. Enter the print command for your platform. The app replaces `{filename}` with the path to the selected image.
+5. Test the command with a [virtual PDF printer](https://wiki.ubuntuusers.de/CUPS-PDF/).
 
 ### Example Setup Printing on Linux
 

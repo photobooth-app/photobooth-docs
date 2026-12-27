@@ -1,25 +1,17 @@
 # Actions and Triggers
 
-The photobooth-app offers different capture modes:
+To add a capture mode, create an action and give guests a way to trigger it.
 
-- Single images,
-- Collages,
-- Animations,
-- Videos and
-- Multicamera 3D wigglegrams.
+- An **action** defines what the booth captures, how long it counts down and how it processes the result. Choose a single image, collage, animation, video or multicamera 3D wigglegram.
+- A **trigger** starts the action from an on-screen button, a keyboard shortcut or a GPIO pin.
 
-The configuration has two parts:
-
-- **Actions** define _what_ happens: how many pictures are taken, the countdown and the post-processing.
-- **Triggers** define _how_ an action is started: a button on the screen, a key or a GPIO pin.
-
-In addition, every action can be started via the [REST API](../../reference/api.md).
+For example, you can offer two collage layouts by creating two actions with different frames and assigning each its own button. You can also start any action through the [REST API](../../reference/api.md).
 
 ## Actions
 
-Configure actions in the admin center under **Configuration → App → Actions**. You can have several actions of each type, for example, two collages with different frames. Every action has a name and a unique ID, which you can copy in the editor.
-
-A new action has no trigger yet. Add a [trigger](#triggers) for it. Otherwise, users can't start it.
+1. In the Admin Center, go to **Configuration → App → Actions**.
+2. Add an action and give it a name. The editor shows its unique ID, which you can copy for API requests.
+3. Add a [trigger](#triggers) so guests can start the action.
 
 ### Single Images
 
@@ -48,7 +40,7 @@ Videos are recorded with the camera that delivers the live preview, with [sound]
 
 ### Multicamera 3D Wigglegrams
 
-![wigglegram taken with the photobooth-app, example](../../wigglegramcamera/assets/wigglegram-demo1.webp)
+![wigglegram taken with the app, example](../../wigglegramcamera/assets/wigglegram-demo1.webp)
 
 This unique feature captures a scene from multiple cameras at the same time. The result is a wigglegram. See the [separate section for more details](../../wigglegramcamera/index.md).
 

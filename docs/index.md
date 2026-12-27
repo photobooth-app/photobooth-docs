@@ -29,18 +29,18 @@ features:
       details: Collages, animations, videos with sound and 3D wigglegrams.
       link: /wigglegramcamera/
     - icon: 📷
-      title: Your camera, or two
-      details: DSLR, Raspberry Pi camera or webcam. One for stills, another for live preview.
+      title: One camera or two
+      details: Use a DSLR, Raspberry Pi camera or webcam. Add a second camera for live preview.
       link: /setup/configuration/camera_setup
     - icon: ✈️
       title: Works without internet
       details: Runs on your booth, including AI background removal.
     - icon: 🎨
       title: Design your own layouts
-      details: Place photos, texts and images right in the browser.
+      details: Place photos, text and images right in the browser.
     - icon: 📲
       title: Guests take it home
-      details: QR code, print or mail.
+      details: Guests can scan a QR code, print a photo or send it by email.
     - icon: 🔓
       title: Free and yours
       details: MIT license, Raspberry Pi, Linux and Windows, 23 languages.
@@ -50,8 +50,6 @@ features:
 
 <div style="margin-top:50px;"></div>
 
-Build your photobooth using our open-source Photobooth-App.
-Make your own photobooth for your wedding, birthday or other events.
-It's written in Python 🐍 and comes with a modern Vue frontend.
+Build a photobooth for your wedding, birthday or other event. Photobooth-App is open source, with a Python backend and a Vue frontend.
 
 [Installation](./setup/installation.md) - [PyPI package](https://pypi.org/project/photobooth-app/) - [Discussions](https://github.com/photobooth-app/photobooth-app/discussions)

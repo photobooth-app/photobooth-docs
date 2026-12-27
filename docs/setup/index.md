@@ -2,11 +2,10 @@
 
 [![current release](https://img.shields.io/pypi/v/photobooth-app)](https://pypi.org/project/photobooth-app/)
 
-This chapter describes the setup of the Python photobooth app on Linux or Windows.
-Start by
+1. [Install the app](./installation.md) on Linux or Windows.
+2. [Set up your cameras](./configuration/camera_setup.md). Use one camera for everything or separate cameras for photos and live preview.
+3. [Choose how guests start a capture](./configuration/actions.md). You can use on-screen buttons, keyboard shortcuts or [GPIO buttons](./configuration/gpio.md).
 
-- [installing](./installation.md) the app and
-- [setting up one or two cameras](./configuration/camera_setup.md).
-- Later, you might want to add [GPIO](./configuration/gpio.md) support, [share or print functionality](./configuration/share_print.md) or other [extras](../extras/index.md).
-- [Updating](./update.md) the app gives you the latest features. See the [releases](https://github.com/photobooth-app/photobooth-app/releases) for what's new.
-- Having issues or want to discuss the setup? Come over to [GitHub Discussions](https://github.com/photobooth-app/photobooth-app/discussions).
+Once you can take a photo, set up [sharing and printing](./configuration/share_print.md) or explore [hardware extras](../extras/index.md).
+
+Already running the app? Check the [release notes](https://github.com/photobooth-app/photobooth-app/releases) and [update guide](./update.md). For setup questions, visit [GitHub Discussions](https://github.com/photobooth-app/photobooth-app/discussions).

@@ -1,7 +1,6 @@
 # 3D Printed Photobooth
 
-Are you ready to build your own 3D-printed photobooth box?
-You can use the designs provided here as a starting point.
+Choose a box based on your screen size and camera setup. Both designs include files for 3D printing.
 
 ## Designs
 
@@ -23,6 +22,6 @@ The revised design supports only a 10" screen and includes an assembly group for
 
 ### Explore other projects
 
-Users of the app built awesome boxes!
+See how other builders mounted their cameras and screens.
 
 [Check out the projects and examples section 📣](/tour/projects.md)

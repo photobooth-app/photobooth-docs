@@ -1,10 +1,10 @@
 # Setup in the Photobooth-App
 
-Before you start, [install the software on all nodes](./install-nodes.md) and make sure the [nodes are reachable](./troubleshooting.md) from the computer running the photobooth-app.
+Before you start, [install the software on all nodes](./install-nodes.md) and make sure the [nodes are reachable](./troubleshooting.md) from the computer running the app.
 
 ## Add the Camera Backend
 
-1. In the admin center, go to **Configuration → App → Cameras**.
+1. In the Admin Center, go to **Configuration → App → Cameras**.
 2. Add an entry to **Camera Backends** and choose **Wigglecam** under **Backend Settings**.
 3. Add one entry per node to **Devices**:
     - **Address**: hostname or IP address of the node
@@ -23,7 +23,7 @@ Even cameras of the same model differ slightly in optics and alignment. A calibr
 ![Wigglegram without calibration](./assets/wigglegram-example-charuco-not-calibrated.webp){ width="300" }
 ![Wigglegram with calibration](./assets/wigglegram-example-charuco-calibrated.webp){ width="300" }
 
-Open **Multicamera** in the admin center and follow the steps:
+Open **Multicamera** in the Admin Center and follow the steps:
 
 1. **Set your calibration target**: you need a ChArUco board. Generate one with the button, print it and mount it on something rigid and flat. Enter the dimensions of the printed board.
 2. **Preflight check**: check that all nodes show a picture and are in the right order.

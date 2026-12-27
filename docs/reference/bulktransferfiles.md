@@ -1,23 +1,21 @@
 # Transfer Files from the Photobooth
 
-You can use the following methods to download all media files after an event.
-Usually, the /media folder should be downloaded as it stores the original, unmodified files from the camera and the processed variants.
+To keep both the original captures and the processed versions, download the `media` folder from the app's working directory.
 
 ## Admin Center - Files
 
-This is the easiest option to download any files from the photobooth-app's working directory.
-Connect the photobooth to the same Wi-Fi as your computer and open the web interface.
-In Admin Center → Files, select all folders to download and click **Download ZIP**.
-The folder is created on the fly and holds all selected data.
-Uploading files and creating new folders are easy too.
+For a one-time download, use the browser on your computer.
+
+1. Connect your computer and the photobooth to the same Wi-Fi network.
+2. Open the photobooth web interface and go to **Admin Center → Files**.
+3. Select the folders you want and click **Download ZIP**. The app creates an archive containing your selection.
+
+You can also upload files and create folders here.
 
 ## SCP / SSH
 
-Enable SSH access on the photobooth device.
-On Windows computers, use WinSCP to connect to the device.
-The protocol is SFTP, and the port is usually 22. The username and password are the same as for the SSH login.
+Enable SSH on the photobooth. On Windows, connect with WinSCP using SFTP, usually on port `22`. Use the same username and password you use for SSH.
 
 ## Synchronizer
 
-A synchronizer that uses Rclone has been available since v9. The synchronizer can be used to back up files to a USB storage device or remote hosts like FTP, Nextcloud and more.
-You can use the synchronizer to back up files and also to upload them to online services so the files can be used in QR codes.
+For automatic backups, [set up the Synchronizer](../setup/configuration/synchronize.md). Since v9, it uses Rclone to copy files to a USB drive, an FTP server or a service such as Nextcloud. You can also use online copies for [QR code sharing](../setup/configuration/qrshareservice.md).
