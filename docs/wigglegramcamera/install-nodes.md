@@ -92,7 +92,7 @@ git pull
 ansible-playbook playbooks/install_nodes.yaml -i ../hosts.ini
 ```
 
-The playbook installs the node version that fits the current release of the app.
+The playbook pins the node version in `playbooks/roles/node/defaults/main.yaml`. Check `node_wigglecam_version` before updating. The current playbook installs `0.5.0`.
 
 ### Advanced Configuration
 

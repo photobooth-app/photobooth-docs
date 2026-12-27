@@ -48,8 +48,14 @@ Adjust the list for Debian/Ubuntu. Picamera2 is only available for Raspberry Pi.
 ```sh
 sudo apt -y install ffmpeg libturbojpeg0 libgl1 libgphoto2-dev fonts-noto-color-emoji libportaudio2
 sudo apt -y install libexif12 libgphoto2-6t64 libgphoto2-port12t64 libltdl7
-sudo apt -y install python3-dev
+sudo apt -y install python3-dev python3-venv python3-pip
 sudo apt -y install chromium
+```
+
+If you use a Raspberry Pi camera module, install Picamera2 from Raspberry Pi OS before installing the app.
+
+```sh
+sudo apt -y install python3-picamera2
 ```
 
 #### Tweak system settings
@@ -108,7 +114,7 @@ Now check if you can run pipx. If not, you may need to log out and log back in o
 pipx
 ```
 
-Run the photobooth installation. Allow access to system site-packages, because picamera2 is installed globally via apt.
+Install the app with access to system packages so it can import Picamera2 and libcamera when using a Raspberry Pi camera module.
 
 ```sh
 pipx install --system-site-packages photobooth-app --pip-args='--prefer-binary'
@@ -241,7 +247,7 @@ StartupNotify=false
 
 ##### Autostart on system startup
 
-To start the app automatically after boot on Raspberry Pi OS Trixie, configure Chromium in the labwc autostart file.
+The systemd service starts the app. To open the kiosk automatically at desktop login on Raspberry Pi OS Trixie, add the following command to the labwc autostart file. It waits for the app to respond before launching Chromium.
 
 Create the file below if it does not exist yet:
 
@@ -260,7 +266,7 @@ The process should be similar to installation on a Raspberry Pi, so please use t
 
 ## macOS
 
-macOS is not officially supported, but the automated tests run on macOS. DSLRs via gphoto2 and webcams via PyAV are available as camera backends.
+macOS is not officially supported. The current automated test workflow skips macOS. DSLRs via gphoto2 and webcams via PyAV are available as camera backends.
 There is no dedicated installation guide. Install Python 3.11 or later, [pipx](https://pipx.pypa.io/) and the system dependencies `ffmpeg`, `libgphoto2` and `jpeg-turbo` (for example using [Homebrew](https://brew.sh/)), then install the app using pipx as described for the Raspberry Pi.
 
 ## Windows

@@ -76,23 +76,19 @@ If there is no microphone or it delivers only silence, for example because it is
 
 The warning appears only when the microphone records complete silence. Most microphones pick up some background noise even in a quiet room. A microphone with noise suppression, such as the one in the Insta360 Link 2C Pro, may filter out all that noise. If you see the warning, record another video while speaking.
 
-**Audio Delay** in the camera settings shifts the sound against the picture, in both directions:
+**Audio Delay** applies to video recordings and is measured in milliseconds. It defaults to `0` and accepts values from `-500` to `1000`.
 
-- You hear something before you see it: increase the value. Cameras often deliver their pictures later than the microphone delivers the sound.
-- You hear something only after you see it: use a negative value. The Insta360 Link 2C Pro on a Linux PC needs about -145, for example.
-
-How much is needed differs from camera to camera.
+- If you hear the sound before you see the action, increase the delay.
+- If the sound comes after the action, decrease the delay. Negative values are allowed.
 
 #### Calibrate the audio delay with a phone
 
-Instead of trying out values, let the photobooth measure the delay with any smartphone:
+1. In **Configuration → App → Cameras**, save any changes first. The test uses the saved video camera settings and the system's default microphone.
+2. Under **Audio Delay**, select **Calibrate audio delay with a phone**. Scan the QR code with a phone connected to the internet to open the [test video](./audio_delay_calibration).
+3. Play the video through the phone's speaker and hold the whole screen in view. On the photobooth, select **Start recording**. The app records eight seconds of video and compares the flashes with the sound. Allow about ten seconds in total. The test clip stays out of the gallery.
+4. Select **Apply** to put the suggested value in **Audio Delay**, then **Save** the camera settings. The suggested value replaces the old one.
 
-1. Open the camera settings in the Admin Center, save pending changes and press **Calibrate audio delay with a phone** below Audio Delay.
-2. Scan the QR code with the phone to open the [test video](./audio_delay_calibration) (needs internet). Start the video and turn up the volume of the phone.
-3. Hold the screen of the phone in front of the camera and press **Start recording**. It takes about ten seconds.
-4. Apply the suggested value and save.
-
-The screen flashes while a voice says "ta." The photobooth compares the timing of the flash with that of the sound. If the measurement is doubtful, you get the reason instead of a value. Calibrate again after changing the camera or the microphone.
+If the app can't measure the delay reliably, follow the message and select **Record again**. Repeat calibration after changing the camera or microphone.
 
 ### 3D Wigglegram-Pipeline in Multicamera Setups
 

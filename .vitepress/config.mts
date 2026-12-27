@@ -104,10 +104,6 @@ export default defineConfig({
                             link: "/setup/configuration/mediaprocessing",
                         },
                         {
-                            text: "Audio Delay Calibration",
-                            link: "/setup/configuration/audio_delay_calibration",
-                        },
-                        {
                             text: "Synchronize",
                             link: "/setup/configuration/synchronize",
                         },

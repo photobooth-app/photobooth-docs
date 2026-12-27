@@ -13,7 +13,7 @@
 ## Prepare Components
 
 To capture wigglegrams, you need a camera array. There is a 3D-printed reference design that gives you a starting point.
-Find the latest design files in the [photobooth-app/photobooth-3d repository](https://github.com/photobooth-app/photobooth-3d).
+Download the [Wigglecam box design files](../3dprintedphotobooth/designs/2026_10inch_wigglecam/index.md).
 
 ### Bill of Materials (BOM)
 

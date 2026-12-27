@@ -53,7 +53,7 @@ Before you start using a camera in the app, ensure the camera is working properl
 rpicam-hello
 ```
 
-If it opens the camera properly, the app can use it too.
+If the preview opens, the camera works with libcamera. The app also needs the Picamera2 Python package available in its environment.
 If errors come up, fix the camera setup before using it.
 Find [installation instructions](https://www.raspberrypi.com/documentation/accessories/camera.html#installing-a-raspberry-pi-camera) directly from the Raspberry Pi Foundation or the camera manufacturer.
 
@@ -139,7 +139,7 @@ If the autofocus fails, the camera can't take the picture. The app tries again, 
 To find which devices are available on your system, check the output of the following commands.
 Ensure the camera is recognized on the USB hub using `lsusb`.
 Check the devices and get more information about them; here `/dev/video0` is the device endpoint.
-To set up the backend, you need the device path on Linux and the device name on Windows.
+Select the camera under **Device Identifier**. The commands below help you identify the device if you need to enter it manually.
 
 ::: code-group
 
@@ -167,7 +167,7 @@ ffmpeg -hide_banner -f avfoundation -list_devices true -i ""
 Now finish the setup:
 
 - Add a camera backend of type **PyAV**
-- Choose the camera from the suggestions under **Device Identifier**. If you type it by hand, use the device name (Windows), or the index or device path (Linux, macOS). Prefer the suggestions: device numbers can change if you plug cameras in differently.
+- Choose the camera from the suggestions under **Device Identifier**. If you type it by hand, use the DirectShow device name on Windows, the AVFoundation device name or index on macOS, or an index or device path such as `/dev/video0` on Linux. Prefer the suggestions: device numbers can change if you plug cameras in differently.
 - Set **Camera Resolution Width** and **Height** to a resolution the camera supports
 - Optionally set **Preview Resolution Reduce Factor** to scale down the live preview and videos, which saves CPU
 

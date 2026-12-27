@@ -1,18 +1,23 @@
 # Data Storage
 
-::: info
-The app uses the current working directory to store all data.
-The app creates the folders below automatically at startup. Paths are relative to the working directory.
-:::
+The app creates these folders in its working directory at startup. Always start the app from the same directory. To download original files or a ZIP archive, use [Admin Center → Files](./bulktransferfiles.md#admin-center-files).
 
-| Data                                                                 | Subfolder               | Web access                                        |
-| -------------------------------------------------------------------- | ----------------------- | ------------------------------------------------- |
-| Original captures without any image filters applied                  | /media/camera_original/ | `http://IP:8000/media/camera_original/{filename}` |
-| Processed captures (filters applied) and generated images (collages) | /media/processed_full/  | `http://IP:8000/media/processed_full/{filename}`  |
-| Configuration files                                                  | /config                 | via REST API                                      |
-| Log files                                                            | /log                    | via REST API                                      |
-| Userdata, the place to store your frames, fonts, ...                 | /userdata               | via the file explorer in the admin dashboard      |
-| Deleted captures (if the recycle folder is enabled)                  | /recycle                | no access                                         |
-| Internal database                                                    | /database               | no access                                         |
-| Cached media items                                                    | /cache                  | no user access                                    |
-| Custom CSS to override default CSS if the file exists                    | /userdata/private.css   | `http://IP:8000/private.css`                      |
+| Path relative to the working directory | Contents |
+| --- | --- |
+| `media/camera_original/` | Original camera captures |
+| `media/processed_full/` | Processed captures and generated media such as collages |
+| `config/` | App and plugin settings |
+| `log/` | Log files |
+| `userdata/` | Custom frames, fonts and other assets |
+| `recycle/` | Deleted captures when recycling is enabled |
+| `database/` | Internal database |
+| `cache/` | Cached media representations |
+| `tmp/` | Temporary files |
+
+To [customize the theme](./customizetheme.md), create `userdata/private.css`. The app serves it at `http://IP:8000/private.css`.
+
+## Open a processed item in a browser
+
+Use `http://IP:8000/media/full/{mediaitem_id}`. Replace `IP` with the photobooth's hostname or IP address and `{mediaitem_id}` with the item's UUID from `GET /api/mediacollection/`. Replace `full` with `preview` or `thumbnail` for a smaller version.
+
+The app's media route uses IDs and serves processed items. Paths such as `media/processed_full/{filename}` in the [QR sharing examples](../setup/configuration/qrshareservice.md) refer to files on a separate web server after synchronization.

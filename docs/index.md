@@ -40,7 +40,7 @@ features:
       details: Place photos, text and images right in the browser.
     - icon: 📲
       title: Guests take it home
-      details: Guests can scan a QR code, print a photo or send it by email.
+      details: Set up QR downloads, printing or an email command.
     - icon: 🔓
       title: Free and yours
       details: MIT license, Raspberry Pi, Linux and Windows, 23 languages.

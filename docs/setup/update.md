@@ -94,7 +94,7 @@ To test the latest development version, update directly from git:
 Example if installed via pip or pipx
 
 ```sh
-pip install --force git+https://github.com/photobooth-app/photobooth-app.git@main
+pip install --upgrade --force-reinstall git+https://github.com/photobooth-app/photobooth-app.git@main
 ```
 
 ```sh

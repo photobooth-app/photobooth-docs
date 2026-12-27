@@ -24,9 +24,9 @@ Use the slideshow to display photos in random order without guest input.
 
 ## Slideshow on Inactivity
 
-After the inactivity timeout you set, the booth starts a random slideshow. Guests can stop it to use the booth again.
+When the gallery contains at least one item, the home screen can start a random slideshow after a period of inactivity. Under **Configuration → App → User Interface**, **Enable Automatic Slideshow** is on by default and **Slideshow Delay (s)** defaults to 300 seconds. Guests can stop it to use the booth again.
 
-While the slideshow runs, the app stops the live preview and puts the camera in standby to save energy and help prevent overheating.
+The slideshow doesn't request a live preview. If **Standby When Inactive** is enabled and no other device requests a preview, the app tries to put the camera in standby after **Standby Delay (s)** (30 seconds by default).
 
 ![landing page standby slideshow random images display](./assets/landingpage-standby-slideshow-random.png)
 

@@ -6,7 +6,7 @@ Use [Photobooth-App](https://github.com/photobooth-app/photobooth-app) v10 or la
 
 1. [Install the app](../setup/installation.md) or [update an existing installation](../setup/update.md).
 2. [Build the camera nodes](./build.md). Each node uses a Pi Zero 2 and a camera module.
-3. Mount the cameras in the [3D-printed reference design](https://github.com/photobooth-app/photobooth-3d) or build your own array.
+3. Mount the cameras in the [3D-printed reference design](../3dprintedphotobooth/designs/2026_10inch_wigglecam/index.md) or build your own array.
 4. [Install the node software](./install-nodes.md). Ansible sets up [wigglecam](https://github.com/photobooth-app/wigglecam) on each node.
 5. [Connect the nodes to the app](./setup-photobooth.md) and calibrate the array for smooth wigglegrams.
 

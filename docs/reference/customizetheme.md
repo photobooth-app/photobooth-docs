@@ -88,7 +88,7 @@ To use `cover`, add this rule to `private.css`.
 
 ## Add a frame to the front page {#add-a-frame-to-the-frontpage}
 
-To display a custom frame with transparency above the livestream, use the built-in **Livestream Frame Overlay** setting in the user interface settings of the Admin Center. Place the frame in the userdata, for example in `./userdata/frames/`.
+To display a custom frame with transparency above the livestream, use the built-in **Live Preview Frame Overlay** setting in the user interface settings of the Admin Center. Place the frame in the userdata, for example in `./userdata/frames/`.
 
 ![add frame above live preview](../assets/reference/frame_livepreview.png)
 

@@ -1,6 +1,6 @@
 # Share and Print
 
-Since v4, printing and sharing use the same type of action. Create one action for each option you want to offer under **Configuration → App → Share**.
+The default print and mail actions use example `echo` commands. Replace each example with a working command before guests use it. Create one action for each option you want to offer under **Configuration → App → Share**.
 
 In [**Triggers**](./actions.md#triggers), assign a gallery button, keyboard shortcut or [GPIO pin](./gpio.md) (Raspberry Pi only). Add a button for each action you want guests to see in the gallery. You can also start actions through the [API](../../reference/api.md) at `/api/share/...`.
 
@@ -10,15 +10,15 @@ When a guest shares or prints a gallery item, the app runs the command you confi
 
 To check the printer **before** sending a job, set **Printer Name** and enable **Check Printer Status**. If the driver reports that the printer is busy or out of paper, the app rejects the request to prevent a backlog. Use `{printer_name}` in the command to pass the configured name.
 
-Set **Max Shares** to limit the number of shares or prints (0 = unlimited).
+Set **Max Shares** to limit uses of this action (0 = unlimited). The counter tracks successful command executions per action, so a request for multiple copies counts once.
 
 The configured command is split into an executable and arguments; it is **not run through a shell**. Placeholders such as `{filename}` and user-entered values are passed as single arguments, so values containing spaces remain intact. Shell features such as pipes, redirection, variable expansion, and command chaining are not supported. Put those operations in a separate script and configure the script path and its arguments here.
 
 ## Example Setup to Print
 
 1. Go to **Configuration → App → Share** in the Admin Center.
-2. Turn on **Sharing Enabled**.
-3. Set **Share Blocked Time** to control how long guests must wait between jobs.
+2. Turn on **Sharing Enabled**. To display the button in the gallery, also enable **Show Share and Print in Gallery** under **Configuration → App → User Interface**.
+3. Open the **Printing** action and set **Share Blocked Time** in seconds. Use `0` to disable the wait between uses of that action.
 4. Enter the print command for your platform. The app replaces `{filename}` with the path to the selected image.
 5. Test the command with a [virtual PDF printer](https://wiki.ubuntuusers.de/CUPS-PDF/).
 

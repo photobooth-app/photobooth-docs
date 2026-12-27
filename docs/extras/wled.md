@@ -77,7 +77,7 @@ When the app starts a countdown, takes a picture or captures a video, it will se
 - ID 2: countdown (animates countdown)
 - ID 3: shoot (imitates a flash)
 - ID 4: recording (imitates a red light to indicate that recording is in progress)
-- ID 10: Initial preset after WLED gets powered. Used to display an animation until the app has booted and activates the standby preset.
+- ID 10: Optional power-on animation configured on the WLED device. The app sends standby preset 1 when it connects.
 - ID 20: Countdown when stills are captured (new in v9)
 - ID 21: Countdown when videos are captured (new in v9)
 - ID 22: Countdown when multicamera pictures are captured (new in v9)

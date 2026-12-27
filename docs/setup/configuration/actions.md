@@ -61,7 +61,7 @@ Buttons for capture actions appear on the home screen, and buttons for share act
 
 ### Keyboard shortcuts
 
-Turn on **Enable keyboard shortcuts**, then add a shortcut with the action and the key. The key is the case-sensitive value the browser reports, for example, `i`, `Enter` or a single space. The keys are read by the browser, so the app's page needs to be open on the device the keyboard is connected to.
+Turn on **Enable keyboard shortcuts**, then add a shortcut with the action and the key. The key is the case-sensitive value the browser reports, for example, `i`, `Enter` or a single space. The browser triggers the action when you release the key. Keep the main booth page, its gallery or the standby slideshow open. Shortcuts don't run in the Admin Center, on standalone displays or while you're editing a text field.
 
 Share actions started by a key use the latest media item and the default parameters without a dialog.
 

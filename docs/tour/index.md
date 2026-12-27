@@ -30,7 +30,7 @@ layout: page
 </div>
 <div class="tour-row">
 <img data-zoomable src="../assets/tour/take-home.jpg" alt="A finished picture with QR code, print and mail buttons">
-<div><h3>Take it home</h3><p>Scan the QR code, print or mail the picture.</p></div>
+<div><h3>Take it home</h3><p>Set up QR downloads, printing or email so guests can take a copy home.</p></div>
 </div>
 
 <h2>What you do</h2>

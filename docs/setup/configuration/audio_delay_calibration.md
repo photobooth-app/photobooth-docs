@@ -1,11 +1,24 @@
-# Audio Delay Calibration
+---
+title: Audio Delay Calibration
+navbar: false
+sidebar: false
+aside: false
+prev: false
+next: false
+editLink: false
+lastUpdated: false
+---
 
-Open this page on a smartphone to measure the **Audio Delay** of your photobooth. The screen flashes while a voice says "ta." The photobooth compares the timing of the flash with that of the sound.
+# Audio delay test {#audio-delay-calibration}
 
-The measured value is only valid for the camera and microphone that are active during the calibration. Calibrate again after changing either of them.
+**On this phone**, turn up the volume and tap play. Use the phone's speaker and disconnect Bluetooth audio. The video flashes and says “ta” repeatedly.
 
-<video controls loop preload="auto" src='../../assets/mediaprocessing/audio-delay-calibration.mp4' style="width: 100%"></video>
+<video controls loop playsinline preload="auto" aria-label="Audio delay test with repeated flashes and sound" src="../../assets/mediaprocessing/audio-delay-calibration.mp4" style="width: 100%; aspect-ratio: 16 / 9; background: black"></video>
 
-1. Disconnect Bluetooth speakers and headphones. Use the phone's speaker so Bluetooth latency doesn't affect the measurement.
-2. Turn up the volume, play the video full screen and hold the screen in front of the camera.
-3. In the Admin Center, press **Start recording** in the calibration dialog. See [Calibrate the audio delay with a phone](./mediaprocessing#calibrate-the-audio-delay-with-a-phone).
+1. Hold the phone steady with the entire screen visible in the photobooth's live preview.
+2. **On the photobooth**, tap **Start recording**. Keep the video playing for about 10 seconds, until recording ends.
+3. Stop the video. On the photobooth, tap **Apply**, then **Save** in the camera settings.
+
+If the test fails, follow the message on the photobooth and tap **Record again** with the video playing.
+
+[How to open the calibration dialog](./mediaprocessing#calibrate-the-audio-delay-with-a-phone)
