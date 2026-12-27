@@ -7,7 +7,7 @@ Usually, the /media folder should be downloaded as it stores the original, unmod
 
 This is the easiest option to download any files from the photobooth-app's working directory.
 Connect the photobooth to the same Wi-Fi as your computer and open the webinterface.
-In Admin Center → Files, select all folders to download and click "download zip".
+In Admin Center → Files, select all folders to download and click **Download ZIP**.
 The folder is created on the fly and holds all selected data.
 Uploading files and creating new folders is easy too.
 

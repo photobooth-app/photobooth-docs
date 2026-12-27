@@ -2,18 +2,44 @@
 
 The photobooth-app supports many camera types utilizing different backends:
 
-| Camera                      | Backend                                                    | Platforms           |
-| --------------------------- | ---------------------------------------------------------- | ------------------- |
-| Raspberry Pi Camera Modules | `picamera2`                                                | Raspberry Pi        |
-| DSLR                        | `gphoto2`                                                  | Linux, Mac          |
-| DSLR                        | `digicamcontrol` (deprecated, digicamcontrol unmaintained) | Windows             |
-| USB Webcams                 | `pyav`                                                     | Windows, Linux, Mac |
-| USB Webcams                 | `v4l2`                                                     | Linux               |
-| Olympus/OM System Wi-Fi     | `olympus`                                                  | Linux               |
-| Wigglegram camera array     | `wigglecam`                                                | Windows, Linux, Mac |
+| Camera                      | Backend          | Platforms           |
+| --------------------------- | ---------------- | ------------------- |
+| Raspberry Pi Camera Modules | `picamera2`      | Raspberry Pi        |
+| DSLR                        | `gphoto2`        | Linux, Mac          |
+| DSLR                        | `digicamcontrol` | Windows             |
+| USB Webcams                 | `pyav`           | Windows, Linux, Mac |
+| USB Webcams                 | `v4l2`           | Linux               |
+| Olympus/OM System Wi-Fi     | `olympus`        | Linux               |
+| Wigglegram camera array     | `wigglecam`      | Windows, Linux, Mac |
 
 Multiple backends can be used simultaneously. For example, the first backend is used for high quality still images,
 the second backend is used to stream video preview only.
+
+## Add and assign the Cameras
+
+Open the admin center and go to **Configuration → App → Cameras**. A new installation starts with a virtual camera.
+
+1. In **Camera Backends**, add an entry for each camera. Give it a **Description** and choose its type under **Backend Settings**.
+2. Assign the cameras to their tasks:
+    - **Photos** takes still images, including the individual shots of collages and animations.
+    - **Video and live preview** delivers the live preview and records videos.
+    - **Multicam** captures the views of a wigglegram. If you don't use wigglegrams, select the same camera as for photos.
+3. Press **Save**. The app reloads its services and applies the changes right away.
+
+A single camera can take all three tasks. The assignment is kept if you reorder or rename the cameras.
+
+Fields that select a camera suggest the cameras that are connected. You can also type the value by hand, for example if the camera is not connected yet.
+
+Some settings apply to every camera type:
+
+- **Orientation** rotates or mirrors the pictures.
+- **Standby When Inactive** releases the camera if no live preview is requested for a while. It helps to avoid overheating.
+
+And some settings on the same page apply to all captures:
+
+- **Capture Attempts**: how often the app tries to get a picture from the camera before the job fails.
+- **Countdown Camera Capture Offset**: trigger the camera this many seconds before the countdown reaches zero, to compensate for the camera's delay.
+- **Audio Delay**: see [videos with sound](./mediaprocessing.md#videos).
 
 If you need help setting up a specific camera, first research the web, then [start a new discussion on GitHub](https://github.com/photobooth-app/photobooth-app/discussions).
 
@@ -62,17 +88,17 @@ In this case, the last two modes have suitable resolutions:
 
 Now finish the setup:
 
-- Set the `backend type` to Picamera2
-- Set the `camera num`, usually 0. 1 if you have a second camera attached to the Pi.
-- The default resolution values are optimized for the camera module 3, already. It's the following values:
-    - `Capture Cam Resolution Width` = 4608, sensor resolution set for still capture mode
-    - `Capture Cam Resolution Height` = 2592
-    - `Preview Cam Resolution Width` = 2304, sensor resolution set in video mode
-    - `Preview Cam Resolution Height` = 1296
-    - `Liveview Resolution Width` = 1152, downsampled resolution for livestreams
-    - `Liveview Resolution Height` = 648
-- The other settings are usually decent, but depending on your setup you might increase framerates to achieve a smoother live preview or enable low-light optimization. In low-light mode, the analogue gain is further increased to reduce motion blur at the cost of noisier images.
-- Restart the photobooth-app
+- Add a camera backend of type **Picamera2**
+- Set the **Camera Number**, usually 0. 1 if you have a second camera attached to the Pi.
+- The default resolution values are already optimized for the camera module 3:
+    - **Photo Resolution Width** = 4608, sensor resolution for still captures
+    - **Photo Resolution Height** = 2592
+    - **Video Resolution Width** = 2304, sensor resolution in video mode
+    - **Video Resolution Height** = 1296
+    - **Live Preview Resolution Width** = 1152, downsampled resolution for the live preview
+    - **Live Preview Resolution Height** = 648
+- The other settings are usually decent, but depending on your setup you might increase the frame rates for a smoother live preview or enable **Optimized Lowlight Short Exposure**. It raises the gain before the exposure time gets longer, so moving people don't blur, at the cost of noisier images.
+- Save the configuration
 
 ### Other OEM- / third party-modules
 
@@ -95,15 +121,19 @@ A webcam or Raspberry Pi camera module is best suited as the secondary backend.
 
 Now finish the setup:
 
-- Set the backend to Gphoto2
+- Add a camera backend of type **Gphoto2**
+- **Camera Model** is only needed if several cameras are connected. If it is empty, the first camera found is used.
+- **Frame Rate** limits how many live preview pictures are requested per second. Lower it if the log reports `Camera Not Ready`.
 
-DSLR cameras of different manufacturers may behave differently. There are some settings that might need to be adjusted if autofocus is slow or preview cannot be generated.
-Tinker with available settings until it works properly. If you run into trouble, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
+DSLR cameras of different manufacturers may behave differently. The parameter lists (**on Startup**, **on Standby**, **for Video** and **for Photos**) write settings to the camera when it changes its mode. Adjust them if the autofocus is slow or no preview can be generated.
+Tinker with the available settings until it works properly. If you run into trouble, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
 
 ::: info
 Linux systems automatically mount the camera on connection. This interferes with the photobooth, since the app needs exclusive access.
 Check this [guide on how to disable `gvfs-gphoto2-volume-monitor`](../../help/faq.md#gphoto2-camera-found-but-no-access)
 :::
+
+If the autofocus fails, the camera can't take the picture. The app tries again, up to the configured **Capture Attempts**.
 
 ## Webcam PyAV
 
@@ -137,10 +167,10 @@ ffmpeg -hide_banner -f avfoundation -list_devices true -i ""
 
 Now finish the setup:
 
-- Set the backend to WebcamPyav
-- Set the device identifier, there should be a dropdown to choose from
-- The identifier is the device name (Windows) or index (Linux, Mac)
-- Change the resolution to a supported resolution
+- Add a camera backend of type **PyAV**
+- Choose the camera from the suggestions of **Device Identifier**. If you type it by hand, use the device name (Windows), or the index or device path (Linux, Mac). Prefer the suggestions: device numbers can change if you plug cameras in differently.
+- Set **Camera Resolution Width** and **Height** to a resolution the camera supports
+- Optionally set **Preview Resolution Reduce Factor** to scale down the live preview and videos, which saves CPU
 
 ## Webcam V4l2
 
@@ -150,13 +180,14 @@ Ensure the camera is recognized on the USB hub:
 lsusb
 ```
 
-`lsusb` lists the connected USB devices. Pick the camera from the dropdown in the app.
+`lsusb` lists the connected USB devices.
 
 Now finish the setup:
 
-- Set the backend to WebcamV4l
-- Set the camera identifier, there should be a dropdown to choose from
-- Change the resolution to a supported resolution
+- Add a camera backend of type **V4l2**
+- Choose the camera from the suggestions of **Device Identifier**
+- Set **Camera Resolution Width** and **Height** to a low resolution the camera supports, it is used for the live preview and videos
+- With **Switch To High Resolution For Stills** the camera changes to the **High-Res Resolution** for photos
 
 ## Olympus Wi-Fi
 
@@ -169,15 +200,15 @@ On a Raspberry Pi the built-in Wi-Fi adapter is then used for the camera connect
 
 Now finish the setup:
 
-- Set the backend to Olympus
-- Set the device IP of the camera. The default `192.168.0.10` is the address Olympus cameras usually use.
+- Add a camera backend of type **Olympus**
+- Set the **Device IP** of the camera. The default `192.168.0.10` is the address Olympus cameras usually use.
 - The live view is streamed via RTP/UDP to the local port `40000` by default. Allow the port in a firewall if one is active.
 - Increase the download timeout if transferring large images via Wi-Fi is slow.
 
 ## Wigglecam
 
 The wigglecam backend connects to an array of camera nodes to capture [3D wigglegrams](../../wigglegramcamera/index.md).
-The setup is described in the [wigglegram camera chapter](../../wigglegramcamera/setup-photobooth.md).
+The setup including the calibration is described in the [wigglegram camera chapter](../../wigglegramcamera/setup-photobooth.md). The nodes need wigglecam 0.5.
 
 ## digiCamControl
 
@@ -193,7 +224,8 @@ A webcam or Raspberry Pi camera module is best suited as the secondary backend.
 
 ### Setup Photobooth-App
 
-- Set the main backend to digiCamControl
+- Add a camera backend of type **Digicamcontrol**
+- The **Base URL** `http://127.0.0.1:5513` fits if digiCamControl runs on the same computer
 
 ### Setup digiCamControl
 

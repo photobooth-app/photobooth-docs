@@ -78,12 +78,12 @@ Now, we can put this together into a single command to test printing from the co
 
     lp -d PRINTER_NAME {filename} -o PageSize=w288h432 -o orientation-requested=4 -o StpColorPrecision=Best -o Resolution=300dpi -o StpiShrinkOutput=Expand -o StpImageType=Photo -o StpLaminate=Glossy
 
-Test this print command by passing a file in place of the `{filename}` boilerplate. If it works as expected, then you're ready to set your Print Actions in the photobooth app to use this command.
+Test this print command by passing a file in place of the `{filename}` boilerplate. If it works as expected, then you're ready to set up your share actions in the photobooth app to use this command.
 
 Note: you can also create and use named _printer instances_ that map to a predefined set of configuration options like a preset. For more information see Creating Saved Options in the [CUPS Command-Line Printing and Options](https://www.cups.org/doc/options.html) page.
 
 #### 4. Finish Print Setup in Photobooth
 
-We can now take the command we crafted in the previous step and add it back to the Print Action we configured in the photobooth app. Navigate to your photobooth admin page and go to CONFIGURATION -> share -> (Your Print Action). Paste the command in the Share Command box and save.
+We can now take the command we crafted in the previous step and add it back to the Print Action we configured in the photobooth app. Navigate to your photobooth admin center and go to **Configuration → App → Share** → (your share action). Paste the command in the **Share Command** box and save.
 
 Once finished, you should now be able to trigger a print of pictures in your gallery by pressing the Print Action you created. For more advanced use cases, consider creating multiple Print Actions with different settings for quality, finishing, and number of copies.

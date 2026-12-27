@@ -82,6 +82,18 @@ If, for any reason, you just want to run the playbook on one host instead of all
 ansible-playbook playbooks/install_nodes.yaml -i ../hosts.ini --limit wiggle0
 ```
 
+### Update the Nodes
+
+The photobooth-app v10 needs wigglecam 0.5 on the nodes. To update, get the latest playbook and run it again:
+
+```sh
+cd ~/ansible-wigglenodes/ansible
+git pull
+ansible-playbook playbooks/install_nodes.yaml -i ../hosts.ini
+```
+
+The playbook installs the node version that fits the current release of the app.
+
 ### Advanced Configuration
 
 The node software reads its settings from `~/wigglecam-data/.env.node`, which the playbook writes on every run.

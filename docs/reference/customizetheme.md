@@ -38,10 +38,10 @@ Depending on your screen you might want to reduce the size of the buttons on the
 ## Example: Colorize the Buttons on the Frontpage
 
 ::: info
-This feature is natively included starting from v5. Below is only for reference and will be removed later.
+For single colors you don't need CSS: turn on the custom color of a button under [**Triggers**](../setup/configuration/actions.md#ui-buttons).
 :::
 
-Individual colors can be applied, the first button is -0. `.action-button` selects all buttons.
+With CSS, individual colors can be applied too, the first button is -0. `.action-button` selects all buttons.
 
 ::: code-group
 

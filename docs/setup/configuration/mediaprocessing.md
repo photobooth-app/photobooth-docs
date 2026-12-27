@@ -9,6 +9,17 @@ The post-processing is configured per action in the admin center. Since each act
 
 When a pixel coordinate needs to be given, the coordinate origin is top/left, so (0/0) refers to the top-left edge of an image.
 
+## Layout Editor
+
+Image, collage and animation actions have a layout editor, so you don't need to work out pixel coordinates by hand. In **Configuration → App → Actions**, press **Open layout editor** on an action.
+
+In the editor you set up the canvas, place captures, images and texts with the mouse or by touch, order the layers, fill the layout with sample photos from your camera and render a preview with filters applied. Press the apply button to take over the layout, then **Save** the configuration to keep it.
+
+<figure>
+  <img data-zoomable src="/assets/screenshots/layout_editor.png" width="500">
+  <figcaption>Layout editor of a collage action</figcaption>
+</figure>
+
 ### Single Image
 
 The single image pipeline runs steps in the following sequence:
@@ -44,13 +55,14 @@ The animation pipeline runs steps in the following sequence:
 
 ### Videos
 
-The videos are created from the camera's livestream. The default video pipeline is to create a boomerang, which works well without audio.
-Some basic options are currently available:
+Videos are recorded with the camera that is assigned to **Video and live preview**. The options of a video action are:
 
-1. The maximum duration of a video. The capture process is stoppable by the user before the maximum duration is reached but will be stopped at the latest when the maximum duration has elapsed.
-2. Enable the boomerang option to append the video in reverse.
-3. Choose the frame rate of the video.
-4. New since v10: Record audio. It is off by default. Boomerang videos have no sound, so disable the boomerang option as well.
+1. **Video Duration**: the maximum length. Users can stop earlier.
+2. **Boomerang**: append the video in reverse. It is off by default. **Boomerang Speed** speeds up the result.
+3. **Video Frame Rate**.
+4. **Record Audio** (new in v10). Boomerang videos have no sound.
+
+The preconfigured **Video** action of a new installation records sound. For actions you add yourself and video actions configured with an earlier version, turn **Record Audio** on.
 
 #### Audio (New in v10)
 
@@ -101,7 +113,9 @@ There is also the option for the user to change the filter in the gallery.
 
 ### AI Restyler
 
-Restyle a photo with an AI provider while aiming to preserve the people and composition. Configure the provider and styles in the AI Restyler plugin; users can choose enabled styles in the gallery. Cloud providers send images to an external service and may charge per request. Replicate was tested at about 4 seconds and approximately $0.04 per image; actual time and price depend on the model and provider.
+Restyle a photo with an AI provider while aiming to preserve the people and composition. Under **Configuration → AI Style Filter** choose the provider (Replicate, fal.ai, Runware or a local ComfyUI), the model and the styles. A style can have reference images to copy their look, if the model supports it. Users can choose the offered styles in the gallery, or you set a style in an action.
+
+Cloud providers send images to an external service and may charge per request, so inform your guests. Time and price depend on the model and provider.
 
 ### Fill Background using a Solid Color
 

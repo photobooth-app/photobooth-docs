@@ -6,7 +6,7 @@
 
 Depending on your installation method, select the update method.
 
-Updates are tested only from the last major version to the current one (v8->v9).
+Updates are tested only from the last major version to the current one (v9->v10).
 
 Backing up your data before an update is highly recommended.
 :::
@@ -28,6 +28,27 @@ Or zip the photobooth-data directory:
 ```sh
 zip -r photobooth-data_backup_$(date +%Y-%m-%d_%H-%M-%S).zip ~/photobooth-data
 ```
+
+## From v9 to v10
+
+Back up your data first, then update as described below. Your configuration is migrated automatically when v10 loads it.
+
+On Linux, install the PortAudio library, otherwise videos stay silent:
+
+```sh
+sudo apt -y install libportaudio2
+```
+
+Check the following after the update:
+
+- **Cameras and triggers**: cameras and actions are now identified by IDs, and buttons, keyboard keys and GPIO pins moved to their own [Triggers](./configuration/actions.md#triggers) section. Review your camera assignments and triggers, especially with custom GPIO settings.
+- **Counters**: usage statistics and share limits are reset.
+- **Camera orientation**: the 90° and 270° options had their "mirrored" labels the wrong way around. Your setting is migrated and pictures look as before, but a different label is shown.
+- **Videos**: turn on **Record Audio** in your video actions to [record sound](./configuration/mediaprocessing.md#videos).
+- **AI Restyler**: the model is now selected from a list. Check the provider settings and styles.
+- **Wigglecam**: app and camera nodes need wigglecam 0.5. [Update the nodes](../wigglegramcamera/install-nodes.md#update-the-nodes).
+- **Browsers**: Safari and iOS 16.4 or newer are required. Check older iPads used as kiosk or remote screens.
+- **Scripts using the REST API**: camera and action endpoints use IDs instead of positions, and several admin functions moved to `/api/admin/` and require a login. See the [API documentation](../reference/api.md).
 
 ## Update with pipx
 
@@ -87,7 +108,7 @@ pipx install --force --system-site-packages git+https://github.com/photobooth-ap
 Or to install a specific version using pipx:
 
 ```sh
-pipx install --force --system-site-packages photobooth-app==9.2.1
+pipx install --force --system-site-packages photobooth-app==10.0.0
 ```
 
 Or, if installed in a venv, activate it first:

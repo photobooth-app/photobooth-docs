@@ -8,14 +8,18 @@ The photobooth-app offers different modes to capture:
 - Videos and
 - Multicamera 3D wigglegrams.
 
-Each action can be triggered by one or more of the following triggers:
+The configuration has two parts:
 
-- Touch buttons on the main screen of the app (frontpage),
-- GPIO pins on a Raspberry Pi,
-- Keyboard input or
-- via your custom solution that calls the actions on the [REST API endpoints](../../reference/api.md).
+- **Actions** define _what_ happens: how many pictures are taken, the countdown and the post-processing.
+- **Triggers** define _how_ an action is started: a button on the screen, a key or a GPIO pin.
+
+In addition, every action can be started via the [REST API](../../reference/api.md).
 
 ## Actions
+
+Configure actions in the admin center under **Configuration → App → Actions**. You can have several actions of each type, for example two collages with different frames. Every action has a name and a unique ID, which you can copy in the editor.
+
+A new action has no trigger yet. Add a [trigger](#triggers) for it, otherwise users can't start it.
 
 ### Single Images
 
@@ -40,7 +44,7 @@ Animations are burst captures of several images, replayed like a GIF. It's also 
 
 ### Videos
 
-Videos (no sound unfortunately, yet) can be captured from the livestream. After capture there is an option to generate a boomerang effect video.
+Videos are recorded with the camera that delivers the live preview, with [sound](./mediaprocessing.md#videos) if you like. Optionally they can be turned into a boomerang video.
 
 ### Multicamera 3D Wigglegrams
 
@@ -50,32 +54,43 @@ This unique feature captures a scene from multiple cameras at the same time. The
 
 ## Triggers
 
-### Touch buttons on the screen
+All triggers are configured in one place: **Configuration → App → Triggers**. Each trigger points to an action. An action can have several triggers. Besides capture actions, triggers can also start [share and print actions](./share_print.md).
 
-To display a trigger button on the main screen of the app, define in the trigger section of an action a title and/or an icon.
-The icon can be any material design icon.
+The default configuration already contains triggers for the default actions.
+
+<figure>
+  <img data-zoomable src="/assets/screenshots/admin_config_triggers.png" width="500">
+  <figcaption>Triggers in the configuration</figcaption>
+</figure>
+
+### UI buttons
+
+Buttons for capture actions appear on the home screen, buttons for share actions in the gallery, in the order of the list. Give each button a title, an icon or both. The icon can be any [Material icon](https://fonts.google.com/icons) name. A button can have its own color.
+
+### Keyboard shortcuts
+
+Turn on **Enable keyboard shortcuts**, then add a shortcut with the action and the key. The key is the value the browser reports, it is case-sensitive, for example `i`, `Enter` or a single space. The keys are read by the browser, so the app's page needs to be open on the device the keyboard is connected to.
+
+Share actions started by a key use the latest media item and the default parameters without a dialog.
+
+The default keys, which take effect once shortcuts are enabled:
+
+| Action       | Key |
+| ------------ | --- |
+| Image        | `i` |
+| Collage      | `c` |
+| Animation    | `g` |
+| Video        | `v` |
+| Wigglegram   | `w` |
+| Direct Print | `p` |
 
 ### GPIO
 
-To trigger an action via GPIO define the pin and choose when to trigger the action (on press, on release or after hold).
+Turn on **Enable GPIO bindings**, then add a binding with the action, the pin and the moment it triggers: on press, on release or after a long press. [See the GPIO section for the default pins and how to wire the buttons](./gpio.md).
 
-::: info
-Enable the GPIO service in admin dashboard -> configuration -> hardwareinput/output!
-:::
+## Operate the app with few buttons
 
-::: warning
-Each pin can be used only one time! Check the log for errors if it does not work as expected.
-:::
-
-[See the GPIO section how to wire the buttons](./gpio.md).
-
-### Keyboard
-
-To trigger an action via keypress define the keycode. If you're unsure what keycode to use, open the browser console and press the key to check for the keycode. The keycodes are captured by the browser.
-
-::: info
-Enable the keyboard processing in admin dashboard -> configuration -> hardwareinput/output!
-:::
+Turn on **Keyboard Navigation Enabled** under **Configuration → App → User Interface** to use the start page, gallery, slideshow and dialogs with the arrow keys and Enter. Left, right and Enter are enough, for example on a booth with three buttons. Keys that are assigned to keyboard shortcuts take precedence. The admin pages are not affected.
 
 ## Questions remain?
 

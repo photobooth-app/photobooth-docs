@@ -18,7 +18,8 @@ Let's go...
 - System: Raspberry Pi 4 or 5 recommended with latest 64-bit OS (Raspberry Pi OS Trixie). More powerful hardware running Debian/Ubuntu or Windows works too. Raspberry Pi 3 could work but might be slow.
 - Screen: A touchscreen is highly recommended. Recommended minimum resolution is 1024x600.
 - Camera: You can use one or two cameras. Using two cameras lets you dedicate one camera to stills and one to live preview/video. Supported cameras:
-    - DSLR via [gphoto2](http://www.gphoto.org/proj/libgphoto2/support.php) on Linux
+    - DSLR via [gphoto2](http://www.gphoto.org/proj/libgphoto2/support.php) on Linux and macOS
+    - DSLR via [digiCamControl](https://digicamcontrol.com/) on Windows
     - Raspberry Pi [camera modules](https://www.raspberrypi.com/documentation/accessories/camera.html) via [picamera2](https://github.com/raspberrypi/picamera2).
     - USB webcams via [linuxpy](https://github.com/tiagocoutinho/linuxpy) or PyAV/ffmpeg.
     - Wi-Fi enabled Olympus/OM System cameras via [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) on Linux.

@@ -43,5 +43,5 @@ Use the task's mediaitem type filter to select which media types should be print
 
 <figure>
   <img src="./assets/commander_video_off.png" width="400">
-  <figcaption>Example using an external HTTP device to turn on a relay when a video is captured</figcaption>
+  <figcaption>Example using an external HTTP device to turn off the relay after the video has been captured</figcaption>
 </figure>

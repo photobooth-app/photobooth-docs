@@ -2,7 +2,7 @@
 
 ## Setup the Synchronizer
 
-Since v9 Rclone is added as unified tool to synchronize to several storage types. The [former sync options are described in the legacy section](./synchronizelegacy.md).
+Since v9 Rclone is the unified tool to synchronize to several storage types.
 
 | Storage Type                                                      | Description                                                                                                                                                                                                                                           |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -14,7 +14,7 @@ Since v9 Rclone is added as unified tool to synchronize to several storage types
 
 The general procedure to set up synchronization is as follows. A full example using an FTP/HTTPS server is described in the next chapter.
 
-- In the Admin Center go to Configuration → Synchronizer → Set Enabled to on, save config and apply.
+- In the admin center go to **Configuration → Synchronizer → Common**, turn on **Enabled** and save.
 - Rclone is started in the background during the app's runtime, you can access the Rclone web-ui on the same device browsing to <http://localhost:5573>.
 - Configure a remote in Rclone. There are many storage types supported, please see the Rclone+Service provider documentation on how to set up. The remotes can be configured easily in Rclone's web-ui.
 - After having the remote configured, in the app's synchronization configuration, add the newly created remote name.

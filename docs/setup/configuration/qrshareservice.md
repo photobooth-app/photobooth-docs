@@ -3,10 +3,6 @@
 QR codes are a convenient way for users to download their photos to their personal devices.
 The QR code points to an HTTP server either online or provided by the photobooth-app itself in the local network.
 
-::: info
-The description is valid for v9 and later. For older versions, please see the former, deprecated [synchronization tool description](./synchronizelegacy.md).
-:::
-
 <figure>
   <img src="/assets/screenshots/gallery_detail.png" width="500">
   <figcaption>Users scan the QR code to download the displayed image on their mobile.</figcaption>
@@ -84,7 +80,7 @@ For bplaced, the subdir `./www/` needs to be chosen, as that directory is served
 
 ![app config for the ondemand share service](./assets/synchronizer-ondemand-settings.png)
 
-Click Save and Apply - check the log messages during the reload. The app tries to install the api.php and index.html automatically for you.
+Click **Save** - check the log messages while the services reload. The app tries to install the api.php and index.html automatically for you.
 Normally the log should look like this during startup:
 
 ```txt
@@ -162,7 +158,8 @@ Then configure the QR code custom URL to point to the corresponding URL.
 
 Setup:
 
-- Admin Dashboard → Synchronizer → Common
-    - → Enabled Share Links `true`
-    - → Enabled Custom Qr Url `true`
-    - → Custom Qr Url set to your custom URL serving the media e.g.: `http://michael-MINIPC:8000/sharepage/#?url=http://michael-MINIPC:8000/media/full/{identifier}`. The default value should work on your network already as it is generated for you automatically based on the computers hostname.
+- Admin center → **Configuration → Synchronizer → Common**
+    - **Enabled** `true`
+    - **Enable Share Links** `true`
+    - **Use Custom QR URL** `true`
+    - **Custom QR URL** set to your custom URL serving the media e.g.: `http://photobooth:8000/sharepage/#?url=http://photobooth:8000/media/full/{identifier}`. The default value should work on your network already as it is generated for you automatically based on the computers hostname.
