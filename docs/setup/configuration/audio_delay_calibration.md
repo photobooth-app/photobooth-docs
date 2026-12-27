@@ -15,7 +15,7 @@ lastUpdated: false
 
 <video controls loop playsinline preload="auto" aria-label="Audio delay test with repeated flashes and sound" src="../../assets/mediaprocessing/audio-delay-calibration.mp4" style="width: 100%; aspect-ratio: 16 / 9; background: black"></video>
 
-1. Hold the phone steady with the entire screen visible in the photobooth's live preview.
+1. **On the photobooth**, tap **Continue**. Hold the phone steady with the entire screen visible in the live preview.
 2. **On the photobooth**, tap **Start recording**. Keep the video playing for about 10 seconds, until recording ends.
 3. Stop the video. On the photobooth, tap **Apply**, then **Save** in the camera settings.
 

@@ -85,7 +85,7 @@ The warning appears only when the microphone records complete silence. Most micr
 
 1. In **Configuration → App → Cameras**, save any changes first. The test uses the saved video camera settings and the system's default microphone.
 2. Under **Audio Delay**, select **Calibrate audio delay with a phone**. Scan the QR code with a phone connected to the internet to open the [test video](./audio_delay_calibration).
-3. Play the video through the phone's speaker and hold the whole screen in view. On the photobooth, select **Start recording**. The app records eight seconds of video and compares the flashes with the sound. Allow about ten seconds in total. The test clip stays out of the gallery.
+3. On the photobooth, select **Continue** to show the live preview. Play the video through the phone's speaker and hold the whole screen in view, then select **Start recording**. The app records eight seconds of video and compares the flashes with the sound. Allow about ten seconds in total. The test clip stays out of the gallery.
 4. Select **Apply** to put the suggested value in **Audio Delay**, then **Save** the camera settings. The suggested value replaces the old one.
 
 If the app can't measure the delay reliably, follow the message and select **Record again**. Repeat calibration after changing the camera or microphone.
