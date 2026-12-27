@@ -1,31 +1,43 @@
 # Camera Setup
 
-Choose the backend that matches your camera and operating system.
+A backend is the part of the app that talks to a camera. If you haven't taken a [test photo with the virtual camera](../installation.md#take-your-first-photo), try that first. It lets you check the app separately from the hardware.
+
+Connect your camera, close other apps using it and follow the link for your model below. Once you know the device and settings, [assign the camera to its tasks](#add-and-assign-the-cameras).
 
 | Camera                      | Backend          | Platforms           |
 | --------------------------- | ---------------- | ------------------- |
-| Raspberry Pi Camera Modules | `picamera2`      | Raspberry Pi        |
-| DSLR                        | `gphoto2`        | Linux, macOS          |
-| DSLR                        | `digicamcontrol` | Windows             |
-| USB Webcams                 | `pyav`           | Windows, Linux, macOS |
-| USB Webcams                 | `v4l2`           | Linux               |
-| Olympus/OM System Wi-Fi     | `olympus`        | Linux               |
-| Wigglegram camera array     | `wigglecam`      | Windows, Linux, macOS |
+| Raspberry Pi Camera Modules | [`picamera2`](#picamera2)      | Raspberry Pi        |
+| DSLR                        | [`gphoto2`](#gphoto2)        | Linux, macOS          |
+| DSLR                        | [`digicamcontrol`](#digicamcontrol) | Windows             |
+| USB Webcams                 | [`pyav`](#webcam-pyav)           | Windows, Linux, macOS |
+| USB Webcams                 | [`v4l2`](#webcam-v4l2)           | Linux               |
+| Olympus/OM System Wi-Fi     | [`olympus`](#olympus-wi-fi)        | Linux               |
+| Wigglegram camera array     | [`wigglecam`](#wigglecam)      | Windows, Linux, macOS |
 
 You can use one camera for all tasks or combine backends. For example, use a DSLR for still photos and a webcam for live preview and video.
 
 ## Add and assign the cameras
 
-Open the Admin Center and go to **Configuration → App → Cameras**. A new installation starts with a [virtual camera](#test-with-a-virtual-camera).
+Open the [Admin Center](./admincenter.md) and go to **Configuration → App → Cameras**. A new installation starts with a [virtual camera](#test-with-a-virtual-camera).
 
-1. In **Camera Backends**, add an entry for each camera. Give it a **Description** and choose its type under **Backend Settings**.
+1. In **Camera Backends**, add an entry for each camera. Leave **Load and start backend** on. Give it a **Description** and choose its type under **Backend Settings**.
 2. Assign the cameras to their tasks:
     - **Photos** takes still images, including the individual shots of collages and animations.
     - **Video and live preview** delivers the live preview and records videos.
     - **Multicam** captures the views of a wigglegram. If you don't use wigglegrams, select the same camera as for photos.
 3. Press **Save**. The app reloads its services and applies the changes right away.
 
-A single camera can handle all three tasks. The assignment is kept if you reorder or rename the cameras.
+For a single webcam, select its description in all three fields. For a DSLR with a separate webcam, use the DSLR for **Photos** and **Multicam**, and the webcam for **Video and live preview**. You can keep the virtual camera entry for testing. The assignment is kept if you reorder or rename the cameras.
+
+### Check the preview and photo
+
+Return to the [home screen](http://localhost:8000) on the booth. Wave at the camera, tap **Image**, then open the new photo in **Gallery**.
+
+- **Demo video still playing?** Check **Video and live preview**. If only the saved photo comes from the demo, check **Photos**.
+- **No preview?** Check **Enable Live Preview** and **Load and start backend**. Close any camera test program, verify the device and resolution, save and check the [logs](./admincenter.md#logs).
+- **Both work?** [Choose guest buttons](./actions.md#ui-buttons) and [remove the sample effects](./actions.md#single-images).
+
+### Camera settings
 
 Fields that select a camera suggest the cameras that are connected. You can also type the value by hand, for example, if the camera is not connected yet.
 
@@ -157,10 +169,9 @@ If the autofocus fails, the camera can't take the picture. The app tries again, 
 
 ## Webcam PyAV
 
-To find which devices are available on your system, check the output of the following commands.
-Ensure the camera is recognized on the USB hub using `lsusb`.
-Check the devices and get more information about them; here `/dev/video0` is the device endpoint.
-Select the camera under **Device Identifier**. The commands below help you identify the device if you need to enter it manually.
+Add a **PyAV** backend and look under **Device Identifier** for your webcam. If it appears, skip the terminal commands and choose a supported resolution below.
+
+If the webcam is missing, check the USB connection and camera permissions. The following optional commands list devices and formats. On Debian or Raspberry Pi OS, install missing tools with `sudo apt install usbutils v4l-utils ffmpeg`. On Windows and macOS, the diagnostic commands require `ffmpeg` on your path. Replace `/dev/video0` or `Insta360 Link 2C` with the device you found.
 
 ::: code-group
 
@@ -187,14 +198,13 @@ ffmpeg -hide_banner -f avfoundation -list_devices true -i ""
 
 Now finish the setup:
 
-- Add a camera backend of type **PyAV**
 - Choose the camera from the suggestions under **Device Identifier**. If you type it by hand, use the DirectShow device name on Windows, the AVFoundation device name or index on macOS, or an index or device path such as `/dev/video0` on Linux. Prefer the suggestions: device numbers can change if you plug cameras in differently.
 - Set **Camera Resolution Width** and **Height** to a resolution the camera supports
 - Optionally set **Preview Resolution Reduce Factor** to scale down the live preview and videos, which saves CPU
 
 ## Webcam V4l2
 
-Ensure the camera is recognized on the USB hub:
+On Linux, check the USB connection (`sudo apt install usbutils` if `lsusb` is missing):
 
 ```bash
 lsusb
@@ -275,3 +285,6 @@ Restart digiCamControl after configuring it.
 
 DSLR cameras from different manufacturers may behave differently. There are some settings that might need to be adjusted if autofocus is slow or a preview cannot be generated.
 If adjusting the settings doesn't resolve the issue, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
+
+
+After configuring the backend, [assign the camera and take a test photo](#add-and-assign-the-cameras).

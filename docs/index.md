@@ -17,9 +17,9 @@ hero:
         - theme: brand
           text: Find out more
           link: ./tour/
-        # - theme: alt
-        #   text: Installation
-        #   link: ./setup/installation
+        - theme: alt
+          text: Set up your booth
+          link: ./setup/
         - theme: alt
           text: View on GitHub
           link: https://github.com/photobooth-app/photobooth-app

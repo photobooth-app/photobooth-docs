@@ -21,6 +21,10 @@ lightbox: false
     <strong>Install the app</strong>
     <p>Check the requirements and follow the instructions for your operating system.</p>
   </a></li>
+  <li><a href="/setup/installation#take-your-first-photo">
+    <strong>Take a test photo</strong>
+    <p>Use the virtual camera to check the countdown and gallery, then open the Admin Center.</p>
+  </a></li>
   <li><a href="/setup/configuration/camera_setup">
     <strong>Connect your camera</strong>
     <p>Use one camera for everything or separate cameras for photos and live preview.</p>
@@ -50,7 +54,7 @@ lightbox: false
   </section>
 </div>
 
-<p class="setup-event">Before handing the booth to guests, <a href="/setup/configuration/admincenter#admin-access-at-an-event">set up admin access</a>.</p>
+<p class="setup-event">Ready for guests? <a href="/setup/configuration/admincenter#before-the-event">Run through the event checklist</a>.</p>
 <div class="setup-links">
   <span>Already running a booth?</span>
   <a href="/setup/update">Update the app</a>

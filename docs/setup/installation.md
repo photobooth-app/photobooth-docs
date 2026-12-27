@@ -6,11 +6,9 @@ outline: [2, 3]
 
 [![current release](https://img.shields.io/pypi/v/photobooth-app)](https://pypi.org/project/photobooth-app/)
 
-The application is available as a [PyPI package](https://pypi.org/project/photobooth-app/). Follow this guide to install it.
+Install [Photobooth-App](https://pypi.org/project/photobooth-app/) on the computer that will run the booth. You can try it without a camera, printer or [enclosure](https://github.com/photobooth-app/photobooth-3d).
 
-Still need a box? [Check out the 3D-printed photobooth box!](https://github.com/photobooth-app/photobooth-3d)
-
-Let's go...
+Choose [Raspberry Pi OS](#raspberry-pi-os-trixie), [Debian or Ubuntu](#other-debian-ubuntu-systems), [Windows](#windows) or [macOS](#macos). If the app is already running, [take your first photo](#take-your-first-photo).
 
 ## Prerequisites
 
@@ -31,7 +29,7 @@ Let's go...
 
 ### System Preparation
 
-On a fresh 64-bit Raspberry Pi OS Trixie system, run the following commands:
+For a booth with its own screen, use 64-bit Raspberry Pi OS Trixie with the desktop. Open a terminal on the Pi and run these commands as the user who will run the booth. Use `sudo` only where shown.
 
 #### Update System
 
@@ -49,7 +47,7 @@ Adjust the list for Debian/Ubuntu. Picamera2 is only available for Raspberry Pi.
 sudo apt -y install ffmpeg libturbojpeg0 libgl1 libgphoto2-dev fonts-noto-color-emoji libportaudio2
 sudo apt -y install libexif12 libgphoto2-6t64 libgphoto2-port12t64 libltdl7
 sudo apt -y install python3-dev python3-venv python3-pip
-sudo apt -y install chromium
+sudo apt -y install chromium curl iw
 ```
 
 If you use a Raspberry Pi camera module, install Picamera2 from Raspberry Pi OS before installing the app.
@@ -58,14 +56,44 @@ If you use a Raspberry Pi camera module, install Picamera2 from Raspberry Pi OS 
 sudo apt -y install python3-picamera2
 ```
 
-#### Tweak system settings
+### Install using pipx
 
-##### Touchscreen
+Use pipx to install the app in its own virtual environment. This also works on Linux distributions with [externally managed base environments](https://peps.python.org/pep-0668/).
+
+Install pipx and add its applications to your path.
+
+```sh
+sudo apt -y install pipx
+pipx ensurepath
+```
+
+Close and reopen the terminal so it picks up the new path. Run `pipx --version` to check the installation.
+
+Install the app with access to system packages so it can import Picamera2 and libcamera when using a Raspberry Pi camera module.
+
+```sh
+pipx install --system-site-packages photobooth-app --pip-args='--prefer-binary'
+```
+
+### First start
+
+Create a folder for [photos, settings and logs](../reference/datastorage.md). Run these commands together. You can use them again whenever you want to restart the app manually.
+
+```sh
+mkdir -p ~/photobooth-data
+cd ~/photobooth-data && photobooth
+```
+
+Leave the terminal open and [take your first photo](#take-your-first-photo). Once that works, return here if you want to [start the booth automatically](#setup-kiosk-mode).
+
+### Optional display and Wi-Fi settings
+
+#### Touchscreen
 
 Depending on which display server (X11, Wayland) and compositor (e.g. labwc) are used, you might run into touchscreen issues.
 If scrolling doesn't work, consider [switching from mouse emulation back to multitouch](https://github.com/photobooth-app/photobooth-app/issues/559).
 
-##### Wi-Fi
+#### Wi-Fi
 
 By default, Raspberry Pi OS has a power-save mode enabled for the Wi-Fi adapter. This causes Wi-Fi to disconnect after some time and leads to unreliable connectivity.
 It's recommended to disable the power-save mode. Create the following service file (needs `sudo`):
@@ -95,57 +123,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now wifi-powersave-off.service
 ```
 
-Afterwards, confirm that power management is `off` in the `iwconfig` output for the Wi-Fi adapter.
-
-### Install using pipx
-
-Use pipx to install the app in its own virtual environment. This also works on Linux distributions with [externally managed base environments](https://peps.python.org/pep-0668/).
-
-Install pipx and add its applications to your path.
-
-```sh
-sudo apt -y install pipx
-pipx ensurepath
-```
-
-Now check if you can run pipx. If not, you may need to log out and log back in or reboot.
-
-```sh
-pipx
-```
-
-Install the app with access to system packages so it can import Picamera2 and libcamera when using a Raspberry Pi camera module.
-
-```sh
-pipx install --system-site-packages photobooth-app --pip-args='--prefer-binary'
-```
-
-### First start
-
-#### Create data folder
-
-Create a dedicated data folder for the app.
-The app stores photos, logs and settings here.
-
-```sh
-mkdir ~/photobooth-data && cd ~/photobooth-data
-```
-
-#### Start the app
-
-Start the app from the data folder. Use the same folder every time so the app can find your photos and settings.
-
-```sh
-photobooth
-```
-
-Open <http://localhost:8000> on the photobooth.
-The app starts with a virtual camera that generates images and streams a demo video.
-Next, [set up your cameras](./configuration/camera_setup.md).
-
-::: info
-Having trouble accessing the website or seeing error messages during installation and application launch? Check the [troubleshooting guide](../help/troubleshooting.md).
-:::
+Run `iw dev wlan0 get power_save` to check that power saving is off. If your adapter has a different name, use it in both the service file and the check.
 
 ### Setup Kiosk Mode
 
@@ -155,16 +133,16 @@ For kiosk mode, run the app as a service and configure the browser to open autom
 
 ##### Automatic Service Setup
 
-1. Start the app on Linux.
-2. Go to **Admin Center → Dashboard → Server Control → Install Service**.
-3. Confirm the installation. If it fails, follow the manual steps below.
+1. Start the app from your usual data folder. The installer records that folder in the service file.
+2. Open the [Admin Center](./configuration/admincenter.md) and select **Dashboard → Server control → Install systemctl service**.
+3. Confirm the installation. This enables the service for future logins. If it succeeds, skip to [starting the service](#start-stop-the-service).
 
 ##### Manual Service Setup
 
 Before installing the service manually, check that the app starts from your data folder.
 If you installed the application according to the instructions above, the template .service file will work for you.
 
-Create the following file in the specified location:
+Run `mkdir -p ~/.local/share/systemd/user`, then create the following file:
 
 ::: code-group
 
@@ -195,7 +173,7 @@ systemctl --user enable photobooth-app.service
 
 ##### Start/Stop the Service
 
-Whether you installed the service automatically or manually, you can start it as follows.
+Stop the manual copy first. Press **Ctrl+C** in the terminal running `photobooth` and wait for the prompt to return. Then start the service as the same user, without `sudo`.
 
 ```sh
 systemctl --user start photobooth-app.service
@@ -207,8 +185,9 @@ If you want to check that the service started properly, invoke systemctl with th
 systemctl --user status photobooth-app.service
 ```
 
-::: info
+Look for `active (running)`, press **Q** to exit the status view and reopen <http://localhost:8000>. To switch back to manual startup, run `systemctl --user stop photobooth-app.service` first.
 
+::: info
 Does the app fail to start?
 It could be helpful to stop the service and start the app manually.
 Check the [troubleshooting guide](/help/troubleshooting.md#manually-start-the-app).
@@ -249,84 +228,72 @@ StartupNotify=false
 
 The systemd service starts the app. To open the kiosk automatically at desktop login on Raspberry Pi OS Trixie, add the following command to the labwc autostart file. It waits for the app to respond before launching Chromium.
 
-Create the file below if it does not exist yet:
+Run `mkdir -p ~/.config/labwc`. Append this line to the file below, keeping any existing commands.
 
 ::: code-group
 
 ```bash [~/.config/labwc/autostart] {1}
-until curl -s http://localhost:8000 >/dev/null; do sleep 1; done; chromium --kiosk --password-store=basic --disable-pinch --disable-features=OverscrollHistoryNavigation --noerrdialogs --disable-infobars --no-first-run --ozone-platform=wayland --enable-features=OverlayScrollbar --start-maximized http://localhost:8000/
+(until curl -s http://localhost:8000 >/dev/null; do sleep 1; done; chromium --kiosk --password-store=basic --disable-pinch --disable-features=OverscrollHistoryNavigation --noerrdialogs --disable-infobars --no-first-run --ozone-platform=wayland --enable-features=OverlayScrollbar --start-maximized http://localhost:8000/) &
 ```
 
 :::
 
+Restart the Pi and log in to the desktop. For unattended startup, enable desktop auto-login for the same user. Check that the booth opens and your test photo is still in the gallery.
+
 ## Other Debian/Ubuntu Systems
 
-There is no dedicated installation guide.
-The process should be similar to installation on a Raspberry Pi, so please use the Pi installation method as a reference.
+Check `python3 --version` first. On a desktop system with Python 3.11 or later, install the dependencies and pipx from your distribution:
+
+```sh
+sudo apt update
+sudo apt install python3-dev python3-venv pipx ffmpeg libturbojpeg0 libgl1 libgphoto2-dev fonts-noto-color-emoji libportaudio2
+pipx ensurepath
+```
+
+Reopen the terminal, run `pipx install photobooth-app --pip-args='--prefer-binary'` and follow the [Linux first start steps](#first-start). Use your existing browser. The Picamera2 and labwc instructions are specific to the Pi setup.
 
 ## macOS
 
 macOS is not officially supported. The current automated test workflow skips macOS. DSLRs via gphoto2 and webcams via PyAV are available as camera backends.
-There is no dedicated installation guide. Install Python 3.11 or later, [pipx](https://pipx.pypa.io/) and the system dependencies `ffmpeg`, `libgphoto2` and `jpeg-turbo` (for example using [Homebrew](https://brew.sh/)), then install the app using pipx as described for the Raspberry Pi.
+There is no dedicated installation guide. Install Python 3.11 or later, [pipx](https://pipx.pypa.io/) and the system dependencies `ffmpeg`, `libgphoto2` and `jpeg-turbo` (for example using [Homebrew](https://brew.sh/)), then run `pipx install photobooth-app`. Follow the [first start steps](#first-start).
 
 ## Windows
 
-Install Python including the development headers (tick the box during the installation).
-
-::: note
-digiCamControl is integrated to support DSLR cameras on Windows. It is no longer maintained,
-so if it stops working, the backend will be removed from the app. Until then, you can keep using it, but it will not receive new features.
-
-Of course, you can use webcams on Windows at any time.
-:::
-
-### System Preparation
-
-- Ensure the system has standby disabled and the monitor is not turned off.
-- Consider using [autologin to the Windows desktop](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon).
-
-#### Install system dependencies
-
-To use the photobooth, first install the following system dependencies:
-
-- [Latest stable Python](https://www.python.org/downloads/). Please use the link; the Microsoft Store version is not recommended.
-- That's it ✔️
+Install [Python 3.11 or later](https://www.python.org/downloads/) with pip and the Python launcher (`py`). Open **PowerShell** and check that `py --version` reports the expected version.
 
 ### Install using pip
 
-On Windows, using a global installation is most convenient. The global installation is described below. Of course, you can install the app using pipx or venvs on Windows also.
-
-```sh
-pip install --prefer-binary photobooth-app
+```powershell
+py -m pip install --prefer-binary photobooth-app
 ```
 
-### First start
+### First start {#windows-first-start}
 
-#### Create data folder
+Create the data folder and start the app. You can reuse these commands each time you open PowerShell.
 
-Create a dedicated data folder for the app.
-The app stores photos, logs and settings here.
-
-```sh
-mkdir ~/photobooth-data && cd ~/photobooth-data
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\photobooth-data" | Out-Null
+Set-Location "$HOME\photobooth-data"
+py -m photobooth
 ```
 
-#### Start the app
+Leave PowerShell open while the booth is running. For an event, disable sleep and the display timeout. Try a [USB webcam](./configuration/camera_setup.md#webcam-pyav) first if you have one. The Windows DSLR backend requires [digiCamControl](./configuration/camera_setup.md#digicamcontrol), which is no longer maintained.
 
-Start the app from the data folder. Use the same folder every time so the app can find your photos and settings.
+## Take your first photo
 
-```sh
-photobooth
-```
+1. Wait for the app to finish starting. Open <http://localhost:8000> in a browser **on the booth computer**. A moving demo video is the expected preview on a new installation.
+2. Tap **Image** and wait for the countdown and processing to finish. The virtual camera takes a frame from the demo video. The default action adds a sample background, frame and text.
+3. Return to the home screen and open **Gallery**. Select the new photo. You can also find the finished JPEG in `photobooth-data/media/processed_full/`.
+4. Open **Admin** on the home screen or go directly to the [Admin Center](http://localhost:8000/#/admin). Sign in with `0000` on a new installation. [Change the password](./configuration/admincenter.md#admin-access-at-an-event) before giving others access.
 
-Open <http://localhost:8000> on the photobooth.
-The app starts with a virtual camera that generates images and streams a demo video.
-Next, [set up your cameras](./configuration/camera_setup.md).
+**Ready for real photos?** [Connect and assign your camera](./configuration/camera_setup.md). If you’re still experimenting, keep the virtual camera and [choose which buttons guests see](./configuration/actions.md#ui-buttons).
 
-::: info
-Having trouble accessing the website or seeing error messages during installation and application launch? Check the [troubleshooting guide](../help/troubleshooting.md).
-:::
+### Stop and restart
 
-### Setup Kiosk Mode
+Closing the browser leaves the app running. For a manual start, press **Ctrl+C** in the terminal to stop it. Repeat the first start commands for [Linux or macOS](#first-start) or [Windows](#windows-first-start) to start it again. If the gallery or settings look empty, check the `working directory` printed at startup before changing anything.
 
-There is no dedicated guide for setting up kiosk mode on Windows yet.
+### If the booth doesn’t open
+
+- **Command not found** on Linux? [Check the installation path](../help/faq.md#photobooth-command-not-found).
+- **Browser can’t connect?** Check the terminal for errors and [test the connection locally](../help/faq.md#photobooth-app-website-not-available). On a second device, replace `localhost` with the booth’s IP address.
+- **Address already in use?** [Check for a running service](../help/troubleshooting.md#bind-error-during-app-startup) before launching another copy.

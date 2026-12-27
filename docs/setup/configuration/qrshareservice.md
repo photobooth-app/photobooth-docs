@@ -25,9 +25,9 @@ The sharepage is a single [HTML file](https://github.com/photobooth-app/photoboo
 | --- | --- | --- |
 | [A. On demand](#option-a-share-on-demand-qr-codes) | Save bandwidth by uploading only the photos guests request. New uploads require the booth to be running. | Internet access, PHP hosting, FTP and [Rclone setup](./synchronize.md) |
 | [B. Full sync](#option-b-full-sync-qr-codes) | Upload every capture immediately for sharing and backup. Regular sync can retry missed uploads. | Internet access and [Rclone setup](./synchronize.md) with a [supported storage provider](https://rclone.org/overview/) |
-| [C. Local Wi-Fi](#option-c-your-custom-solution) | Share without internet access or cloud uploads. Guests must join the booth's Wi-Fi. | A Wi-Fi hotspot and a custom setup |
+| [C. Local Wi-Fi](#option-c-your-custom-solution) | Share without internet access or cloud uploads. Guests must be able to reach the booth. | A shared local network and a custom QR URL |
 
-For all three options, check these settings in the Admin Center.
+Complete one of the setups below, then check these settings in the Admin Center.
 
 1. In **Configuration → Synchronizer → Common**, turn on **Enabled** and **Enable Share Links**.
 2. In **Configuration → App → User Interface**, keep **Show QR Code in Gallery** enabled.
@@ -142,9 +142,11 @@ Create a public folder link in Nextcloud. For example, if the link is `https://n
 
 ![setup the shareconfig for a nextcloud remote](./assets/synchronizer-shareconfig-nextcloud.png)
 
-## Option C: Your custom solution
+## Option C: Local Wi-Fi {#option-c-your-custom-solution}
 
 For local sharing, connect the photobooth and guests' phones to a network that lets phones reach the booth. No cloud remote is required. The Synchronizer plugin still generates the QR code.
+
+First, find the booth’s local IPv4 address. Run `hostname -I` on the Pi or `ipconfig` on Windows and look for the address of the connected adapter. For example, if it is `192.168.1.42`, open `http://192.168.1.42:8000` on the phone. If the home screen doesn’t load, check whether the Wi-Fi network isolates devices from each other. A QR code will only work once the phone can reach that address.
 
 1. Open **Configuration → Synchronizer → Common**.
 2. Turn on **Enabled**, **Enable Share Links** and **Use Custom QR URL**.
@@ -156,4 +158,6 @@ http://photobooth:8000/sharepage/#?url=http://photobooth:8000/media/full/{identi
 
 Replace both occurrences of `photobooth:8000` with the same reachable hostname or IP address and port. The app substitutes the item's UUID for `{identifier}` and its revision for `{revision}` so edits refresh in the browser. The optional `{filename}` placeholder is for custom servers that use filenames. The [built-in media route](../../reference/datastorage.md) uses the UUID.
 
-Scan a code from a guest's phone to check the connection. The built-in sharepage supports downloads over HTTP. Its **Share** button requires HTTPS and browser support for web sharing.
+Keep **Show QR Code in Gallery** enabled under **Configuration → App → User Interface**. Open a photo in the gallery and scan its code from the phone. Check that the correct photo downloads. If you move to another network, check the booth’s address again and update both occurrences in the template.
+
+The built-in sharepage supports downloads over HTTP. Its **Share** button requires HTTPS and browser support for web sharing.

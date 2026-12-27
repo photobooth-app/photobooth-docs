@@ -25,6 +25,14 @@ Hiding a button only changes the interface. Anyone who knows the address can sti
 
 Review the [gallery controls](./userinterface.md#gallery-and-results) and test them as a guest. For example, hide the delete button if only the operator should remove photos from the gallery.
 
+## Before the event
+
+1. Restart the booth as you will at the venue. Check that the home screen opens, the preview shows the real camera and your settings are still there.
+2. Try every visible [capture button](./actions.md#ui-buttons) in the event lighting. Open the results in the gallery and check focus, framing and any [sample text or frames](./actions.md#single-images).
+3. Test [QR downloads](./qrshareservice.md) on a guest phone using the venue network. If you offer [printing or email](./share_print.md), confirm that a print or message actually arrives. The default commands are examples.
+4. Hide unused options under **Configuration → App → User Interface**. Turn off **Show Share and Print in Gallery** if you offer neither, or disable individual [UI buttons](./actions.md#ui-buttons). **Show QR Code in Gallery** is separate.
+5. Check free space on the drive containing the [data folder](../../reference/datastorage.md). Sign out, test the booth as a guest and make sure you can still [get back into the Admin Center](#admin-access-at-an-event).
+
 ## Dashboard
 
 <figure>
@@ -37,7 +45,7 @@ Review the [gallery controls](./userinterface.md#gallery-and-results) and test t
 - Shut down or reboot the host computer.
 - Reload services gracefully reloads all resources and backends.
 - Systemd service (Linux only):
-    - Install service: Install the systemd service automatically.
+    - Install systemctl service: [Enable automatic startup](../installation.md#automatic-service-setup) using the current data folder.
     - Restart service: If the photobooth is installed as a systemd service, you can trigger a restart.
     - Uninstall service: If the service should not start on boot, uninstall the service. The web frontend is not accessible until you manually start it again or install the service as described in the installation guide.
 

@@ -1,6 +1,6 @@
 # Actions and Triggers
 
-To add a capture mode, create an action and give guests a way to trigger it.
+For a basic booth, keep the built-in **Image** action and its button. You can [hide the other buttons](#ui-buttons) without deleting any actions. To offer a new capture mode, create an action and give guests a way to trigger it.
 
 - An **action** defines what the booth captures, how long it counts down and how it processes the result. Choose a single image, collage, animation, video or multicamera 3D wigglegram.
 - A **trigger** starts the action from an on-screen button, a keyboard shortcut or a GPIO pin.
@@ -17,8 +17,13 @@ For example, you can offer two collage layouts by creating two actions with diff
 
 A single image is a still photo captured in one shot.
 
-You can modify the image. For example, add a new frame on top of the image and some custom text like in the example below.
-Also, the background can be removed using an AI algorithm and replaced with an image.
+The default **Image** action demonstrates background replacement, a frame and a text overlay. For a plain photo:
+
+1. Open **Configuration → App → Actions** and select the existing **Image** action.
+2. In its processing settings, turn off **Remove Background**, **Use Background Image** and **Enable Texts and Images**. In **Frame Overlay**, turn off **Enable**.
+3. Save, take a new photo and check it in the gallery. Previously captured photos keep their original appearance.
+
+For a custom design, use the [layout editor](./mediaprocessing.md#layout-editor). Here is an example with a frame and text.
 
 ![image demo](../../assets/mediaprocessing/image_demo.jpg)
 
@@ -73,6 +78,10 @@ The default configuration already contains triggers for the default actions.
 
 ### UI buttons
 
+For a photo-only booth, open **Configuration → App → Triggers → UI buttons**. Leave **Image** enabled and turn off **Enabled** for the other capture buttons. Save and check the home screen. You can turn the buttons back on later.
+
+To add a button for a new action, add an entry under **UI buttons**, select the **Action**, enter a **Title** and save. Test the button and check that it starts the intended countdown.
+
 Buttons for capture actions appear on the home screen, and buttons for share actions appear in the gallery. Both follow the order of the list. Give each button a title, an icon or both. The icon can be any [Material icon](https://fonts.google.com/icons) name. A button can have its own color.
 
 ### Keyboard shortcuts
@@ -99,6 +108,10 @@ Turn on **Enable GPIO bindings**, then add a binding with the action, the pin an
 ## Operate the app with few buttons
 
 Turn on **Keyboard Navigation Enabled** under **Configuration → App → User Interface** to use the start page, gallery, slideshow and dialogs with the arrow keys and Enter. Left, right and Enter are enough, for example, on a booth with three buttons. Keys that are assigned to keyboard shortcuts take precedence. The admin pages are not affected.
+
+## Next steps
+
+Try [local QR downloads](./qrshareservice.md#option-c-your-custom-solution), [set up printing](./share_print.md#example-setup-to-print) or go straight to the [event checklist](./admincenter.md#before-the-event).
 
 ## Questions remain?
 
