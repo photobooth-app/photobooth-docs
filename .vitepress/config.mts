@@ -80,47 +80,40 @@ export default defineConfig({
                 { text: "Screenshots", link: "/tour/screenshots" },
             ],
             "/setup/": [
-                { text: "Setup", link: "/setup/" },
-                { text: "Installation", link: "/setup/installation" },
-                { text: "Update", link: "/setup/update" },
                 {
-                    text: "Configuration",
-                    collapsed: false,
+                    text: "Setup",
                     items: [
-                        {
-                            text: "Admin Center",
-                            link: "/setup/configuration/admincenter",
-                        },
-                        {
-                            text: "Camera Setup",
-                            link: "/setup/configuration/camera_setup",
-                        },
-                        {
-                            text: "Actions",
-                            link: "/setup/configuration/actions",
-                        },
-                        {
-                            text: "Media Processing",
-                            link: "/setup/configuration/mediaprocessing",
-                        },
-                        {
-                            text: "Synchronize",
-                            link: "/setup/configuration/synchronize",
-                        },
-                        {
-                            text: "QR Share Service",
-                            link: "/setup/configuration/qrshareservice",
-                        },
-                        {
-                            text: "Share & Print",
-                            link: "/setup/configuration/share_print",
-                        },
-                        { text: "GPIO", link: "/setup/configuration/gpio" },
-                        {
-                            text: "Commander",
-                            link: "/setup/configuration/commander",
-                        },
+                        { text: "Getting started", link: "/setup/" },
+                        { text: "Installation", link: "/setup/installation" },
+                        { text: "Camera Setup", link: "/setup/configuration/camera_setup" },
+                        { text: "Actions", link: "/setup/configuration/actions" },
+                        { text: "Admin Center", link: "/setup/configuration/admincenter" },
                     ],
+                },
+                {
+                    text: "Customization",
+                    items: [
+                        { text: "Media Processing", link: "/setup/configuration/mediaprocessing" },
+                    ],
+                },
+                {
+                    text: "Sharing & Printing",
+                    items: [
+                        { text: "Share & Print", link: "/setup/configuration/share_print" },
+                        { text: "QR Share Service", link: "/setup/configuration/qrshareservice" },
+                        { text: "Synchronize", link: "/setup/configuration/synchronize" },
+                    ],
+                },
+                {
+                    text: "Hardware & Automation",
+                    items: [
+                        { text: "GPIO", link: "/setup/configuration/gpio" },
+                        { text: "Commander", link: "/setup/configuration/commander" },
+                    ],
+                },
+                {
+                    text: "Maintenance",
+                    items: [{ text: "Update", link: "/setup/update" }],
                 },
             ],
 

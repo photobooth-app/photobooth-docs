@@ -47,5 +47,5 @@ layout: page
 <div><h3>Build your booth</h3><p>Use a DSLR, Raspberry Pi camera or webcam on Raspberry Pi, Linux or Windows. Or print our <a href="/3dprintedphotobooth/">reference box</a> in 3D.</p></div>
 </div>
 
-<p class="tour-next"><a href="/setup/installation">Get started →</a> &nbsp;·&nbsp; <a href="/tour/features">How does it compare? →</a></p>
+<p class="tour-next"><a href="/setup/">Get started →</a> &nbsp;·&nbsp; <a href="/tour/features">How does it compare? →</a></p>
 </div>
