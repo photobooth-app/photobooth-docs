@@ -1,12 +1,12 @@
 # Build the Camera Array
 
 <figure>
-  <img src="./assets/camera-array-pi-zeros-network-overview.webp" width="400">
+  <img alt="Raspberry Pi Zero camera network overview" src="./assets/camera-array-pi-zeros-network-overview.webp" width="400">
   <figcaption>Interior of the photobooth. 4 cameras are used in the reference design, but the number of cameras is not limited.</figcaption>
 </figure>
 
 <figure>
-  <img src="./assets/camera-array-pi-zeros-network-detail.webp" width="400">
+  <img alt="Network connections for individual cameras" src="./assets/camera-array-pi-zeros-network-detail.webp" width="400">
   <figcaption>Camera array with 4 Raspberry Pi Camera Module 3 units, each connected to a Pi Zero 2W. The Pi Zeros are connected to Ethernet using USB-Ethernet adapters.</figcaption>
 </figure>
 

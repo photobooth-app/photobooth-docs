@@ -72,6 +72,7 @@ export default defineConfig({
             },
         ],
 
+        sidebarMenuLabel: "Browse topics",
         sidebar: {
             "/tour/": [
                 { text: "Tour", link: "/tour/" },

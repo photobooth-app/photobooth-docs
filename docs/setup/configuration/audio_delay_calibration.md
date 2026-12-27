@@ -1,5 +1,6 @@
 ---
 title: Audio Delay Calibration
+pageClass: audio-calibration
 navbar: false
 sidebar: false
 aside: false

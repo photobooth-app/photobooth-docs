@@ -7,12 +7,12 @@ A wigglegram is a short animation that gives a still scene a 3D effect. Several 
 Photobooth-App has supported wigglegrams since v8.5. Each camera connects to a [wigglecam node](https://github.com/photobooth-app/wigglecam), and the nodes work together as a camera array.
 
 <figure>
-  <img src="./assets/wigglegram-demo1.webp" width="400" >
+  <img alt="Animated wigglegram example" src="./assets/wigglegram-demo1.webp" width="400" >
   <figcaption>Wigglegram taken with 2 cameras and interpolated using AI</figcaption>
 </figure>
 
 <figure>
-  <img src="./assets/photobooth-3dprint-camera-array.webp" width="400">
+  <img alt="3D-printed camera array" src="./assets/photobooth-3dprint-camera-array.webp" width="400">
   <figcaption>Camera array with 4 Raspberry Pi Camera Module 3 units to capture wigglegrams and an Insta Link 2C Pro to capture high-quality photos.</figcaption>
 </figure>
 

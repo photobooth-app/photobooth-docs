@@ -67,7 +67,7 @@ All triggers are configured in one place: **Configuration → App → Triggers**
 The default configuration already contains triggers for the default actions.
 
 <figure>
-  <img data-zoomable src="/assets/screenshots/admin_config_triggers.png" width="500">
+  <img alt="Capture action settings in the Admin Center" data-zoomable src="/assets/screenshots/admin_config_triggers.png" width="500">
   <figcaption>Triggers in the configuration</figcaption>
 </figure>
 

@@ -50,6 +50,11 @@ A new installation starts with a **Virtual Camera**. Use it to test the countdow
 2. Assign it to **Photos**, **Video and live preview** and **Multicam**. Save.
 3. Start an image action to capture a frame from the demo video. Try a collage to check cropping and a wigglegram to check the frame sequence.
 
+<figure>
+  <img src="/assets/screenshots/admin_config_backends.png" alt="Virtual Camera tab with frame rate and emulation settings" width="400">
+  <figcaption>Virtual camera settings under Backend Settings</figcaption>
+</figure>
+
 | Setting | What to test |
 | --- | --- |
 | **Frame Rate** | The demo defaults to 15 frames per second. Try a lower value if the preview struggles. The range is 5–30. |

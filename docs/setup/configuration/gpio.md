@@ -38,8 +38,10 @@ Internally, the gpiozero Python library is used.
 To use the hardware triggers, wire a normally open button from GND to the designated GPIO (active low). The app enables the Raspberry Pi's internal pull-up resistors if not otherwise noted.
 Example: To shut down the host, connect a button switch to GND and GPIO 17.
 
-![gpio overview](../../assets/GPIO-Pinout-Diagram-2.png)
-<font size="2">[source](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html)</font>
+<figure>
+  <img src="../../assets/GPIO-Pinout-Diagram-2.png" alt="Raspberry Pi header showing GPIO numbers and ground pins">
+  <figcaption>GPIO pinout from the <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi documentation</a>.</figcaption>
+</figure>
 
 ## Configure
 

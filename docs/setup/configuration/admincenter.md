@@ -28,7 +28,7 @@ Review the [gallery controls](./userinterface.md#gallery-and-results) and test t
 ## Dashboard
 
 <figure>
-  <img src="/assets/screenshots/admin_dashboard.png" width="500">
+  <img alt="Admin Center dashboard" src="/assets/screenshots/admin_dashboard.png" width="500">
   <figcaption>The app's admin dashboard</figcaption>
 </figure>
 
@@ -90,7 +90,7 @@ Use the file browser to manage photos and assets such as frames and backgrounds.
 - Delete selected files and folders.
 
 <figure>
-  <img src="/assets/screenshots/admin_filebrowser.png" width="500">
+  <img alt="File browser in the Admin Center" src="/assets/screenshots/admin_filebrowser.png" width="500">
   <figcaption>Manage files in the file browser.</figcaption>
 </figure>
 
@@ -101,6 +101,11 @@ Tools to calibrate a camera array for [wigglegrams](../../wigglegramcamera/setup
 ## Logs
 
 View the latest log of the app.
+
+<figure>
+  <img src="/assets/screenshots/admin_status.png" alt="Log entries in the Admin Center" width="600">
+  <figcaption>Check the latest log entries when troubleshooting the booth.</figcaption>
+</figure>
 
 ## Help
 

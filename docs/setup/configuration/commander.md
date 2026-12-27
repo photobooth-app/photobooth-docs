@@ -37,11 +37,11 @@ lp "{filepath}"
 Use the task's media item type filter to select which media types should be printed. The `{event}` and `{mediaitem_type}` placeholders are also available.
 
 <figure>
-  <img src="./assets/commander_video_on.png" width="400">
+  <img alt="HTTP command to switch the relay on" src="./assets/commander_video_on.png" width="400">
   <figcaption>Example using an external HTTP device to turn on a relay when a video is captured</figcaption>
 </figure>
 
 <figure>
-  <img src="./assets/commander_video_off.png" width="400">
+  <img alt="HTTP command to switch the relay off" src="./assets/commander_video_off.png" width="400">
   <figcaption>Example using an external HTTP device to turn off the relay after the video has been captured</figcaption>
 </figure>

@@ -3,17 +3,19 @@
 Guests scan a QR code in the gallery to download a photo to their phone. You can upload photos on demand, upload every capture or serve photos over local Wi-Fi.
 
 <figure>
-  <img src="/assets/screenshots/gallery_detail.png" width="500">
+  <img alt="Gallery photo with its download QR code" src="/assets/screenshots/gallery_detail.png" width="500">
   <figcaption>Users scan the QR code to download the displayed image on their mobile.</figcaption>
 </figure>
 
 A QR code can open the image directly or display it on a **sharepage**. On HTTPS pages in browsers that support the Web Share API, the sharepage adds a **Share** button so guests can send the image to a messaging or social media app.
 
-<p style="display: flex;  justify-content: center; gap: 10px;">
-  <img src="./assets/downloadportal-screenshot-loaded.jpg" alt="Media loaded screenshot" width="200">
-  <img src="./assets/downloadportal-screenshot-share.jpg" alt="Share options screenshot" width="200">
-</p>
-<figcaption style="text-align: center;">The sharepage with a media file being displayed on the end user's phone (left) and the phone's native share menu (right).</figcaption>
+<figure>
+  <div class="phone-pair">
+    <img src="./assets/downloadportal-screenshot-loaded.jpg" alt="Photo and Share button on the sharepage">
+    <img src="./assets/downloadportal-screenshot-share.jpg" alt="Phone menu with sharing options">
+  </div>
+  <figcaption>Tapping Share on the sharepage (left) opens the phone’s share menu (right).</figcaption>
+</figure>
 
 The sharepage is a single [HTML file](https://github.com/photobooth-app/photobooth-app/tree/main/src/web/sharepage). The sharepage checks that its hostname matches the media URL's hostname. For local sharing, the booth already serves both.
 

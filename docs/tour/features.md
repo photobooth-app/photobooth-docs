@@ -1,11 +1,14 @@
 ---
 aside: false
+pageClass: feature-comparison
 ---
 
 # Comparison with Other Software
 
 This table compares Photobooth-App with other open-source photobooth software.
 Commercial software like DSLRbooth is not taken into account.
+
+<p class="comparison-hint">Scroll sideways to compare all three apps.</p>
 
 | Feature                                                               | [photobooth-app](https://github.com/photobooth-app/photobooth-app/)                                                                                                 | [PhotoboothProject](https://github.com/PhotoboothProject/photobooth)                                    | [PiBooth](https://github.com/pibooth/pibooth)                                              |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |

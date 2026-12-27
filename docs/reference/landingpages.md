@@ -6,7 +6,7 @@ For a second screen, choose the standalone gallery or slideshow. Neither include
 
 Use the gallery when guests want to browse photos themselves.
 
-<video controls loop muted autoplay >
+<video controls playsinline loop muted autoplay>
   <source src="./assets/landingpage-standalone-gallery.mp4" type="video/mp4" />
 </video>
 
@@ -16,7 +16,7 @@ Use the gallery when guests want to browse photos themselves.
 
 Use the slideshow to display photos in random order without guest input.
 
-<video controls loop muted autoplay >
+<video controls playsinline loop muted autoplay>
   <source src="./assets/landingpage-standalone-slideshow.mp4" type="video/mp4" />
 </video>
 

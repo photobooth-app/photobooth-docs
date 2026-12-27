@@ -4,32 +4,39 @@ aside: false
 
 # Screenshots
 
-<figure>
-  <img data-zoomable src="/assets/screenshots/frontpage.png" alt="Photobooth front page" width=400>
-  <figcaption>Front page of the app showing the livestream</figcaption>
-</figure>
+Select any screenshot to enlarge it.
 
-<figure>
-  <img data-zoomable src="/assets/screenshots/gallery_list.png" alt="List images in the gallery" width=400>
-  <figcaption>List images in the gallery</figcaption>
-</figure>
-
-<figure>
-  <img data-zoomable src="/assets/screenshots/gallery_detail.png" alt="View an image in the gallery" width=400>
-  <figcaption>View an image in the gallery</figcaption>
-</figure>
-
-<figure>
-  <img data-zoomable src="/assets/screenshots/admin_config_ui.png" alt="Easy configuration in the config dashboard" width=400>
-  <figcaption>Easy configuration in the config dashboard</figcaption>
-</figure>
-
-<figure>
-  <img data-zoomable src="/assets/screenshots/admin_config_backends.png" alt="Several camera backends are supported depending on your OS." width=400>
-  <figcaption>Several camera backends are supported depending on your OS.</figcaption>
-</figure>
-
-<figure>
-  <img data-zoomable src="/assets/screenshots/admin_status.png" alt="View the latest logs in the admin panel" width=400>
-  <figcaption>View the latest logs in the admin panel</figcaption>
-</figure>
+<div class="screenshot-gallery">
+  <figure>
+    <img src="/assets/screenshots/frontpage.png" alt="Live preview and capture buttons" loading="lazy">
+    <figcaption>Start screen</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/screenshots/gallery_list.png" alt="Grid of captured photos" loading="lazy">
+    <figcaption>Gallery</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/screenshots/gallery_detail.png" alt="Single photo with sharing options" loading="lazy">
+    <figcaption>Photo details</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/screenshots/layout_editor.png" alt="Collage open in the layout editor" loading="lazy">
+    <figcaption>Layout editor</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/screenshots/admin_config_ui.png" alt="Controls for customizing the interface" loading="lazy">
+    <figcaption>Interface settings</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/screenshots/admin_dashboard.png" alt="Server controls and app statistics" loading="lazy">
+    <figcaption>Admin dashboard</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/screenshots/admin_filebrowser.png" alt="Files and folders in the Admin Center" loading="lazy">
+    <figcaption>File browser</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/screenshots/admin_status.png" alt="Recent log entries in the Admin Center" loading="lazy">
+    <figcaption>App logs</figcaption>
+  </figure>
+</div>
