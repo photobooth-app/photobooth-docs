@@ -11,13 +11,13 @@ The files are provided as is and might have bugs.
 
 ### Parametric Box
 
-The design from 2024 offers variants for 7" and 10" screens as well as for Picamera modules and DSLR.
+The design from 2024 offers variants for 7" and 10" screens as well as for Picamera modules and DSLRs.
 
 [Check out the Parametric Design](./designs/2024_7-10inch_picamera-dslr/index.md)
 
 ### Wigglecam Box
 
-Revised 10" screen only design including an assembly group for 4 Pi Cameras to build a [WiggleCam](/wigglegramcamera/).
+The revised design supports only a 10" screen and includes an assembly group for 4 Pi Cameras to build a [WiggleCam](/wigglegramcamera/).
 
 [Check out the WiggleCam Box](./designs/2026_10inch_wigglecam/index.md)
 

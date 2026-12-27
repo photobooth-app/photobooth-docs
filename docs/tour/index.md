@@ -5,7 +5,7 @@ layout: page
 
 <div class="tour">
 <h1>One evening with your photobooth</h1>
-<p>Free, open source, and it works without internet.</p>
+<p>It's free, it's open source, and it works without internet access.</p>
 
 <video class="tour-video" controls loop muted playsinline preload="none" width="1920" height="1080" poster="../assets/photobooth-app-demo-poster.webp">
   <source src="../assets/photobooth-app-demo.mp4" type="video/mp4" />
@@ -14,7 +14,7 @@ layout: page
 <h2>What your guests do</h2>
 <div class="tour-row">
 <img data-zoomable src="../assets/tour/countdown.jpg" alt="Live preview with the countdown running">
-<div><h3>Tap and smile</h3><p>A countdown over the live preview, so everyone knows when to smile.</p></div>
+<div><h3>Tap and smile</h3><p>A countdown appears over the live preview so everyone knows when to smile.</p></div>
 </div>
 <div class="tour-row flip">
 <img data-zoomable src="../assets/tour/more-than-photos.jpg" alt="A collage, an animation, a video recording and a wigglegram">

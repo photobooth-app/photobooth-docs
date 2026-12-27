@@ -28,8 +28,8 @@ Further pins:
 
 - Lights controlled by the GPIO Lights [plugin](../../reference/plugins.md), default GPIO 2. Enable it under **Configuration → GPIO Lights**.
 - Reserved [when using a UPS, controlled by dtoverlays](../../extras/ups.md):
-    - Power loss detection, depending on setup, usually GPIO 6
-    - Cut power of the UPS, depending on setup, usually GPIO 26
+    - Power loss detection, depending on the setup, usually GPIO 6
+    - Cut power to the UPS, depending on the setup, usually GPIO 26
 
 Internally, the gpiozero Python library is used.
 
@@ -43,4 +43,4 @@ Example: To shut down the host, connect a button switch to GND and GPIO 17.
 
 ## Configure
 
-In the admin center go to **Configuration → App → Triggers**, turn on **Enable GPIO bindings** and adjust the list of bindings to your wiring. Pins are given as BCM numbers. The editor warns about conflicting assignments.
+In the admin center, go to **Configuration → App → Triggers**, turn on **Enable GPIO bindings** and adjust the list of bindings to your wiring. Pins are given as BCM numbers. The editor warns about conflicting assignments.

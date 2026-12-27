@@ -14,21 +14,21 @@ to events.
 | init             | Once during app initialization.                                                                                                                    |
 | start            | When the services are started/restarted. Also triggered when config changes are applied; init is not.                                              |
 | stop             | When the services are stopped/restarted. Also triggered when config changes are applied.                                                           |
-| counting         | Countdown for a capture started.                                                                                                                   |
+| counting         | When the countdown for a capture starts.                                                                                                                   |
 | capture          | Just before any capture.                                                                                                                           |
 | capture_still    | Just before still captures.                                                                                                                        |
 | capture_multicam | Just before multicam captures.                                                                                                                     |
 | capture_video    | Just before video captures.                                                                                                                        |
 | captured         | Just after any capture has been taken.                                                                                                             |
-| finished         | When the overall job is finished. For example when multiple stills are collected for a collage, finished will trigger once all captures are taken. |
+| finished         | When the overall job is finished. For example, when multiple stills are collected for a collage, finished will trigger once all captures are taken. |
 
 ## Configuration
 
-The configuration is highly specific to your individual setup. Following is an example for a Shelly device accessible via HTTP.
+The configuration is highly specific to your individual setup. Here is an example of a Shelly device accessible via HTTP.
 
 ### Using the presented mediaitem
 
-Command and HTTP parameter values support the `{filepath}` placeholder. It expands to the absolute path of the presented, processed mediaitem for the `finished` event; for other events it is an empty string. For example, to print presented images or collages with a configured system print command, add a command task for `finished` and set its command to:
+Command and HTTP parameter values support the `{filepath}` placeholder. It expands to the absolute path of the presented, processed mediaitem for the `finished` event; for other events, it is an empty string. For example, to print presented images or collages with a configured system print command, add a command task for `finished` and set its command to:
 
 ```shell
 lp "{filepath}"

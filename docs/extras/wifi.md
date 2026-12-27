@@ -16,4 +16,4 @@ sudo nmcli connection modify "homewifi" connection.autoconnect-priority 10
 sudo nmcli connection modify "mobileexpensivewifi" connection.autoconnect-priority 5
 ```
 
-The connection is usually named like the network. `nmcli connection show` lists the names, for example if a network was set up with the Raspberry Pi Imager.
+The connection is usually given the same name as the network. `nmcli connection show` lists the names, for example, if a network was set up with the Raspberry Pi Imager.

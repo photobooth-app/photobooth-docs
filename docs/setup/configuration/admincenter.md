@@ -1,9 +1,9 @@
 # Admin Center
 
-The admin center is the central place to configure the photobooth software. You can also use it to upload and download files to the device.
+The admin center is the central place to configure the photobooth software. You can also use it to upload files to the device and download files from it.
 
-On the photobooth device browse to the admin center to configure your photobooth app:
-<http://localhost:8000/#/admin>. From other devices you need to replace `localhost` with the hostname of the device running the photobooth-app. Port `8000` is a default and usually not changed.
+On the photobooth device, browse to the admin center to configure your photobooth app:
+<http://localhost:8000/#/admin>. From other devices, you need to replace `localhost` with the hostname of the device running the photobooth-app. Port `8000` is the default and is usually left unchanged.
 
 ::: info
 The default password to log in to the admin center is `0000`.
@@ -23,11 +23,11 @@ The default password to log in to the admin center is `0000`.
 - Systemd service (Linux only):
     - Install service: Install the systemd service automatically.
     - Restart service: If the photobooth is installed as a systemd service, you can trigger a restart.
-    - Uninstall service: If the service should not start on boot, uninstall the service. The webfrontend is not accessible until manually started again or the service is installed like described in the installation.
+    - Uninstall service: If the service should not start on boot, uninstall the service. The web frontend is not accessible until you manually start it again or install the service as described in the installation guide.
 
 ### Settings for this Browser
 
-- **Language**: by default the app follows the language of the browser. The app supports more than 20 languages, many of these are translated automatically using AI. If the translation is off and you want to improve it, [you are very much invited 🤝](https://github.com/photobooth-app/photobooth-app/blob/main/CONTRIBUTING.md#help-translate-the-app)
+- **Language**: by default, the app follows the language of the browser. The app supports more than 20 languages, many of which are translated automatically using AI. If the translation is off and you want to improve it, [you are very much invited 🤝](https://github.com/photobooth-app/photobooth-app/blob/main/CONTRIBUTING.md#help-translate-the-app)
 - **On-screen keyboard**: show a keyboard while typing, for booths without a physical one.
 
 ### Media Database
@@ -47,19 +47,19 @@ The other panels show information about the backends and some diagnostic data ab
 
 ## Configuration
 
-The tabs at the top select the configuration of the app or of a plugin, the list on the left selects a section. After changing the config use the buttons to
+The tabs at the top select the configuration of the app or of a plugin. The list on the left selects a section. After changing the configuration, use the following buttons.
 
 - **Save**: persist the configuration to disk. The app reloads its services so the changes take effect, which might take some time.
 - **Reload**: reload the saved configuration to discard changes you made.
 - **Reset**: revert the current tab to the default settings.
 
-Settings that depend on a switch are locked while it is off, list entries can be reordered by dragging. If a setting is invalid, the configuration is not saved and the affected fields are highlighted.
+Settings that depend on a switch are locked while it is off. List entries can be reordered by dragging. If a setting is invalid, the configuration is not saved and the affected fields are highlighted.
 
 All configuration elements have a description that should be helpful. You'll find more details on [actions and triggers](./actions.md), [camera setup](./camera_setup.md) and more on the other pages of this chapter.
 
 ## Files
 
-Manage your files in one place - the filebrowser. Useful to download captured images or upload custom files that can be used in pipeline stages like frames or background images.
+Manage your files in one place - the filebrowser. Use it to download captured images or upload custom files that can be used in pipeline stages like frames or background images.
 
 The filebrowser allows you to
 

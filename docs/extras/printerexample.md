@@ -4,11 +4,11 @@ The following is a detailed example of how to set up a Dai Nippon Printing (DNP)
 
 ## Print Function Setup
 
-Please follow the initial steps in the [Share and Print](../setup/configuration/share_print.md) guide to enable Print functionality in the photobooth app. Once you have the Print button enabled, continue following this guide to set up the print command suitable for your OS and printing needs.
+Please follow the initial steps in the [Share and Print](../setup/configuration/share_print.md) guide to enable Print functionality in the photobooth app. Once you have the Print button enabled, continue following this guide to set up a print command suitable for your OS and printing needs.
 
 ## Image Output Setup
 
-In addition to setting up your printer, you'll need to make sure your output images from the photobooth app are properly dimensioned for your printer and print media. This includes scaling, cropping, and/or padding the final output image to the correct resolution and aspect ratio as well as leaving the necessary margins for any text, logos, or other printmarks given the print expansion applied by most borderless photo printers. See the [Process Mediaitems](../setup/configuration/mediaprocessing.md) page for more guidance.
+In addition to setting up your printer, you'll need to make sure your output images from the photobooth app are properly dimensioned for your printer and print media. This includes scaling, cropping, and/or padding the final output image to the correct resolution and aspect ratio as well as leaving the necessary margins for any text, logos, or other print marks given the print expansion applied by most borderless photo printers. See the [Process Mediaitems](../setup/configuration/mediaprocessing.md) page for more guidance.
 
 ## Printer Setup
 
@@ -21,7 +21,7 @@ With the Print button enabled and image processing configured to your liking, th
 
 ### Linux (Ubuntu 24.04 LTS)
 
-The following example may also apply to other Debian or non-Debian based Linux systems.
+The following example may also apply to other Linux systems, whether Debian-based or not.
 
 #### 1. Driver Installation
 
@@ -41,7 +41,7 @@ After installing and adding the printer, we can now begin configuring the printe
 
 Do this by going to the Printers page in Settings, clicking on the ⋮ menu for the printer, and selecting Printing Options.
 
-You may also go to the CUPS web interface at `http://localhost:631`, click the top tab for Printers, click on the printer name, then click Set Default Options in the second dropdown menu (that says Administration by default).
+You may also go to the CUPS web interface at `http://localhost:631`, click the top tab for Printers, click on the printer name, and then click Set Default Options in the second dropdown menu (that says Administration by default).
 
 Important options to set during initial setup include:
 
@@ -54,7 +54,7 @@ Once you've configured the printer defaults, you may print a test page by clicki
 
 #### 3. Writing the Print Command
 
-Once you are happy with your test prints, we can proceed to write an `lp` command to print image files using the settings you prefer. Note that while we'll be explicit with invoking the print options we previously set, it should be that using `lp` without those options added should simply default to the options you set up before.
+Once you are happy with your test prints, we can proceed to write an `lp` command to print image files using the settings you prefer. We'll specify the print options explicitly here. If you omit them, `lp` should use the defaults you set earlier.
 
 We start with the core of the `lp` command:
 
@@ -80,7 +80,7 @@ Now, we can put this together into a single command to test printing from the co
 
 Test this print command by passing a file in place of the `{filename}` boilerplate. If it works as expected, then you're ready to set up your share actions in the photobooth app to use this command.
 
-Note: you can also create and use named _printer instances_ that map to a predefined set of configuration options like a preset. For more information see Creating Saved Options in the [CUPS Command-Line Printing and Options](https://www.cups.org/doc/options.html) page.
+Note: you can also create and use named _printer instances_ that map to a predefined set of configuration options like a preset. For more information, see Creating Saved Options in the [CUPS Command-Line Printing and Options](https://www.cups.org/doc/options.html) page.
 
 #### 4. Finish Print Setup in Photobooth
 

@@ -12,7 +12,7 @@ If you want to add your booth to this page, send a message in the [discussions, 
 
 ### 3D-Printed Photobooth Reference
 
-Compact 3D-printed photobooth. Raspberry Pi 4B and Picamera2 system. Camera is the camera module 3.
+Compact 3D-printed photobooth. Raspberry Pi 4B and Picamera2 system. The camera is a Camera Module 3.
 Lighting with permanent light sources.
 
 Additional information:

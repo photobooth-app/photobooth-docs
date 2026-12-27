@@ -1,12 +1,12 @@
 # Plugins
 
-The photobooth-app backend can be extended by plugins since version 6.
+Since version 6, you can extend the photobooth-app backend with plugins.
 
 ::: info
 
 This page is a guide and documentation on how to develop a plugin. The use of the included plugins is not described here. See for example [WLED](../extras/wled.md), [Commander](../setup/configuration/commander.md) and [Synchronize](../setup/configuration/synchronize.md).
 
-If you want to develop plugins you need Python skills. Support for plugin development is quite limited, but feel free to ask questions in the GitHub Discussions.
+If you want to develop plugins, you need Python skills. Support for plugin development is quite limited, but feel free to ask questions in the GitHub Discussions.
 :::
 
 ## Plugins Built-In
@@ -15,10 +15,10 @@ There are some built-in plugins that can be used as a reference to build your ow
 
 - [GPIO](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/gpio_lights) to control lights or other devices via GPIO
 - [WLED](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/wled) signaling countdown, capture and recording
-- [pilgram2 filter](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/filter_pilgram2) apply color filter in post processing
-- [AI Restyler](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/filter_ai_restyler) restyle photos using Replicate, fal.ai, Runware or a local ComfyUI provider
-- [commander](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/commander) hook http requests and commands to events
-- [synchronizer](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/synchronizer) copy media files to local filesystem or remote cloud providers to back up and share using Rclone
+- [pilgram2 filter](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/filter_pilgram2) to apply a color filter during postprocessing
+- [AI Restyler](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/filter_ai_restyler) to restyle photos using Replicate, fal.ai, Runware or a local ComfyUI provider
+- [commander](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/commander) to hook HTTP requests and commands to events
+- [synchronizer](https://github.com/photobooth-app/photobooth-app/tree/main/src/photobooth/plugins/synchronizer) to copy media files to the local filesystem or remote cloud providers to back up and share using Rclone
 
 ## Plugin Architecture
 
@@ -39,17 +39,17 @@ Plugins listen to [event-hooks](https://github.com/photobooth-app/photobooth-app
 
 ### Available hooks
 
-Plugins can register to hooks, so-called [hookspecs](https://github.com/photobooth-app/photobooth-app/blob/main/src/photobooth/plugins/__init__.py). The hookspecs are currently categorized as follows:
+Plugins can register for hooks, so-called [hookspecs](https://github.com/photobooth-app/photobooth-app/blob/main/src/photobooth/plugins/__init__.py). The hookspecs are currently categorized as follows:
 
 - `PluginManagementSpec`: Start and stop the plugin during app startup/shutdown
 - `PluginStatemachineSpec`: Hooks triggered during actions like countdown start, capture, finished, ...
-- `PluginAcquisitionSpec`: Hooks directly triggered by the backends when a capture is triggered and capture is done.
-- `PluginMediaprocessingSpec`: Hooks triggered for post processing images to apply filter.
+- `PluginAcquisitionSpec`: Hooks directly triggered by the backends when a capture is triggered and when it is complete.
+- `PluginMediaprocessingSpec`: Hooks triggered during image postprocessing to apply a filter.
 - `PluginMediacollectionSpec`: Hooks triggered when files are added, updated or deleted in the media collection, and to create share links.
 
 ## Plugin Skeleton
 
-In this very basic example the plugin only prints to the console during app startup:
+In this very basic example, the plugin only prints to the console during app startup:
 
 ::: code-group
 
@@ -105,10 +105,10 @@ class PluginNameConfig(BaseConfig):
 
 ## Filter Plugin Skeleton
 
-The filters drawer can be extended by plugins since v6. Check following example for a basic understanding,
+Since v6, you can extend the filters drawer with plugins. See the following example for the basics and
 also have a look at the integrated pilgram2 filter for reference.
 
-Most of the file below is boilerplate, the relevant functions to modify and hook your filter are `mp_filter_pipeline_step` and `do_filter`.
+Most of the file below is boilerplate. The relevant functions to modify and hook your filter are `mp_filter_pipeline_step` and `do_filter`.
 
 ::: code-group
 
@@ -185,7 +185,7 @@ class FilterStableConfig(BaseConfig):
 
     add_userselectable_filter: bool = Field(
         default=True,
-        description="Add userselectable filter to the list the user can choose from.",
+        description="Add a user-selectable filter to the list the user can choose from.",
     )
     userselectable_filter: list[available_filter] = Field(
         default=[f for f in typing.get_args(available_filter)],
@@ -199,5 +199,5 @@ class FilterStableConfig(BaseConfig):
 
 ## Publish Plugins
 
-Functionality not tested yet.
-Basically you can package the plugin and use the entry point group `photobooth11` which is scanned during photobooth-app startup. If the plugin is detected, it will be used.
+This functionality has not been tested yet.
+Basically, you can package the plugin and use the entry point group `photobooth11` which is scanned during photobooth-app startup. If the plugin is detected, it will be used.

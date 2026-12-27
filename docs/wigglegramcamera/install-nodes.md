@@ -14,9 +14,9 @@
 To keep the installation guide lean, the following assumptions are made. If you have a different setup, you need to adjust the installation procedure on your own.
 
 - Your computer runs Linux. Windows is also OK, but we do not describe the installation here.
-- Nodes use `pi` as username.
-- 4 camera nodes, hostnames are numbered from 0, like wiggle0, wiggle1, ...
-- Every node is configured the same, a Raspberry Camera Module 3 is used for each node.
+- Nodes use `pi` as their username.
+- There are 4 camera nodes with hostnames numbered from 0, like wiggle0, wiggle1, ...
+- Every node has the same configuration and uses a Raspberry Pi Camera Module 3.
 
 ### Prepare the Automated Installation using Ansible
 
@@ -26,7 +26,7 @@ Ensure you have Ansible installed:
 ansible --version
 ```
 
-Now create a working directory that will hold your configuration. You use it later again when you need to update the nodes.
+Now create a working directory that will hold your configuration. You'll use it again when you need to update the nodes.
 
 ```sh
 cd ~
@@ -48,7 +48,7 @@ wiggle3 ansible_user=pi software_sync_role=client device_id=3 camera=picam
 
 :::
 
-Now test that the nodes can be accessed using ansible by sending a simple ping. It will send a ping-pong request to the group `wigglenode` defined in the `hosts.ini` inventory file.
+Now test that the nodes can be accessed using Ansible by sending a simple ping. It will send a ping-pong request to the group `wigglenode` defined in the `hosts.ini` inventory file.
 
 ```sh
 ansible wigglenode -i hosts.ini -m ping
@@ -97,7 +97,7 @@ The playbook installs the node version that fits the current release of the app.
 ### Advanced Configuration
 
 The node software reads its settings from `~/wigglecam-data/.env.node`, which the playbook writes on every run.
-To change a setting, for example to flip the image, edit the `content` block of the task "Create .env.node file in data directory" in `playbooks/roles/node/tasks/install.yaml` and run the playbook again:
+To change a setting, for example, to flip the image, edit the `content` block of the task "Create .env.node file in data directory" in `playbooks/roles/node/tasks/install.yaml` and run the playbook again:
 
 ```sh
 camera_picamera2_flip_horizontal=true

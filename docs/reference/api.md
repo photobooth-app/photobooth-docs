@@ -5,7 +5,7 @@ The frontend relies on the REST-API provided by Python/FastAPI. This way, the fr
 
 If you want to add your own solutions to trigger a capture externally or request status information from the photobooth-app, there is a Swagger UI available. All exposed endpoints are documented in the Swagger-UI and you can easily tinker around in the interactive documentation.
 
-Actions are addressed by their ID, which you can copy in the [action editor](../setup/configuration/actions.md#actions). Examples:
+Each action is addressed by its ID, which you can copy in the [action editor](../setup/configuration/actions.md#actions). Examples:
 
 | Request                                             | Effect                                     |
 | --------------------------------------------------- | ------------------------------------------ |
@@ -14,6 +14,6 @@ Actions are addressed by their ID, which you can copy in the [action editor](../
 | `POST /api/share/actions/{mediaitem_id}/{action_id}` | Share or print a certain media item        |
 | `GET /api/processing/confirm`, `reject`, `abort`    | Control the running job                    |
 
-The Swagger-UI is available on the same device as the app: [http://localhost:8000/api/doc](http://localhost:8000/api/doc). To open it from another device, replace `localhost` by the hostname/IP of the device running the app.
+The Swagger-UI is available on the same device as the app: [http://localhost:8000/api/doc](http://localhost:8000/api/doc). To open it from another device, replace `localhost` with the hostname/IP of the device running the app.
 
 ![swagger-ui rest api for the photobooth-app](../assets/reference/rest-api.png){ width="600" }

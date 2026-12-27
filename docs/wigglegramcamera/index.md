@@ -4,7 +4,7 @@
 
 Wiggle, wiggle, wiggle! 😜 There’s so much more to your photobooth-app than you can imagine!
 
-Starting with version 8.5, the photobooth-app introduces an incredible new feature: wigglegrams created through seamless integration with the [wigglecam nodes](https://github.com/photobooth-app/wigglecam). Several nodes form a camera array that captures a scene from slightly different perspectives.
+Version 8.5 of the photobooth-app introduced an incredible new feature: wigglegrams created through seamless integration with the [wigglecam nodes](https://github.com/photobooth-app/wigglecam). Several nodes form a camera array that captures a scene from slightly different perspectives.
 
 This technique lets you shoot stunning photos using multiple cameras arranged in perfect sync — all firing at the same time.
 
@@ -17,14 +17,14 @@ The result? An awesome short animated image with a breathtaking 3D effect. Just 
 
 <figure>
   <img src="./assets/photobooth-3dprint-camera-array.webp" width="400">
-  <figcaption>Camera array with 4 Raspberry Pi Camera module 3 to capture wigglegrams and a Insta Link 2C Pro to capture high quality photos.</figcaption>
+  <figcaption>Camera array with 4 Raspberry Pi Camera Module 3 units to capture wigglegrams and an Insta Link 2C Pro to capture high-quality photos.</figcaption>
 </figure>
 
-Browse through the other documents to get the full idea, how to build and set up the camera array to create wigglegrams.
+Browse through the other documents to learn how to build and set up the camera array to create wigglegrams.
 
 :::info
 
-This is in development. It works but things are likely to change until everything stabilizes.
+This is in development. It works, but things are likely to change until everything stabilizes.
 
 :::
 
@@ -44,7 +44,7 @@ This is in development. It works but things are likely to change until everythin
 
 - 📸 **Raspberry Pi Camera supported**
 
-    For now, the nodes support Raspberry Pi cameras. It's designed to be extendable, so a DSLR could be added in the future.
+    For now, the nodes support Raspberry Pi cameras. The system is designed to be extendable, so a DSLR could be added in the future.
 
 - 🎇 **Virtual Mode**
 

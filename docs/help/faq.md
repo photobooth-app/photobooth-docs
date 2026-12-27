@@ -2,8 +2,8 @@
 
 ## Photobooth app website not available
 
-In default configuration the app listens to port 8000.
-So the app can be reached from every computer in the same network on port 8000. On the same computer go to <http://localhost:8000>.
+In the default configuration, the app listens on port 8000.
+So the app can be reached from every computer on the same network on port 8000. On the same computer, go to <http://localhost:8000>.
 
 If the website is not available, the reason could be
 
@@ -11,7 +11,7 @@ If the website is not available, the reason could be
 - bad configuration
 
 Check that the website is available on the device itself via <http://localhost:8000>.
-If that works, the issue is about the network.
+If that works, the issue is with the network.
 
 If not, the app might have crashed.
 
@@ -40,7 +40,7 @@ fi
 ## Gphoto2 camera found but no access
 
 On a fresh Linux installation, there might be services running to detect cameras and allow for easy file transfer.
-For the photobooth this needs to be disabled because the application needs access to the camera.
+For the photobooth, these services need to be disabled because the application needs access to the camera.
 
 If you find errors like these in the log, read on.
 
@@ -62,7 +62,7 @@ $ ps ax | grep gphoto2
 2785 ?        Sl     0:00 /usr/libexec/gvfsd-gphoto2 --spawner :1.7 /org/gtk/gvfs/exec_spaw/2
 ```
 
-To disable the monitoring services, execute following commands:
+To disable the monitoring services, execute the following commands:
 
 ```sh
 systemctl --user stop gvfs-gphoto2-volume-monitor
@@ -76,7 +76,7 @@ sudo chmod -x /usr/lib/gvfs/gvfs-gphoto2-volume-monitor
 reboot
 ```
 
-After a restart there should be no process anymore:
+After a restart, these processes should no longer be running:
 
 ```bash
 $ ps ax | grep gphoto2
@@ -104,7 +104,7 @@ A cmake error can come up during pip installation if not all prerequisites are m
 
 ## Two webcams at the same time fail
 
-It's possible to use two webcams at the same time (one for stills, one for livestream). USB cameras can put a lot of load on the USB host and bandwidth might not be sufficient. Use two different USB hosts (for example 2.0 and 3.0) if one of the cameras fails to open or delivers errors.
+It's possible to use two webcams at the same time (one for stills, one for the livestream). USB cameras can put a lot of load on the USB host, and bandwidth might not be sufficient. Use two different USB hosts (for example 2.0 and 3.0) if one of the cameras fails to open or delivers errors.
 
 ## Wi-Fi connection issues (Raspberry Pi)
 

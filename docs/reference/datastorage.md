@@ -2,7 +2,7 @@
 
 ::: info
 The photobooth-app uses the current working directory to store all data.
-All subfolders are below the current working directory. The folders are created automatically on app start.
+All subfolders are below the current working directory. The folders are created automatically when the app starts.
 :::
 
 | Data                                                                 | Subfolder               | Web access                                        |
@@ -15,4 +15,4 @@ All subfolders are below the current working directory. The folders are created 
 | Deleted captures (if the recycle folder is enabled)                  | /recycle                | no access                                         |
 | Internal database                                                    | /database               | no access                                         |
 | Cached mediaitems                                                    | /cache                  | no user access                                    |
-| Custom CSS to override default CSS if file exists                    | /userdata/private.css   | `http://IP:8000/private.css`                      |
+| Custom CSS to override default CSS if the file exists                    | /userdata/private.css   | `http://IP:8000/private.css`                      |

@@ -2,7 +2,7 @@
 
 The parametric design dates back to 2022; v2 was released in 2024.
 The design was [hosted on GitHub earlier](https://github.com/photobooth-app/photobooth-3d),
-but moved to this site to bundle all designs in one place.
+but was moved to this site to bundle all designs in one place.
 
 <figure>
   <img src="./images/10inch-overview.png" alt="3D-printed photobooth" width="400">
@@ -13,7 +13,7 @@ but moved to this site to bundle all designs in one place.
 
 - Compact design
 - DSLR and picamera variants
-- Led ring signaling countdown, record and capture using WLED
+- LED ring signaling the countdown, recording and capture using WLED
 - 7" or 10" touchscreens supported
 
 ## Variants
@@ -22,8 +22,8 @@ but moved to this site to bundle all designs in one place.
 
 There are two different depth variants:
 
-- higher depth for DSLR
-- lower depth for Pi camera setups.
+- greater depth for DSLR cameras
+- less depth for Pi camera setups.
 
 ### Variant in width
 
@@ -35,7 +35,7 @@ There are two different width variants:
 ### Download model
 
 The recommended variants are provided as STEP files for direct 3D printing.
-STEP files can be imported in the Slicer and split into single objects before printing.
+STEP files can be imported into the slicer and split into single objects before printing.
 
 | Camera    | Width  | Depth | Screen                                                             | STEP file                                                                                             |
 | --------- | ------ | ----- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
@@ -61,7 +61,7 @@ If you want to modify the model, download the [Solidworks files](/cad/2024_7-10i
 - Assortment of tapping screws DIN 7049 ST2 to ST3
 
 Above are the parts that are strictly required by the mechanical design.
-Of course you need to add your Raspberry Pi or alternative computer and the camera depending on your setup.
+Of course, you need to add your Raspberry Pi or alternative computer and the camera depending on your setup.
 
 ## :camera: CAD images of the box
 
@@ -80,9 +80,9 @@ Unfortunately, there is no dedicated assembly description available. The design 
 - v2 release 2024-09-13
     - reworked solidworks model
     - reinforced lower side in frame part
-    - split front and side frame so it can be printed in different colors easily.
+    - split front and side frame so they can be printed in different colors easily.
 - rc2 facelift 2024-09-05
-    - overall size changed, not compatible with former version.
+    - overall size changed, not compatible with the previous version.
     - backplate including cooling
     - simplified design
     - prepared for quality touchscreens from waveshare to enhance reliability

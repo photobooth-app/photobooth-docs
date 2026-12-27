@@ -5,8 +5,8 @@ aside: false
 # Screenshots
 
 <figure>
-  <img data-zoomable src="/assets/screenshots/frontpage.png" alt="Photobooth frontpage" width=400>
-  <figcaption>Frontpage of the photobooth-app showing the livestream</figcaption>
+  <img data-zoomable src="/assets/screenshots/frontpage.png" alt="Photobooth front page" width=400>
+  <figcaption>Front page of the photobooth-app showing the livestream</figcaption>
 </figure>
 
 <figure>
@@ -15,8 +15,8 @@ aside: false
 </figure>
 
 <figure>
-  <img data-zoomable src="/assets/screenshots/gallery_detail.png" alt="View image in the gallery" width=400>
-  <figcaption>View image in the gallery</figcaption>
+  <img data-zoomable src="/assets/screenshots/gallery_detail.png" alt="View an image in the gallery" width=400>
+  <figcaption>View an image in the gallery</figcaption>
 </figure>
 
 <figure>
@@ -25,8 +25,8 @@ aside: false
 </figure>
 
 <figure>
-  <img data-zoomable src="/assets/screenshots/admin_config_backends.png" alt="Several camera backends supported depending on your OS." width=400>
-  <figcaption>Several camera backends supported depending on your OS.</figcaption>
+  <img data-zoomable src="/assets/screenshots/admin_config_backends.png" alt="Several camera backends are supported depending on your OS." width=400>
+  <figcaption>Several camera backends are supported depending on your OS.</figcaption>
 </figure>
 
 <figure>

@@ -7,21 +7,21 @@
 
 <figure>
   <img src="./assets/camera-array-pi-zeros-network-detail.webp" width="400">
-  <figcaption>Camera array with 4 Raspberry Pi Camera module 3 hooked each to a Pi Zero 2W. The Pi Zeros are connected to the Ethernet using a USB-Ethernet adapter.</figcaption>
+  <figcaption>Camera array with 4 Raspberry Pi Camera Module 3 units, each connected to a Pi Zero 2W. The Pi Zeros are connected to Ethernet using USB-Ethernet adapters.</figcaption>
 </figure>
 
 ## Prepare Components
 
-To capture wigglegrams you need a camera array. There is a 3D-printed reference design that gives you a starting point.
+To capture wigglegrams, you need a camera array. There is a 3D-printed reference design that gives you a starting point.
 Find the latest design files in the [photobooth-app/photobooth-3d repository](https://github.com/photobooth-app/photobooth-3d).
 
 ### Bill of Materials (BOM)
 
-The following items should cover most of the parts needed. You might need additional screws or other minor parts not mentioned here. We do not describe how to power the hardware as it is very specific to the custom setup usually.
+The following items should cover most of the parts needed. You might need additional screws or other minor parts not mentioned here. We do not describe how to power the hardware because power requirements usually depend on your setup.
 
 ::: info
 
-The wigglecam is a new feature and subject to change. You can help to improve by providing feedback, suggest updates to the documentation or propose better network setups.
+The wigglecam is a new feature and subject to change. You can help improve it by providing feedback, suggesting updates to the documentation or proposing better network setups.
 :::
 
 #### Per System
@@ -32,7 +32,7 @@ The wigglecam is a new feature and subject to change. You can help to improve by
 
 #### Per Node
 
-Depending on the number of cameras in your array, multiply the amount. The standard design uses 4 nodes.
+Multiply the quantities below by the number of cameras in your array. The standard design uses 4 nodes.
 
 - 1x Raspberry Pi Zero 2W
 - 1x Raspberry Pi Camera Module 3 (other cameras should work also, but use original modules)
@@ -52,7 +52,7 @@ Depending on the number of cameras in your array, multiply the amount. The stand
 
 The nodes and the system with the photobooth-app need to be able to talk reliably with each other. The [playbook that installs the node software](./install-nodes.md) disables Wi-Fi on the nodes, so connect them via Ethernet.
 
-Please note, the nodes should be able to access the internet later so they can receive updated software. It is recommended to use a router in the photobooth during events. If the router also provides internet access you can use it to update the software when needed.
-If not, for update purposes, the router in the photobooth could be disconnected and instead the photobooth-network is connected to the home router with internet.
+Please note that the nodes should be able to access the internet later so they can receive updated software. It is recommended to use a router in the photobooth during events. If the router also provides internet access, you can use it to update the software when needed.
+If not, you can disconnect the photobooth router and connect the photobooth network to your home router for updates.
 
 ![wigglecam nodes network diagram](./assets/camera-array-network.webp)

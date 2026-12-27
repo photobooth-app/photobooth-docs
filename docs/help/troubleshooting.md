@@ -5,10 +5,10 @@
 The following commands help to track down issues and gather information:
 
 ```bash
-# logfiles from service (last 200 lines)
+# log files from service (last 200 lines)
 journalctl --user --unit=photobooth-app -n 200 --no-pager
 
-# logfiles created by photobooth every day
+# log files created by photobooth every day
 ls ~/photobooth-data/log/
 cat ~/photobooth-data/log/photobooth_2023xxxx.log
 
@@ -31,10 +31,10 @@ ps ax | grep photobooth
 pkill -9 -f photobooth
 ```
 
-Manually start the photobooth-app and watch the terminal
+Manually start the photobooth-app and watch the terminal.
 
 ::: info
-The app uses the current directory as data directory! Ensure to `cd` to the correct directory before starting.
+The app uses the current directory as its data directory! Make sure to `cd` to the correct directory before starting.
 :::
 
 ```bash
@@ -55,5 +55,5 @@ If a second instance is started, the app stops with a bind error message like th
 [Errno 98] error while attempting to bind on address ('0.0.0.0', 8000): address already in use
 ```
 
-Usually, the reason is that there is an instance running as a service in the background, while starting a second instance on the terminal.
+This usually happens when you start a second instance in the terminal while the app is already running as a background service.
 [Stop the service](#manually-start-the-app) and start the app manually again in the terminal.

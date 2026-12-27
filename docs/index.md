@@ -51,7 +51,7 @@ features:
 <div style="margin-top:50px;"></div>
 
 Build your photobooth using our open-source Photobooth-App.
-Make your own photobooth for your wedding, birthday, and other events.
+Make your own photobooth for your wedding, birthday or other events.
 It's written in Python 🐍 and comes with a modern Vue frontend.
 
 [Installation](./setup/installation.md) - [PyPI package](https://pypi.org/project/photobooth-app/) - [Discussions](https://github.com/photobooth-app/photobooth-app/discussions)

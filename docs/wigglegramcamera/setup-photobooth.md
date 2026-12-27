@@ -12,8 +12,8 @@ Before you start, [install the software on all nodes](./install-nodes.md) and ma
 
     The order matters: the first entry is device ID 0, the second is device ID 1 and so on. The list is prefilled for four nodes named `wiggle0` to `wiggle3`.
 
-4. Choose with **Photo Camera Node** and **Video Camera Node** which node captures still photos and which one provides live preview and video.
-5. Select the Wigglecam backend for **Multicam**. If the array shall take your photos or deliver the live preview too, select it for **Photos** or **Video and live preview** as well.
+4. Use **Photo Camera Node** and **Video Camera Node** to choose which node captures still photos and which one provides live preview and video.
+5. Select the Wigglecam backend for **Multicam**. If you want the array to take your photos or deliver the live preview too, select it for **Photos** or **Video and live preview** as well.
 6. **Save** the configuration.
 
 ## Calibration
@@ -31,7 +31,7 @@ Open **Multicamera** in the admin center and follow the steps:
 4. **Calculate** the calibration data. It is saved and the services are reloaded.
 5. **Confirm the result**: capture a wigglegram. If it doesn't look good, start over.
 
-Calibrate again after you moved or exchanged a camera, changed the nodes or changed the orientation of the cameras. **Delete calibration data** removes the calibration.
+Calibrate again after you move or replace a camera, change the nodes or change the orientation of the cameras. **Delete calibration data** removes the calibration.
 
 ::: warning
 The calibration is not applied to cameras with an orientation of 90° or 270°. The result shown in the last step is only reliable at 0°.

@@ -2,11 +2,11 @@
 
 The operating system should be shut down properly to avoid data loss and corruption. Often this is neglected and the power is just cut by removing the power cord from the photobooth.
 
-Following is a recommendation how to implement a UPS. The features of the reference setup are:
+Here is a recommended UPS setup. The features of the reference setup are:
 
-- automatic power up when the power cord is connected to the photobooth (auto power on)
-- automatic shutdown on unplugging the power cord by power loss detection
-- cut power once shutdown has finished, turning off the UPS to protect the batteries and save power
+- automatic startup when the power cord is connected to the photobooth (auto power on)
+- automatic shutdown when the UPS detects a loss of power after you unplug the cord
+- automatic power cutoff once shutdown is complete to protect the batteries and save power
 
 ## Reference setup
 
@@ -14,7 +14,7 @@ Following is a recommendation how to implement a UPS. The features of the refere
 | ------------- | ------------ | ------------- | ------------- | --------- | ----- |
 | Geekworm X728 | Pi 3,4,5     | ✅            | ✅            | ✅        | -     |
 
-You tested another setup? [Please tell us all the details so we can add the solution here!](https://github.com/photobooth-app/photobooth-app/discussions)
+Have you tested another setup? [Please tell us all the details so we can add the solution here!](https://github.com/photobooth-app/photobooth-app/discussions)
 
 ## Software setup
 
@@ -39,9 +39,9 @@ dtoverlay=i2c-sensor,max17040
 
 :::
 
-#### Realtime Clock Integration
+#### Real-Time Clock Integration {#realtime-clock-integration}
 
-Useful for all Raspberry Pi models up to 4. The Pi 5 has an integrated realtime clock, so it's easy to use. Just insert the battery.
+This is useful for all Raspberry Pi models up to and including the Pi 4. The Pi 5 has an integrated real-time clock, so it's easy to use. Just insert the battery.
 
 ::: code-group
 
@@ -55,4 +55,4 @@ dtoverlay=i2c-rtc,ds1307
 
 :::
 
-In current Raspberry Pi OS (Trixie, Bookworm) this should be all that's needed. Earlier OS versions might need more tweaking, follow the [Geekworm Wiki for more details](https://wiki.geekworm.com/How_to_enable_RTC).
+On current versions of Raspberry Pi OS (Trixie and Bookworm), this should be all that's needed. Earlier OS versions might need more tweaking. Follow the [Geekworm Wiki for more details](https://wiki.geekworm.com/How_to_enable_RTC).

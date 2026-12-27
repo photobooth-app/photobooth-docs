@@ -1,7 +1,7 @@
 # Share using QR Codes
 
 QR codes are a convenient way for users to download their photos to their personal devices.
-The QR code points to an HTTP server either online or provided by the photobooth-app itself in the local network.
+The QR code points to an HTTP server either online or provided by the photobooth-app itself on the local network.
 
 <figure>
   <img src="/assets/screenshots/gallery_detail.png" width="500">
@@ -9,7 +9,7 @@ The QR code points to an HTTP server either online or provided by the photobooth
 </figure>
 
 The QR code could point directly to the image or to a sharepage embedding the image.
-When using the sharepage, a bold share button is displayed next to the image.
+When you use the sharepage, a bold share button appears next to the image.
 Using the sharepage might be more convenient for end users because sharing to social media and messaging apps is very easy.
 
 <p style="display: flex;  justify-content: center; gap: 10px;">
@@ -19,19 +19,19 @@ Using the sharepage might be more convenient for end users because sharing to so
 <figcaption style="text-align: center;">The sharepage with a media file being displayed on the end user's phone (left) and the phone's native share menu (right).</figcaption>
 
 The sharepage is just one single [HTML page](https://github.com/photobooth-app/photobooth-app/tree/main/src/web/sharepage) and basically a loader for the media files.
-To use it, the HTML page needs to be hosted on a webserver that is accessible from the internet.
+To use the sharepage, host the HTML page on a web server that is accessible from the internet.
 For security reasons, the HTML page needs to be located on the same host as the media files.
 
 ## Options to provide media files
 
 For QR code sharing, a prerequisite is to make the media files available online. The files need to be accessible from the public internet so they can be downloaded on the smartphones of the end users.
-The Synchronizer with Rclone under the hood is used to upload files to many storage providers. For a complete [list of rclone's supported cloud storage systems](https://rclone.org/overview/) check their website.
+The Synchronizer with Rclone under the hood is used to upload files to many storage providers. For a complete [list of rclone's supported cloud storage systems](https://rclone.org/overview/), check their website.
 
-The following overview might help you to decide, which way to go. In doubt? [Start a discussion](https://github.com/photobooth-app/photobooth-app/discussions).
+The following overview might help you to decide which way to go. In doubt? [Start a discussion](https://github.com/photobooth-app/photobooth-app/discussions).
 
 | Option                   | A) Share On Demand using Synchronizer                                                                                                                                                                                                             | B) Full Sync Share using the Synchronizer                                                                                                          | C) Your custom solution                                                                                      |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Description              | QR codes point to an online hosted PHP script on a shared webspace. When a QR code is scanned, only the requested file is uploaded on the fly.<br>Since only requested files are uploaded the data usage is lower than with the full sync method. | Generate QR codes pointing to the media files hosted online. All media files are uploaded immediately.                                             | Share via local Wi-Fi hotspot                                                                                |
+| Description              | QR codes point to an online hosted PHP script on a shared web space. When a QR code is scanned, only the requested file is uploaded on the fly.<br>Since only requested files are uploaded the data usage is lower than with the full sync method. | Generate QR codes pointing to the media files hosted online. All media files are uploaded immediately.                                             | Share via local Wi-Fi hotspot                                                                                |
 | Pros                     | ➕ Uploads only what guests request<br>➕ Quite simple setup<br>➕ Convenient for users<br>➕ Lowest data usage                                                                                                                                   | ➕ Automatic immediate and time-interval synchronization<br>➕ Quite easy setup<br>➕ Convenient for users<br>➕ Could be used as immediate backup | ➕ No need to synchronize<br>➕ No issues if internet service is bad<br>➕ Less likely to conflict with GDPR |
 | Cons                     | ➖ The QR codes are only valid as long as the photobooth is operating<br>➖ Internet service might fail any time<br>➖ Images shared via (private) internet service might conflict with GDPR                                                      | ➖ Internet service might fail any time<br>➖ Images shared via (private) internet service might conflict with GDPR                                | ➖ Inconvenient for users: smartphones need to join the local Wi-Fi<br>➖ Custom setup                       |
 | Prerequisites            | Online hosting service with PHP and FTP access to deploy the PHP script, [synchronization is set up using Rclone](./synchronize.md)                                                                                                               | Online hosting service that is supported by Rclone, [synchronization is set up using rclone, see separate setup](./synchronize.md)                 | Wi-Fi hotspot                                                                                                |
@@ -49,23 +49,23 @@ The hosting service needs to offer the following services to work properly:
 
 - PHP 8
 - FTP Server to upload the PHP files automatically
-- NO Bot detection (usually only free services, InfinityFree doesn't work for this reason)
-- Optional: TLS/SSL (needed to display the "Share" button, this is a browser restriction)
+- NO Bot detection (usually limited to free services. InfinityFree doesn't work for this reason)
+- Optional: TLS/SSL (needed to display the "Share" button because of a browser restriction)
 
-Usually, all paid shared webhosts should fulfill these basic requirements. Free services can be unreliable. In the examples below, we use bplaced.net as it is quick to set up and has all features, except SSL unfortunately. If you know a better hosting service that is simple to set up, please let me know.
+Usually, all paid shared web hosts should fulfill these basic requirements. Free services can be unreliable. In the examples below, we use bplaced.net as it is quick to set up and has all the features except SSL. If you know a better hosting service that is simple to set up, please let me know.
 
 ### Setup Share on Demand
 
-After registering for the bplaced free-tier service, you need to set up the FTP server as remote in Rclone.
+After registering for the bplaced free-tier service, you need to set up the FTP server as a remote in Rclone.
 
 ![bplaced ftp dashboard](./assets/synchronizer-ondemand-bplaced-ftp.png)
 
-Check the details in the bplaced FTP dashboard for the credentials, the above screenshot is an example we configure now.
+Check the details in the bplaced FTP dashboard for the credentials. The screenshot above shows the example we'll configure now.
 
 Ensure the app is started and the synchronizer plugin is enabled. Also check that the WebUI for rclone is enabled.
-Now open the Rclone WebUI, it should be accessible from the same device at the following link [http://127.0.0.1:5573/login?url=http://127.0.0.1:5572](http://127.0.0.1:5573/login?url=http://127.0.0.1:5572).
+Now open the Rclone WebUI. It should be accessible from the same device at the following link [http://127.0.0.1:5573/login?url=http://127.0.0.1:5572](http://127.0.0.1:5573/login?url=http://127.0.0.1:5572).
 
-Go to the `Remotes` tab and create a new remote. The settings should look similar to below screenshot.
+Go to the `Remotes` tab and create a new remote. The settings should look similar to those in the screenshot below.
 
 ![rclone webui remote config for ftp](./assets/synchronizer-ondemand-bplaced-rcloneremote.png)
 
@@ -75,12 +75,12 @@ Once the remote is created, in the tab `Explorer`, you can choose the remote and
 
 When the Rclone connection is confirmed to work properly, go to the photobooth Admin Dashboard - Configuration - Synchronizer.
 
-Configure the newly created remote to be used for the On-Demand Share as depicted in below screenshot.
+Configure the newly created remote to be used for the On-Demand Share as depicted in the screenshot below.
 For bplaced, the subdir `./www/` needs to be chosen, as that directory is served publicly.
 
-![app config for the ondemand share service](./assets/synchronizer-ondemand-settings.png)
+![app config for the on-demand share service](./assets/synchronizer-ondemand-settings.png)
 
-Click **Save** - check the log messages while the services reload. The app tries to install the api.php and index.html automatically for you.
+Click **Save** - check the log messages while the services reload. The app tries to install api.php and index.html automatically for you.
 Normally the log should look like this during startup:
 
 ```txt
@@ -108,10 +108,10 @@ If there are issues, please go to GitHub Discussions to research or post an issu
 
 To make the media files downloadable using a QR code, the [files need to be synchronized before they can be downloaded](./synchronize.md). Please ensure the synchronization is set up properly beforehand and turn on `enable immediate sync` to upload the media files right after the capture.
 
-Depending on the storage type you use, the sharepage is a good addition or not. If the storage type has its own frontend, like Nextcloud, Google Photos and similar you probably do not want to set up the sharepage but point the QR code directly to the image URL.
+Whether the sharepage is useful depends on the type of storage you use. If the storage type has its own frontend, as Nextcloud and Google Photos do, you probably want to point the QR code directly to the image URL instead of setting up the sharepage.
 If there is no frontend, like for FTP or S3 buckets, the sharepage is a good addition.
 
-Please follow one of the next chapters for a reference with/without sharepage.
+Please follow one of the next chapters for an example with or without the sharepage.
 
 ### Setup using the Sharepage (Example using FTP)
 
@@ -122,9 +122,9 @@ Please configure the rclone remote as follows:
 - In the ShareConfig section:
     - `enabled` true, so this remote is generating a QR code when requested.
     - `manual public link` set to the URL which points to the mediafile on the server. `{filename}` is replaced by the filename when generating the link.
-      Example: If the FTP server synchronized to is `ftp.example.com` and a webserver serves the same folder uploaded on `https://photos.example.com`, you set the public link to `https://photos.example.com/media/processed_full/{filename}`. The media folder is created during synchronization automatically.
-    - `use sharepage` true, so the QR code points to the sharepage configured in next step instead of displaying only the image.
-    - `sharepage url` set to the URL which points to the sharepage on the server. The sharepage needs to be on the same host, which is automatically true if the sharepage is synchronized automatically (`enable sharepage sync`). Usually the URL is the base of the host, so in this example `https://photos.example.com`.
+      Example: If you synchronize to `ftp.example.com` and a web server serves the same folder at `https://photos.example.com`, you set the public link to `https://photos.example.com/media/processed_full/{filename}`. The media folder is created during synchronization automatically.
+    - `use sharepage` true, so the QR code points to the sharepage configured in the next step instead of displaying only the image.
+    - `sharepage url` set to the URL which points to the sharepage on the server. The sharepage needs to be on the same host, which is automatically true if the sharepage is synchronized automatically (`enable sharepage sync`). Usually, the URL is the base of the host, so in this example `https://photos.example.com`.
 
 ![setup the shareconfig via http for an ftp server](./assets/synchronizer-shareconfig-http.png)
 
@@ -136,7 +136,7 @@ Please configure the rclone remote as follows:
 - `enable sharepage sync` false, since there is no way to serve the HTML file using Nextcloud.
 - In the ShareConfig section:
     - `enabled` true, so this remote is generating a QR code when requested.
-    - `manual public link`: Rclone does not support automatic link creation for Nextcloud (WebDAV). You need to create a share link in the Nextcloud filemanager and concatenate the link manually for further use.
+    - `manual public link`: Rclone does not support automatic link creation for Nextcloud (WebDAV). You need to create a share link in the Nextcloud file manager and concatenate the link manually for further use.
       Example: The Nextcloud share-link is `https://nextcloud.example.com/index.php/s/B7Ti5mp4JtYpktP` and allows for public display of the folder's content. This translates to a public link as follows: `https://nextcloud.example.com/public.php/dav/files/B7Ti5mp4JtYpktP/media/processed_full/{filename}`. Remember to replace the share ID in the example link! `{filename}` is replaced by the filename when generating the link. The media folder is created during synchronization automatically.
     - `use sharepage` false, so the QR code points directly to the manual public link.
     - `sharepage url` is not used.
@@ -146,14 +146,14 @@ Please configure the rclone remote as follows:
 ## Option C: Your custom solution
 
 If the synchronizer plugin is not what you want, you could deploy your own solution.
-For example create a local Wi-Fi that allows user access to the photobooth.
+For example, create a local Wi-Fi network that allows user access to the photobooth.
 Users log in to that Wi-Fi and can download directly from the photobooth without internet services.
 Set up the URL for the QR code to point to the image you would like to let the user download.
-There are several versions of the images available, see the [list of mediaitem's directories](../../reference/datastorage.md).
+There are several versions of the images available. See the [list of media item directories](../../reference/datastorage.md).
 
-Below is an example URL to use in the QR code. `{identifier}` is replaced by the item's ID, `{filename}` by the file name and `{revision}` by the item's revision. Replace the IP and port by the actual data.
+Below is an example URL to use in the QR code. `{identifier}` is replaced by the item's ID, `{filename}` by the file name and `{revision}` by the item's revision. Replace the IP and port with the actual data.
 
-Custom solutions are out of scope of the documentation. You need to figure out a way to make the media files accessible.
+Custom solutions are outside the scope of the documentation. You need to figure out a way to make the media files accessible.
 Then configure the QR code custom URL to point to the corresponding URL.
 
 Setup:
@@ -162,4 +162,4 @@ Setup:
     - **Enabled** `true`
     - **Enable Share Links** `true`
     - **Use Custom QR URL** `true`
-    - **Custom QR URL** set to your custom URL serving the media e.g.: `http://photobooth:8000/sharepage/#?url=http://photobooth:8000/media/full/{identifier}`. The default value should work on your network already as it is generated for you automatically based on the computers hostname.
+    - **Custom QR URL** set to your custom URL serving the media, for example, `http://photobooth:8000/sharepage/#?url=http://photobooth:8000/media/full/{identifier}`. The default value should work on your network already as it is generated for you automatically based on the computer's hostname.

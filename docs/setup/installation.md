@@ -6,7 +6,7 @@ outline: [2, 3]
 
 [![current release](https://img.shields.io/pypi/v/photobooth-app)](https://pypi.org/project/photobooth-app/)
 
-The application is available as a [PyPI package](https://pypi.org/project/photobooth-app/). Follow this guide to install.
+The application is available as a [PyPI package](https://pypi.org/project/photobooth-app/). Follow this guide to install it.
 
 Still need a box? [Check out the 3D-printed photobooth box!](https://github.com/photobooth-app/photobooth-3d)
 
@@ -14,15 +14,15 @@ Let's go...
 
 ## Prerequisites
 
-- [Python](https://www.python.org/) 3.11 or later. Raspberry Pi OS Trixie (Python 3.13) and Bookworm (Python 3.11) meet this requirement. Older distributions like Ubuntu 22.04 ship Python 3.10 and need a newer Python installed first.
-- System: Raspberry Pi 4 or 5 recommended with latest 64-bit OS (Raspberry Pi OS Trixie). More powerful hardware running Debian/Ubuntu or Windows works too. Raspberry Pi 3 could work but might be slow.
-- Screen: A touchscreen is highly recommended. Recommended minimum resolution is 1024x600.
+- [Python](https://www.python.org/) 3.11 or later. Raspberry Pi OS Trixie (Python 3.13) and Bookworm (Python 3.11) meet this requirement. Older distributions like Ubuntu 22.04 ship with Python 3.10 and require you to install a newer version of Python first.
+- System: Raspberry Pi 4 or 5 recommended with the latest 64-bit OS (Raspberry Pi OS Trixie). More powerful hardware running Debian/Ubuntu or Windows works too. Raspberry Pi 3 could work but might be slow.
+- Screen: A touchscreen is highly recommended. The recommended minimum resolution is 1024x600.
 - Camera: You can use one or two cameras. Using two cameras lets you dedicate one camera to stills and one to live preview/video. Supported cameras:
     - DSLR via [gphoto2](http://www.gphoto.org/proj/libgphoto2/support.php) on Linux and macOS
     - DSLR via [digiCamControl](https://digicamcontrol.com/) on Windows
     - Raspberry Pi [camera modules](https://www.raspberrypi.com/documentation/accessories/camera.html) via [picamera2](https://github.com/raspberrypi/picamera2).
     - USB webcams via [linuxpy](https://github.com/tiagocoutinho/linuxpy) or PyAV/ffmpeg.
-    - Wi-Fi enabled Olympus/OM System cameras via [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) on Linux.
+    - Wi-Fi-enabled Olympus/OM System cameras via [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) on Linux.
     - A multicamera array to capture [3D wigglegrams](../wigglegramcamera/index.md).
 
     See the [camera setup](./configuration/camera_setup.md) for all backends and platforms.
@@ -56,7 +56,7 @@ sudo apt -y install chromium
 
 ##### Touchscreen
 
-Depending on which display server (X11, Wayland) and compositor (e.g. labwc) is used, you might run into touchscreen issues.
+Depending on which display server (X11, Wayland) and compositor (e.g. labwc) are used, you might run into touchscreen issues.
 If scrolling doesn't work, consider [switching from mouse emulation back to multitouch](https://github.com/photobooth-app/photobooth-app/issues/559).
 
 ##### Wi-Fi
@@ -102,7 +102,7 @@ sudo apt -y install pipx
 pipx ensurepath
 ```
 
-Now check if you can run pipx. If not, you may need to logout/login or reboot.
+Now check if you can run pipx. If not, you may need to log out and log back in or reboot.
 
 ```sh
 pipx
@@ -152,7 +152,7 @@ The following advice is intended as a general guide, but since the OS changes fr
 
 Once the Photobooth application has been launched, the service can be installed automatically on Linux systems.
 Select Admin Center -> Dashboard -> Server Control -> Install Service.
-After confirmation the service will be installed as described below for manual setup.
+After confirmation, the service will be installed as described below for manual setup.
 If the setup fails, please install the service manually.
 
 ##### Manual Service Setup
@@ -205,7 +205,7 @@ systemctl --user status photobooth-app.service
 
 ::: info
 
-The app does not start?
+Does the app fail to start?
 It could be helpful to stop the service and start the app manually.
 Check the [troubleshooting guide](/help/troubleshooting.md#manually-start-the-app).
 :::
@@ -258,7 +258,7 @@ until curl -s http://localhost:8000 >/dev/null; do sleep 1; done; chromium --kio
 ## Other Debian/Ubuntu Systems
 
 There is no dedicated installation guide.
-It should work similar to a Raspberry Pi installation, so please use the Pi installation method as reference.
+The process should be similar to installation on a Raspberry Pi, so please use the Pi installation method as a reference.
 
 ## macOS
 
@@ -271,7 +271,7 @@ Install Python including the development headers (tick the box during the instal
 
 ::: note
 digiCamControl is integrated to support DSLR cameras on Windows. It is no longer maintained,
-so if it stops working, the backend will be removed from the app. Until then you can keep using it, but it will not receive new features.
+so if it stops working, the backend will be removed from the app. Until then, you can keep using it, but it will not receive new features.
 
 Of course, you can use webcams on Windows at any time.
 :::
@@ -279,7 +279,7 @@ Of course, you can use webcams on Windows at any time.
 ### System Preparation
 
 - Ensure the system has standby disabled and the monitor is not turned off.
-- Consider using [autologin to Windows desktop](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon).
+- Consider using [autologin to the Windows desktop](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon).
 
 #### Install system dependencies
 

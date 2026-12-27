@@ -12,8 +12,8 @@ The photobooth-app supports many camera types utilizing different backends:
 | Olympus/OM System Wi-Fi     | `olympus`        | Linux               |
 | Wigglegram camera array     | `wigglecam`      | Windows, Linux, Mac |
 
-Multiple backends can be used simultaneously. For example, the first backend is used for high quality still images,
-the second backend is used to stream video preview only.
+Multiple backends can be used simultaneously. For example, the first backend is used for high-quality still images, while
+the second backend is used to stream only the video preview.
 
 ## Add and assign the Cameras
 
@@ -26,9 +26,9 @@ Open the admin center and go to **Configuration → App → Cameras**. A new ins
     - **Multicam** captures the views of a wigglegram. If you don't use wigglegrams, select the same camera as for photos.
 3. Press **Save**. The app reloads its services and applies the changes right away.
 
-A single camera can take all three tasks. The assignment is kept if you reorder or rename the cameras.
+A single camera can handle all three tasks. The assignment is kept if you reorder or rename the cameras.
 
-Fields that select a camera suggest the cameras that are connected. You can also type the value by hand, for example if the camera is not connected yet.
+Fields that select a camera suggest the cameras that are connected. You can also type the value by hand, for example, if the camera is not connected yet.
 
 Some settings apply to every camera type:
 
@@ -41,11 +41,11 @@ And some settings on the same page apply to all captures:
 - **Countdown Camera Capture Offset**: trigger the camera this many seconds before the countdown reaches zero, to compensate for the camera's delay.
 - **Audio Delay**: see [videos with sound](./mediaprocessing.md#videos).
 
-If you need help setting up a specific camera, first research the web, then [start a new discussion on GitHub](https://github.com/photobooth-app/photobooth-app/discussions).
+If you need help setting up a specific camera, first search the web and then [start a new discussion on GitHub](https://github.com/photobooth-app/photobooth-app/discussions).
 
 ## Picamera2
 
-Camera modules are supported using picamera2 based on the new libcamera stack. Autofocus camera modules are supported.
+Camera modules are supported using picamera2, which is based on the new libcamera stack. Autofocus camera modules are supported.
 The app is tested with OEM cameras from the Raspberry Pi foundation. Alternative modules might also work, but they are untested.
 
 Before you start using a camera in the photobooth-app, ensure the camera is working properly using the libcamera stack:
@@ -56,13 +56,13 @@ rpicam-hello
 
 If it opens the camera properly, the photobooth-app can use it too.
 If errors come up, fix the camera setup before using it.
-Find [installation instructions](https://www.raspberrypi.com/documentation/accessories/camera.html#installing-a-raspberry-pi-camera) directly at the Raspberry Pi foundation or the camera manufacturer.
+Find [installation instructions](https://www.raspberrypi.com/documentation/accessories/camera.html#installing-a-raspberry-pi-camera) directly from the Raspberry Pi Foundation or the camera manufacturer.
 
-### Setup the Camera Module
+### Set Up the Camera Module {#setup-the-camera-module}
 
-The latest [Camera Module 3](https://www.raspberrypi.com/products/camera-module-3/) is probably the best camera module to use in the photobooth-app. It supports fast autofocus and comes with native driver in the Raspberry Pi OS.
+The latest [Camera Module 3](https://www.raspberrypi.com/products/camera-module-3/) is probably the best camera module to use in the photobooth-app. It supports fast autofocus and comes with a native driver in Raspberry Pi OS.
 
-The photobooth-app switches between a high resolution camera mode for stills and a lower resolution camera mode for video/live preview.
+The photobooth-app switches between a high-resolution camera mode for stills and a lower-resolution camera mode for video/live preview.
 Time to find out which resolutions to use! Run the following command in a terminal:
 
 ```bash
@@ -83,13 +83,13 @@ pi@photobooth:~ $ rpicam-hello --list-cameras
 
 In this case, the last two modes have suitable resolutions:
 
-- The still capture shall be made with the highest resolution supported. The whole sensor area is used, nothing is cropped.
-- The video/live preview resolution is chosen to be 2304x1296 because the cropping is the same (0, 0). This way, the captured scene in both modes is exactly the same, nobody will notice that the camera changed its mode - except better quality in final images ✨
+- The still capture shall be made with the highest resolution supported. The whole sensor area is used, so nothing is cropped.
+- The video/live preview resolution is chosen to be 2304x1296 because the cropping is the same (0, 0). This way, the captured scene in both modes is exactly the same. The only noticeable difference is the better quality of the final images ✨
 
 Now finish the setup:
 
 - Add a camera backend of type **Picamera2**
-- Set the **Camera Number**, usually 0. 1 if you have a second camera attached to the Pi.
+- Set the **Camera Number**, usually 0. Use 1 for a second camera attached to the Pi.
 - The default resolution values are already optimized for the camera module 3:
     - **Photo Resolution Width** = 4608, sensor resolution for still captures
     - **Photo Resolution Height** = 2592
@@ -97,23 +97,23 @@ Now finish the setup:
     - **Video Resolution Height** = 1296
     - **Live Preview Resolution Width** = 1152, downsampled resolution for the live preview
     - **Live Preview Resolution Height** = 648
-- The other settings are usually decent, but depending on your setup you might increase the frame rates for a smoother live preview or enable **Optimized Lowlight Short Exposure**. It raises the gain before the exposure time gets longer, so moving people don't blur, at the cost of noisier images.
+- The other settings are usually decent, but depending on your setup, you might increase the frame rates for a smoother live preview or enable **Optimized Lowlight Short Exposure**. It raises the gain before the exposure time gets longer, so moving people don't blur, at the cost of noisier images.
 - Save the configuration
 
-### Other OEM- / third party-modules
+### Other OEM and Third-Party Modules {#other-oem-third-party-modules}
 
-In principle every camera supported by libcamera / picamera2 would work.
+In principle, every camera supported by libcamera / picamera2 would work.
 The setup is the same as for the camera module 3 but with different resolutions. See the section above on listing resolutions.
 
 All other camera modules from the Raspberry Pi ecosystem work the same way as the latest camera module 3.
-They usually have a lower image quality and do not have autofocus. Therefore other camera modules are not recommended as the main camera. Consider using them only for the live preview.
+They usually have lower image quality and do not have autofocus. Therefore, other camera modules are not recommended as the main camera. Consider using them only for the live preview.
 
-Third-party camera modules usually are not natively supported by Raspberry Pi OS, so using them could be troublesome and it's untested.
+Third-party camera modules usually are not natively supported by Raspberry Pi OS, so using them could be troublesome. They have not been tested.
 Third-party camera modules tend to come with custom drivers which can break during system upgrades. You are on your own going this way.
 
 ## Gphoto2
 
-The app is tested with a Canon 1100D. In general all [gphoto2 supported cameras](http://www.gphoto.org/proj/libgphoto2/support.php) can be used.
+The app is tested with a Canon 1100D. In general, all [gphoto2 supported cameras](http://www.gphoto.org/proj/libgphoto2/support.php) can be used.
 If the camera supports live preview, a stream is created and used as the preview in the app.
 If the camera does not support live preview, consider setting up the app with two backends: one for stills, the other for preview/video.
 The main camera would be the DSLR to take high-quality images, while the live stream is captured from a secondary backend.
@@ -125,7 +125,7 @@ Now finish the setup:
 - **Camera Model** is only needed if several cameras are connected. If it is empty, the first camera found is used.
 - **Frame Rate** limits how many live preview pictures are requested per second. Lower it if the log reports `Camera Not Ready`.
 
-DSLR cameras of different manufacturers may behave differently. The parameter lists (**on Startup**, **on Standby**, **for Video** and **for Photos**) write settings to the camera when it changes its mode. Adjust them if the autofocus is slow or no preview can be generated.
+DSLR cameras from different manufacturers may behave differently. The parameter lists (**on Startup**, **on Standby**, **for Video** and **for Photos**) write settings to the camera when it changes its mode. Adjust them if the autofocus is slow or no preview can be generated.
 Tinker with the available settings until it works properly. If you run into trouble, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
 
 ::: info
@@ -140,7 +140,7 @@ If the autofocus fails, the camera can't take the picture. The app tries again, 
 To find which devices are available on your system, check the output of the following commands.
 Ensure the camera is recognized on the USB hub using `lsusb`.
 Check the devices and get more information about them; here `/dev/video0` is the device endpoint.
-To set up the backend you need the device path on Linux and the device name on Windows.
+To set up the backend, you need the device path on Linux and the device name on Windows.
 
 ::: code-group
 
@@ -168,7 +168,7 @@ ffmpeg -hide_banner -f avfoundation -list_devices true -i ""
 Now finish the setup:
 
 - Add a camera backend of type **PyAV**
-- Choose the camera from the suggestions of **Device Identifier**. If you type it by hand, use the device name (Windows), or the index or device path (Linux, Mac). Prefer the suggestions: device numbers can change if you plug cameras in differently.
+- Choose the camera from the suggestions under **Device Identifier**. If you type it by hand, use the device name (Windows), or the index or device path (Linux, Mac). Prefer the suggestions: device numbers can change if you plug cameras in differently.
 - Set **Camera Resolution Width** and **Height** to a resolution the camera supports
 - Optionally set **Preview Resolution Reduce Factor** to scale down the live preview and videos, which saves CPU
 
@@ -185,18 +185,18 @@ lsusb
 Now finish the setup:
 
 - Add a camera backend of type **V4l2**
-- Choose the camera from the suggestions of **Device Identifier**
-- Set **Camera Resolution Width** and **Height** to a low resolution the camera supports, it is used for the live preview and videos
+- Choose the camera from the suggestions under **Device Identifier**
+- Set **Camera Resolution Width** and **Height** to a low resolution the camera supports. This resolution is used for the live preview and videos
 - With **Switch To High Resolution For Stills** the camera changes to the **High-Res Resolution** for photos
 
 ## Olympus Wi-Fi
 
-Wi-Fi enabled Olympus (OM System) cameras are supported using the [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) library (since v9.1).
-The camera's live view is used as preview and stills are downloaded from the camera via Wi-Fi after capture.
+Wi-Fi-enabled Olympus (OM System) cameras are supported using the [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) library (since v9.1).
+The camera's live view is used as a preview, and stills are downloaded from the camera via Wi-Fi after capture.
 Check the [olympus-wifi documentation](https://olympus-wifi.readthedocs.io) for cameras known to work.
 
 The camera acts as its own Wi-Fi access point. Connect the photobooth computer to the camera's Wi-Fi network.
-On a Raspberry Pi the built-in Wi-Fi adapter is then used for the camera connection, so consider a second adapter or Ethernet if the photobooth needs network access in addition.
+On a Raspberry Pi, the built-in Wi-Fi adapter is then used for the camera connection, so consider a second adapter or Ethernet if the photobooth needs network access in addition.
 
 Now finish the setup:
 
@@ -208,7 +208,7 @@ Now finish the setup:
 ## Wigglecam
 
 The wigglecam backend connects to an array of camera nodes to capture [3D wigglegrams](../../wigglegramcamera/index.md).
-The setup including the calibration is described in the [wigglegram camera chapter](../../wigglegramcamera/setup-photobooth.md). The nodes need wigglecam 0.5.
+The setup, including calibration, is described in the [wigglegram camera chapter](../../wigglegramcamera/setup-photobooth.md). The nodes need wigglecam 0.5.
 
 ## digiCamControl
 
@@ -216,7 +216,7 @@ The setup including the calibration is described in the [wigglegram camera chapt
 This backend is deprecated. digiCamControl has not been actively maintained for a long time. We keep the backend in the app for now but will remove it once digiCamControl stops working.
 :::
 
-The app is tested with a webcam in digiCamControl. In general all [digiCamControl supported cameras](https://digicamcontrol.com/cameras) can be used.
+The app is tested with a webcam in digiCamControl. In general, all [digiCamControl supported cameras](https://digicamcontrol.com/cameras) can be used.
 If the camera supports live preview, a stream is created and used as the preview in the app.
 If the camera does not support live preview, consider setting up the app with two backends: one for stills, the other for preview/video.
 The main camera would be the DSLR to take high-quality images, while the live stream is captured from a secondary backend.
@@ -246,12 +246,12 @@ The following configuration is mandatory. There may be additional settings neede
         - Set according to your setup
     - Advanced
         - Hide tray bar notifications: ✔️
-        - Webcamera support: ✔️ (if you want to test with a webcam this is helpful)
+        - Webcamera support: ✔️ (if you want to test with a webcam, this is helpful)
 
 - Main Window
     - Choose the camera to use
 
 Restart digiCamControl after configuring it.
 
-DSLR cameras of different manufacturers may behave differently. There are some settings that might need to be adjusted if autofocus is slow or preview cannot be generated.
-Tinker with available settings until it works properly. If you run into trouble, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
+DSLR cameras from different manufacturers may behave differently. There are some settings that might need to be adjusted if autofocus is slow or a preview cannot be generated.
+Tinker with the available settings until it works properly. If you run into trouble, [create a new issue in the tracker](https://github.com/photobooth-app/photobooth-app/issues).
