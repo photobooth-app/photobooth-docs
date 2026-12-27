@@ -8,6 +8,26 @@ A pipeline is the sequence of processing steps for an action. In the Admin Cente
 
 If you enter pixel coordinates manually, `(0, 0)` is the top-left corner of the image.
 
+## Output quality and file formats
+
+Open **Configuration → App → Media Processing** for settings shared by all actions. The camera resolution controls what you capture. These settings control how the app sizes and encodes the results.
+
+| Setting | Default | When to change it |
+| --- | --- | --- |
+| Full Still Length | 1500 px | Sets the maximum long edge of a full-size still. Smaller photos keep their size. Increase it if you need more pixels for printing. |
+| Full Image Quality | 90 | Adjust JPEG, WebP and AVIF quality for full-size output. Higher values generally produce larger files. |
+| Full Resampling Method | bicubic | Compare bilinear, bicubic and Lanczos on fine details such as hair or lettering. |
+| Preview Still Length / Thumbnail Still Length | 1200 / 400 px | Adjust the size of gallery previews and thumbnails independently of print output. |
+| Display Image Quality / Display Resampling Method | 85 / fast | Tune gallery loading speed and detail. The fast method uses JPEG decoder scaling or bilinear resizing. |
+
+For a 6 × 4 inch print at 300 pixels per inch, aim for 1800 × 1200 pixels after cropping. Set **Full Still Length** to at least 1800 and check the canvas size for a collage. Print a [test photo](../../extras/printerexample.md) with the actual printer and paper. Compare new captures after changing settings because existing previews may still be cached.
+
+### Video and animation formats
+
+**Video Bitrate** defaults to 3000 kbit/s. Try a higher value if movement looks blocky and check the resulting file size. Leave **Video Compatibility Mode** on for playback on iOS and Firefox. It uses the `yuv420p` pixel format.
+
+Choose **Animation File Format** and **Wigglegram File Format** separately. WebP is the animation default and MP4 is the wigglegram default. Both settings also support AVIF and GIF. GIF limits colors to 256 per frame. Test the file on the phones and messaging apps guests will use before choosing a format.
+
 ## Layout Editor
 
 For single images, collages and animations, use the layout editor to position elements visually.
@@ -18,9 +38,21 @@ For single images, collages and animations, use the layout editor to position el
 4. Apply the layout, then select **Save** to keep your changes.
 
 <figure>
-  <img data-zoomable src="/assets/screenshots/layout_editor.png" width="500">
+  <img data-zoomable src="/assets/screenshots/layout_editor.png" width="640" alt="Collage editor with capture positions and a layout preview">
   <figcaption>Layout editor of a collage action</figcaption>
 </figure>
+
+### Align photos and check the final layout
+
+Try a two-photo collage with a date below each shot.
+
+1. Place the first capture and turn on **Keep aspect ratio** in the toolbar settings. Drag a corner to resize it. Turn on **Snap** to help align the second capture.
+2. Add a text element containing `{date}`. Use **Duplicate** to create the second label with the same font and color. Move it under the second photo.
+3. With an element selected, use the arrow keys to move it one pixel at a time. Hold Shift to move ten pixels. Use **Undo** and **Redo** to compare positions.
+4. Toggle **Outlines**, **Overlay**, **Elements** or **Watermark** to see which layer covers a face. These controls affect the editor view. Turn the layers back on and use **Preview only** to inspect the design without editing handles.
+5. Render a preview with sample captures. Check the edges of the frame, then apply and save the layout.
+
+## Processing by action
 
 ### Single Image
 
@@ -104,16 +136,37 @@ The wigglegram pipeline runs steps in the following sequence:
 In v8, the previous chroma keying/green screen removal was replaced by a more universal AI background removal tool.
 It removes background parts from captured images and makes them transparent. The now transparent areas can be filled with solid colors or other background images in subsequent steps.
 
+#### Choose a model before going offline
+
+Choose **Configuration → App → Media Processing → Remove Background Model**, then enable background removal in each action that needs it.
+
+| Model | Availability | When to try it |
+| --- | --- | --- |
+| `modnet` | Bundled, selected by default | Start here for portraits. |
+| `u2netp` | Bundled | Try this smaller model if guests wait too long for results. |
+| `u2net` | Downloaded and cached on first use | Test this alternative while you still have internet access. |
+
+Take a photo with the selected model on the booth itself. Check hair and clothing edges against the replacement background. If the event is offline, disconnect from the internet and repeat the test before leaving.
+
+![Example of a replacement background in the photobooth](../../assets/tour/background.jpg)
+
 ### Color-Filter
 
-Apply a default color filter. Choose from [pilgram2's available filters](https://github.com/mgineer85/pilgram2).
-There is also the option for the user to change the filter in the gallery.
+Use [Pilgram2](https://github.com/mgineer85/pilgram2) to apply color effects locally. You can set a filter for an action and choose which filters guests see in the gallery.
+
+To offer a short list of filters, open **Configuration → Pilgram2 Filter**, turn on **Offer to Users** and choose **Selectable Filters**. For example, start with `clarendon`, `inkwell` and `valencia`. Save and open a photo in the gallery. **Show Filters in Gallery** must also be on under **App → User Interface**.
+
+To give every photo from a single-image action the same look, set **Image Filter** in that action. Removing a filter from **Selectable Filters** leaves it available in the action editor. Turn off **Offer to Users** to hide all Pilgram2 choices while keeping your action settings.
+
+![Choosing a filter for a photo in the gallery](../../assets/tour/filter.jpg)
 
 ### AI Restyler
 
 Restyle a photo with an AI provider while aiming to preserve the people and composition. Under **Configuration → AI Style Filter** choose the provider (Replicate, fal.ai, Runware or a local ComfyUI), the model and the styles. A style can have reference images to copy their look, if the model supports it. Users can choose the offered styles in the gallery, or you can set a style in an action.
 
 Cloud providers send images to an external service and may charge per request, so inform your guests. Time and price depend on the model and provider.
+
+Follow the [AI Restyler setup guide](../plugins/ai-restyler.md) to connect a provider, configure a local ComfyUI workflow or create a custom style.
 
 ### Fill Background using a Solid Color
 

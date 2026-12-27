@@ -1,5 +1,7 @@
 # Customize the Theme
 
+For colors, themes and preview controls, start with the [built-in user interface settings](../setup/configuration/userinterface.md).
+
 To customize the visual appearance of the app, add your rules to the `./userdata/private.css` file.
 The CSS file is served from `http://IP:8000/private.css` and the user interface will automatically load it when it exists.
 

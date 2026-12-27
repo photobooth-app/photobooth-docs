@@ -44,6 +44,22 @@ Videos are recorded with the camera that delivers the live preview, with [sound]
 
 This unique feature captures a scene from multiple cameras at the same time. The result is a wigglegram. See the [separate section for more details](../../wigglegramcamera/index.md).
 
+### Retakes and countdowns
+
+For a collage or animation, open the action's job controls under **Configuration → App → Actions**.
+
+1. Set **Countdown** for the first photo and **Countdown (Following Captures)** for the rest. Try three seconds for guests to get into position and one second between poses.
+2. Turn on **Ask Approval Each Capture** to let guests keep or retake each shot. Leave it off for an uninterrupted sequence.
+3. Set **Approve Autoconfirm Timeout** in seconds. If nobody responds, the app accepts the shot and continues. The default is 15 seconds.
+
+Save and try a two-shot collage. Reject the first shot, retake it and let the next approval time out. You can also use [GPIO job controls](./gpio.md#default-pins) to confirm, reject or abort.
+
+### Show individual shots in the gallery
+
+For collages, animations and wigglegrams, turn on **Show Individual Captures In Gallery** to give guests access to the individual shots alongside the finished result. Leave it off to keep the gallery focused on the finished items.
+
+The app still stores hidden captures in the [data folder](../../reference/datastorage.md). Changing this setting affects future captures only.
+
 ## Triggers
 
 All triggers are configured in one place: **Configuration → App → Triggers**. Each trigger points to an action. An action can have several triggers. Besides capture actions, triggers can also start [share and print actions](./share_print.md).

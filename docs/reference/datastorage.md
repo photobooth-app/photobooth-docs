@@ -9,7 +9,7 @@ The app creates these folders in its working directory at startup. Always start 
 | `config/` | App and plugin settings |
 | `log/` | Log files |
 | `userdata/` | Custom frames, fonts and other assets |
-| `recycle/` | Deleted captures when recycling is enabled |
+| `recycle/` | [Originals retained after gallery deletion](../setup/configuration/admincenter.md#what-happens-to-deleted-photos) when recycling is enabled |
 | `database/` | Internal database |
 | `cache/` | Cached media representations |
 | `tmp/` | Temporary files |

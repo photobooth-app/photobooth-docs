@@ -16,7 +16,7 @@ You can use one camera for all tasks or combine backends. For example, use a DSL
 
 ## Add and assign the cameras
 
-Open the Admin Center and go to **Configuration → App → Cameras**. A new installation starts with a virtual camera.
+Open the Admin Center and go to **Configuration → App → Cameras**. A new installation starts with a [virtual camera](#test-with-a-virtual-camera).
 
 1. In **Camera Backends**, add an entry for each camera. Give it a **Description** and choose its type under **Backend Settings**.
 2. Assign the cameras to their tasks:
@@ -41,6 +41,22 @@ And some settings on the same page apply to all captures:
 - **Audio Delay**: see [videos with sound](./mediaprocessing.md#videos).
 
 If you need help setting up a specific camera, first search the web and then [start a new discussion on GitHub](https://github.com/photobooth-app/photobooth-app/discussions).
+
+## Test with a virtual camera
+
+A new installation starts with a **Virtual Camera**. Use it to test the countdown, layout and gallery before connecting hardware.
+
+1. Under **Configuration → App → Cameras**, select the existing virtual camera or add a backend of type **Virtual Camera**.
+2. Assign it to **Photos**, **Video and live preview** and **Multicam**. Save.
+3. Start an image action to capture a frame from the demo video. Try a collage to check cropping and a wigglegram to check the frame sequence.
+
+| Setting | What to test |
+| --- | --- |
+| **Frame Rate** | The demo defaults to 15 frames per second. Try a lower value if the preview struggles. The range is 5–30. |
+| **Emulate Hires Static Still** | Use the same high-resolution photo for each still capture. This makes it easier to compare filters or measure processing time. |
+| **Emulate Multicam Capture Devices** | Simulate 2–20 views, with four by default. The views come from the demo source, so this tests processing without a physical camera array. |
+
+Before the event, reassign each task to the intended hardware and save. Check framing, focus and timing with the real cameras.
 
 ## Picamera2
 

@@ -93,6 +93,7 @@ export default defineConfig({
                 {
                     text: "Customization",
                     items: [
+                        { text: "User Interface", link: "/setup/configuration/userinterface" },
                         { text: "Media Processing", link: "/setup/configuration/mediaprocessing" },
                     ],
                 },
@@ -105,10 +106,17 @@ export default defineConfig({
                     ],
                 },
                 {
-                    text: "Hardware & Automation",
+                    text: "Hardware",
+                    items: [{ text: "GPIO", link: "/setup/configuration/gpio" }],
+                },
+                {
+                    text: "Plugins",
+                    collapsed: false,
                     items: [
-                        { text: "GPIO", link: "/setup/configuration/gpio" },
+                        { text: "AI Restyler", link: "/setup/plugins/ai-restyler" },
                         { text: "Commander", link: "/setup/configuration/commander" },
+                        { text: "GPIO Lights", link: "/setup/plugins/gpio-lights" },
+                        { text: "WLED", link: "/extras/wled" },
                     ],
                 },
                 {

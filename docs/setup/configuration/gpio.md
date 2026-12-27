@@ -26,7 +26,7 @@ Job control pins are active while a job is running, so they can share a pin with
 
 Further pins:
 
-- Lights controlled by the GPIO Lights [plugin](../../reference/plugins.md), default GPIO 2. Enable it under **Configuration → GPIO Lights**.
+- Lights controlled by the [GPIO Lights plugin](../plugins/gpio-lights.md), default GPIO 2. Enable it under **Configuration → GPIO Lights**.
 - Reserved [when using a UPS, controlled by dtoverlays](../../extras/ups.md):
     - Power loss detection, depending on the setup, usually GPIO 6
     - Cut power to the UPS, depending on the setup, usually GPIO 26

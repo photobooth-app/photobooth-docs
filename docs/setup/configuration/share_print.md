@@ -1,6 +1,6 @@
 # Share and Print
 
-The default print and mail actions use example `echo` commands. Replace each example with a working command before guests use it. Create one action for each option you want to offer under **Configuration → App → Share**.
+The default print and mail actions use example `echo` commands. Replace each example with a working command before guests use it. See [how to ask for a copy count](#let-guests-choose-the-number-of-copies) for an interactive example. Create one action for each option you want to offer under **Configuration → App → Share**.
 
 In [**Triggers**](./actions.md#triggers), assign a gallery button, keyboard shortcut or [GPIO pin](./gpio.md) (Raspberry Pi only). Add a button for each action you want guests to see in the gallery. You can also start actions through the [API](../../reference/api.md) at `/api/share/...`.
 
@@ -13,6 +13,25 @@ To check the printer **before** sending a job, set **Printer Name** and enable *
 Set **Max Shares** to limit uses of this action (0 = unlimited). The counter tracks successful command executions per action, so a request for multiple copies counts once.
 
 The configured command is split into an executable and arguments; it is **not run through a shell**. Placeholders such as `{filename}` and user-entered values are passed as single arguments, so values containing spaces remain intact. Shell features such as pipes, redirection, variable expansion, and command chaining are not supported. Put those operations in a separate script and configure the script path and its arguments here.
+
+## Let guests choose the number of copies
+
+The built-in **Printing copies** action shows a dialog when guests press **Print Copies** in the gallery. Use it as a starting point for a printer that already works from the command line.
+
+1. In **Configuration → App → Share**, open **Printing copies**. Set **Printer Name** to the name of your print queue and turn on **Ask for Parameters**.
+2. Set **Dialog Title** to “How many copies?” and **Dialog Button Label** to “Print”. You can also choose a **Dialog Button Icon**.
+3. Under **Parameters**, use **Key** `copies`, **Label** `Copies` and **Input Type** `int`. Set **Default** and **Minimum** to `1` and **Maximum** to `3`.
+4. On Linux with CUPS, replace the example **Share Command** with the following command.
+
+```sh
+lp -d "{printer_name}" -n {copies} "{filename}"
+```
+
+5. Save and check that a [gallery button](./actions.md#ui-buttons) points to **Printing copies**. Select a photo and try two copies with a test queue. The app supplies `2` to `-n` and counts one use of the action.
+
+**Input Type** `int` shows plus and minus buttons. The minimum and maximum limit the number. For `input`, the limits apply to the number of characters. For example, use a text field with key `mail` and pass `{mail}` to your mail script. The script must validate the address.
+
+Parameter keys must contain at least four letters or digits. Use the same capitalization inside the braces. Keyboard and GPIO triggers skip the dialog and use the configured defaults.
 
 ## Example Setup to Print
 

@@ -9,6 +9,22 @@ Use the Admin Center to configure the app, manage files and check system status.
 The default password to log in to the Admin Center is `0000`.
 :::
 
+## Admin access at an event
+
+1. Go to **Configuration → App → Common**. Change **Admin Password** from the default, save, then sign out and verify the new password. The minimum length is four characters.
+2. Bookmark the [Admin Center](http://localhost:8000/#/admin) on the booth before changing the home screen. On another device, use the booth's hostname instead of `localhost`.
+3. Under **Configuration → App → User Interface**, choose how you'll return to the Admin Center.
+
+| Access from the home screen | Settings |
+| --- | --- |
+| Visible button during setup | Turn on **Show Admin on Home Screen** and turn off **Admin Button Invisible**. |
+| Hidden shortcut during the event | Leave **Show Admin on Home Screen** on and turn on **Admin Button Invisible**. Tap the button's usual position five times, less than half a second apart. |
+| No home screen shortcut | Turn off **Show Admin on Home Screen**. Use the bookmarked address. |
+
+Hiding a button only changes the interface. Anyone who knows the address can still reach the login screen. Sign out before giving guests the booth.
+
+Review the [gallery controls](./userinterface.md#gallery-and-results) and test them as a guest. For example, hide the delete button if only the operator should remove photos from the gallery.
+
 ## Dashboard
 
 <figure>
@@ -34,6 +50,14 @@ The default password to log in to the Admin Center is `0000`.
 
 - Delete all media files. Take care to back up your data first!
 - Clear the recycle directory, where deleted captures are kept.
+
+### What happens to deleted photos
+
+Under **Configuration → App → Common**, **Keep Deleted Files in Recycle Folder** is on by default. When someone deletes a gallery item, the app removes the processed file and moves the original capture, if present, to `recycle/`. A generated collage may have no original of its own.
+
+To recover an original, open **Admin Center → Files → recycle** and download the file before clearing the folder. This recovers the source file only. It doesn't recreate the gallery entry, edits or layout.
+
+If you keep originals, tell guests that deleting a photo from the gallery leaves a copy on the booth. With recycling off, the app deletes the original too. Check [backup and sync settings](./synchronize.md#local-filesystem) separately because copies may remain elsewhere.
 
 ### Statistics and Limits
 

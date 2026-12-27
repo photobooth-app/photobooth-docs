@@ -96,3 +96,15 @@ By default, regular sync mirrors the booth's `media/` folder and can delete extr
 :::
 
 ![example to configure local copy in the app](./assets/synchronizer-app-config-local.png)
+
+#### Start a backup when you connect a USB drive
+
+Use this setup to copy an event to a removable drive without waiting for the next scheduled check.
+
+1. Connect the drive before the event and confirm where the operating system mounts it. Create a dedicated folder on the drive, for example `/media/pi/BOOTH/event-photos` on Linux or `E:\event-photos` on Windows.
+2. Under **Configuration → Synchronizer → Common**, turn on **Enabled** and **USB Drive Detection**.
+3. In **Remotes**, enable the local destination. For the Linux example, use `/` as **Name** and `media/pi/BOOTH/event-photos` as **Subfolder**. For Windows, use `E:\` and `event-photos`.
+4. Turn on **Enable Regular Sync** and **Copy Only Mode**. Turn off **Enable Immediate Sync** if the drive will usually be disconnected. Disable **Enable Sharepage Sync** for a backup drive.
+5. Save, wait for the initial copy to finish and eject the drive through the operating system. Take a new photo and reconnect the drive. Check **Admin Center → Logs** and verify that the new photo appears under `event-photos/media/` before ejecting again.
+
+Detection starts a regular sync check for all configured regular-sync destinations. The app skips unavailable folders. If a backup is missing, check that the drive mounted at the same path or drive letter. This backs up media only. To keep settings and the database too, [back up the working directory](../update.md#backup).

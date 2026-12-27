@@ -35,6 +35,7 @@ lightbox: false
 <div class="setup-tiles">
   <section>
     <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8h1"/></svg>Design</h3>
+    <a href="/setup/configuration/userinterface">User interface</a>
     <a href="/setup/configuration/mediaprocessing">Frames and collages</a>
   </section>
   <section>
@@ -49,6 +50,7 @@ lightbox: false
   </section>
 </div>
 
+<p class="setup-event">Before handing the booth to guests, <a href="/setup/configuration/admincenter#admin-access-at-an-event">set up admin access</a>.</p>
 <div class="setup-links">
   <span>Already running a booth?</span>
   <a href="/setup/update">Update the app</a>
