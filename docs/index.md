@@ -16,7 +16,7 @@ hero:
     actions:
         - theme: brand
           text: Find out more
-          link: ./introduction/
+          link: ./tour/
         # - theme: alt
         #   text: Installation
         #   link: ./setup/installation
@@ -24,18 +24,29 @@ hero:
           text: View on GitHub
           link: https://github.com/photobooth-app/photobooth-app
 features:
-    - icon: 🏃
-      title: Set up in 5 minutes
-      details: "Install the photobooth-app and run it in minutes! If you have never used Python before, no worries: there is a complete installation guide!"
-      link: /setup/installation
-    - icon: 😎
-      title: Create 3D Wigglegrams
-      details: Create stunning 3D wigglegrams using a multicamera array! Available since v8.5.
+    - icon: 🎬
+      title: More than photos
+      details: Collages, animations, videos with sound and 3D wigglegrams.
       link: /wigglegramcamera/
-    - icon: 📸
-      title: All camera types supported
-      details: "Use your DSLR, webcam or Raspberry Pi Camera with the photobooth-app. You can even use 2 cameras at the same time: one for live preview, one for stills."
+    - icon: 📷
+      title: Your camera, or two
+      details: DSLR, Raspberry Pi camera or webcam. One for stills, another for live preview.
+      link: /setup/configuration/camera_setup
+    - icon: ✈️
+      title: Works without internet
+      details: Runs on your booth, including AI background removal.
+    - icon: 🎨
+      title: Design your own layouts
+      details: Place photos, texts and images right in the browser.
+    - icon: 📲
+      title: Guests take it home
+      details: QR code, print or mail.
+    - icon: 🔓
+      title: Free and yours
+      details: MIT license, Raspberry Pi, Linux and Windows, 23 languages.
 ---
+
+<p style="text-align: center; margin-top: 32px;"><a href="/tour/features">How does it compare? →</a></p>
 
 <div style="margin-top:50px;"></div>
 

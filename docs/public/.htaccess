@@ -16,3 +16,6 @@
 </IfModule>
 
 ErrorDocument 404 /404.html
+
+# The "Introduction" section is now "Tour": keep old links working
+RedirectMatch 301 ^/introduction(/.*)?$ /tour$1

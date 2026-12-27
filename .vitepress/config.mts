@@ -52,7 +52,7 @@ export default defineConfig({
         logo: { src: "/assets/logo-notext-blue-transparent.png", width: 24, height: 24 },
         search: { provider: "local" },
         nav: [
-            { text: "Introduction", link: "/introduction/" },
+            { text: "Tour", link: "/tour/" },
 
             { text: "Setup", link: "/setup/" },
 
@@ -73,11 +73,11 @@ export default defineConfig({
         ],
 
         sidebar: {
-            "/introduction/": [
-                { text: "Introduction", link: "/introduction/" },
-                { text: "Feature Comparison", link: "/introduction/features" },
-                { text: "Projects", link: "/introduction/projects" },
-                { text: "Screenshots", link: "/introduction/screenshots" },
+            "/tour/": [
+                { text: "Tour", link: "/tour/" },
+                { text: "Feature Comparison", link: "/tour/features" },
+                { text: "Projects", link: "/tour/projects" },
+                { text: "Screenshots", link: "/tour/screenshots" },
             ],
             "/setup/": [
                 { text: "Setup", link: "/setup/" },

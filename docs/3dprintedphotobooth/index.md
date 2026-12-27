@@ -25,4 +25,4 @@ Revised 10" screen only design including an assembly group for 4 Pi Cameras to b
 
 Users of the app built awesome boxes!
 
-[Check out the projects and examples section 📣](/introduction/projects.md)
+[Check out the projects and examples section 📣](/tour/projects.md)
