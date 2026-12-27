@@ -10,9 +10,7 @@ Use **GPIO Lights** to switch a light on while guests pose and off after the sho
 4. Choose **Events** for each light, turn on the plugin's **Enabled** switch and save.
 5. Take a single photo to check the timing. Then test a collage to see what happens between shots.
 
-::: warning
-In the current version, the plugin initializes every entry in **Lights**, even if its individual **Enable** switch is off. Remove unused entries and save. To stop all lights, turn off the plugin's **Enabled** switch and save.
-:::
+To skip one light, turn off **Enable** for that entry and save. The plugin keeps the settings but leaves that pin unused. Other enabled lights continue to respond to events. To stop all lights, turn off the plugin's **Enabled** switch and save.
 
 ## Choose when the lights switch
 
