@@ -17,7 +17,7 @@ See separate git repository <https://github.com/photobooth-app/photobooth-buzzer
 
 ## Setup in photobooth app
 
-Go to admin dashboard -> configure -> tab: hardwareinputoutput.
+In the admin center go to **Configuration → App → Triggers**.
 
-- Enable keyboard input
-- choose the character (default = i) to take a picture.
+- Turn on **Enable keyboard shortcuts**
+- Assign the key the buzzer sends to an action. By default `i` takes a picture.

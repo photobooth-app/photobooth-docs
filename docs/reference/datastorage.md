@@ -12,6 +12,7 @@ All subfolders are below the current working directory. The folders are created 
 | Configuration files                                                  | /config                 | via REST-API                                      |
 | Log files                                                            | /log                    | via REST-API                                      |
 | Userdata, the place to store your frames, fonts, ...                 | /userdata               | via the file explorer in the admin dashboard      |
+| Deleted captures (if the recycle folder is enabled)                  | /recycle                | no access                                         |
 | Internal database                                                    | /database               | no access                                         |
 | Cached mediaitems                                                    | /cache                  | no user access                                    |
 | Custom CSS to override default CSS if file exists                    | /userdata/private.css   | `http://IP:8000/private.css`                      |

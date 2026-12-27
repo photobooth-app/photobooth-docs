@@ -1,12 +1,14 @@
 # Share and Print
 
 Sharing and printing media items are unified in the share configuration since v4.
-Similar to the actions for collages, images, etc., the configuration allows multiple share settings. Every setting can be triggered by
+Similar to the actions for collages, images, etc., the configuration allows multiple share actions. Define them under **Configuration → App → Share**. Every share action can be started by
 
-- Touchscreen buttons in the gallery
+- Buttons in the gallery
 - [GPIO (Raspberry Pi only)](./gpio.md)
-- Keyboard input
-- [API](../../reference/api.md), endpoint /api/share/...
+- Keyboard shortcuts
+- [API](../../reference/api.md), endpoint `/api/share/...`
+
+Buttons, keys and pins are assigned under [**Triggers**](./actions.md#triggers). A new share action needs a button there to show up in the gallery.
 
 ## Working Principle
 
@@ -14,7 +16,7 @@ The user can choose an item in the gallery to share or print. In the background,
 This way, sharing/printing works on all platforms for which a command is available.
 The photobooth app gets no feedback about the print job itself.
 
-If you print to a real printer, you can let the app check the printer before a job: set **Printer Name** and enable **Check If Printer Is Idle**. The print is then rejected while the printer is not idle (for example still printing or out of paper, depending on what the printer driver reports), so jobs don't pile up in the print queue. The printer name is also available as `{printer_name}` in the command.
+If you print to a real printer, you can let the app check the printer before a job: set **Printer Name** and enable **Check Printer Status**. The print is then rejected while the printer is not ready (for example still printing or out of paper, depending on what the printer driver reports), so jobs don't pile up in the print queue. The printer name is also available as `{printer_name}` in the command.
 
 Set **Max Shares** to limit the number of shares or prints (0 = unlimited).
 
@@ -22,10 +24,10 @@ The configured command is split into an executable and arguments; it is **not ru
 
 ## Example Setup to Print
 
-The configuration is made in the Admin Center -> Config -> Tab: Share.
+The configuration is made in the admin center under **Configuration → App → Share**.
 
-- Enable shareservice in general
-- Set a time to block new jobs. The user needs to wait this time until a new job can be triggered.
+- Turn on **Sharing Enabled**
+- Set a time to block new jobs (**Share Blocked Time**). The user needs to wait this time until a new job can be triggered.
 - The command to share or print is specific to your platform (Windows/Linux) and your setup.
 - In the command `{filename}` is replaced by the path of the image to print.
 - Test printing with a virtual PDF printer: <https://wiki.ubuntuusers.de/CUPS-PDF/>

@@ -112,10 +112,6 @@ export default defineConfig({
                             link: "/setup/configuration/synchronize",
                         },
                         {
-                            text: "Synchronize Legacy",
-                            link: "/setup/configuration/synchronizelegacy",
-                        },
-                        {
                             text: "QR Share Service",
                             link: "/setup/configuration/qrshareservice",
                         },

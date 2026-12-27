@@ -1,28 +1,35 @@
 # GPIO
 
-The photobooth supports Raspberry Pi GPIO to trigger certain events.
-Currently supported triggers are:
+The photobooth supports Raspberry Pi GPIO to trigger actions.
 
-- Capture actions (input)
-    - Picture, default GPIO 27, press
-    - Collage, default GPIO 22, press
-    - Animation, default GPIO 24, press
-    - Video, default GPIO 25, press
-    - Wigglegram, default GPIO 12, press
-- Job control (input, while a job is running)
-    - Confirm/continue, default GPIO 27, press
-    - Reject, default GPIO 22, press
-    - Abort, default GPIO 20, press
-- Share actions (input)
-    - Print most recent image, default GPIO 23, press
-- System pins (input)
-    - Shutdown host, default GPIO 17, hold 2 seconds
-    - Reboot host, default GPIO 18, hold 2 seconds
-- Digital output (via [plugin](../../reference/plugins.md))
-    - Light, default GPIO 2
-- Reserved otherwise [when using a UPS, controlled by dtoverlays](../../extras/ups.md).
+## Default Pins
+
+| Action                      | GPIO | Trigger on |
+| --------------------------- | ---- | ---------- |
+| **Capture actions**         |      |            |
+| Image                       | 27   | press      |
+| Collage                     | 22   | press      |
+| Animation                   | 24   | press      |
+| Video                       | 25   | press      |
+| Wigglegram                  | 12   | press      |
+| **Job control**             |      |            |
+| Confirm / continue          | 27   | press      |
+| Reject capture              | 22   | press      |
+| Abort job                   | 20   | press      |
+| **Share actions**           |      |            |
+| Print most recent image     | 23   | press      |
+| **System**                  |      |            |
+| Shut down the host          | 17   | long press |
+| Reboot the host             | 18   | long press |
+
+Job control pins are active while a job is running, so they can share a pin with a capture action. Shutdown and reboot need a pin of their own and a long press of two seconds. If a short and a long press are assigned to the same pin, the short press fires on release.
+
+Further pins:
+
+- Lights controlled by the GPIO Lights [plugin](../../reference/plugins.md), default GPIO 2. Enable it under **Configuration → GPIO Lights**.
+- Reserved [when using a UPS, controlled by dtoverlays](../../extras/ups.md):
     - Power loss detection, depending on setup, usually GPIO 6
-    - Cut power of UPS, depending on setup, usually GPIO 26
+    - Cut power of the UPS, depending on setup, usually GPIO 26
 
 Internally, the gpiozero Python library is used.
 
@@ -36,4 +43,4 @@ Example: To shut down the host, connect a button switch to GND and GPIO 17.
 
 ## Configure
 
-In the admin panel tab `hardwareinput` enable the GPIO feature in general. Then configure the GPIOs in the actions according to your wiring.
+In the admin center go to **Configuration → App → Triggers**, turn on **Enable GPIO bindings** and adjust the list of bindings to your wiring. Pins are given as BCM numbers. The editor warns about conflicting assignments.

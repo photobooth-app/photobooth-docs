@@ -58,14 +58,14 @@ In short, follow these steps
 - Visit the WLED website on the ESP and configure.
 - If you use exactly the same items listed in the BOM, you can start with the following files
     - Ringlight variant (all photobooth-app versions compatible)
-        - [wled_cfg](../assets/wled/wled-ringlight/wled_cfg.json) Using GPIO4 labelled D2
-        - [wled_presets](../assets/wled/wled-ringlight/wled_presets.json)
+        - [wled_cfg](/assets/wled/wled-ringlight/wled_cfg.json) Using GPIO4 labelled D2
+        - [wled_presets](/assets/wled/wled-ringlight/wled_presets.json)
     - 4x4 Matrix variant (new since version 9 and the updated 3D print reference photobooth)
-        - [wled_cfg](../assets/wled/wled-4x4matrix/wled_cfg.json) Using GPIO4
-        - [wled_presets](../assets/wled/wled-4x4matrix/wled_presets.json)
-        - [ledmap](../assets/wled/wled-4x4matrix/ledmap.json) Check the WLED documentation how to upload the ledmap on the device.
+        - [wled_cfg](/assets/wled/wled-4x4matrix/wled_cfg.json) Using GPIO4
+        - [wled_presets](/assets/wled/wled-4x4matrix/wled_presets.json)
+        - [ledmap](/assets/wled/wled-4x4matrix/ledmap.json) Check the WLED documentation how to upload the ledmap on the device.
 
-- In the photobooth-app, open the admin center, enable WLED in the WLED plugin configuration and select the serial port of the ESP.
+- In the photobooth-app's admin center go to **Configuration → WLED**, turn it on and select the serial port of the ESP.
 
 For more detailed instructions on the WLED device itself see the [WLED](https://kno.wled.ge/basics/getting-started/) website.
 
@@ -84,4 +84,4 @@ When the photobooth-app starts a countdown, takes a picture or captures a video,
 
 The presets 20, 21 and 22 are only used if **Use Separate Thrill Presets** is enabled in the WLED plugin configuration. Otherwise preset 2 is used for all countdowns.
 
-Define the presets on your own in the WLED webfrontend or use the presets/config from above. Once added, in the photobooth-app enable the WLED integration and enter the serial port of the WLED module in the photobooth-app's config. Check the logs on startup whether the module is detected correctly.
+Define the presets on your own in the WLED webfrontend or use the presets/config from above. Once added, enable the WLED integration in the app as described above. Check the logs on startup whether the module is detected correctly.
