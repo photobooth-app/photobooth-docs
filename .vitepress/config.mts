@@ -197,8 +197,8 @@ export default defineConfig({
         },
 
         footer: {
-            message: "2026 - Crafted with care in the EU.",
-            copyright: "Donate via PayPal",
+            message: "2027 - Crafted with care in the EU.",
+            copyright: '<a href="https://www.paypal.com/donate/?hosted_button_id=8255Y566TBNEC">Donate via PayPal</a>',
         },
 
         socialLinks: [
