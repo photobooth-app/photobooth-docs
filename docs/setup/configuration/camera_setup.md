@@ -9,12 +9,11 @@ Connect your camera, close other apps using it and follow the link for your mode
 | Raspberry Pi Camera Modules | [`picamera2`](#picamera2)           | Raspberry Pi          |
 | DSLR                        | [`gphoto2`](#gphoto2)               | Linux, macOS          |
 | DSLR                        | [`digicamcontrol`](#digicamcontrol) | Windows               |
-| USB Webcams                 | [`pyav`](#webcam-pyav)              | Windows, Linux, macOS |
-| USB Webcams                 | [`v4l2`](#webcam-v4l2)              | Linux                 |
+| USB Webcams                 | [`webcam`](#webcam-pyav)            | Windows, Linux, macOS |
 | Olympus/OM System Wi-Fi     | [`olympus`](#olympus-wi-fi)         | Linux                 |
 | Wigglegram camera array     | [`wigglecam`](#wigglecam)           | Windows, Linux, macOS |
 
-For a USB webcam, start with **PyAV**. On Linux, **V4l2** also lets you switch to a higher resolution for stills. Choose one backend per webcam.
+For a USB webcam, use the **Webcam** backend. It can take photos in high resolution and record videos in a lower one. Add one backend per webcam.
 
 You can use one camera for all tasks or combine backends. For example, use a DSLR for still photos and a webcam for live preview and video.
 
@@ -79,7 +78,7 @@ Before the event, reassign each task to the intended hardware and save. Check fr
 
 ## Picamera2
 
-Camera modules are supported using picamera2, which is based on the new libcamera stack. Autofocus camera modules are supported.
+Raspberry Pi [camera modules](https://www.raspberrypi.com/documentation/accessories/camera.html) are supported using [picamera2](https://github.com/raspberrypi/picamera2), which is based on the new libcamera stack. Autofocus camera modules are supported.
 The app is tested with OEM cameras from the Raspberry Pi Foundation. Alternative modules might also work, but they are untested.
 
 Before you start using a camera in the app, ensure the camera is working properly using the libcamera stack:
@@ -129,9 +128,8 @@ Now finish the setup:
     - **Photo Resolution Height** = 2592
     - **Video Resolution Width** = 2304, sensor resolution in video mode
     - **Video Resolution Height** = 1296
-    - **Live Preview Resolution Width** = 1152, downsampled resolution for the live preview
-    - **Live Preview Resolution Height** = 648
-- The other settings are usually decent, but depending on your setup, you might increase the frame rates for a smoother live preview or enable **Optimized Lowlight Short Exposure**. It raises the gain before the exposure time gets longer, so moving people don't blur, at the cost of noisier images.
+    - **Preview Resolution Reduce Factor** = 2, scales the live preview and recordings down to 1152x648
+- The other settings are usually decent, but depending on your setup, you might raise **Live Preview Frame Rate** in the camera configuration for a smoother live preview or enable **Optimized Lowlight Short Exposure**. It raises the gain before the exposure time gets longer, so moving people don't blur, at the cost of noisier images.
 - [Assign the camera to its tasks](#add-and-assign-the-cameras), save and check the preview and photo.
 
 ### Other OEM and Third-Party Modules {#other-oem-third-party-modules}
@@ -178,9 +176,13 @@ If the autofocus fails, the camera can't take the picture. The app tries again, 
 
 [Assign the DSLR](#add-and-assign-the-cameras) and test the preview and a still photo.
 
-## Webcam PyAV
+## Webcam {#webcam-pyav}
 
-Add a **PyAV** backend and look under **Device Identifier** for your webcam. If it appears, skip the terminal commands and choose a supported resolution below.
+::: info
+The separate V4l2 backend was removed in favor of this PyAV-based backend. Feature parity was ensured before the removal, and existing V4l2 settings are converted automatically.
+:::
+
+The webcam backend reads the camera with [PyAV](https://github.com/PyAV-Org/PyAV) (FFmpeg). Add a **Webcam** backend and look under **Device Identifier** for your webcam. If it appears, skip the terminal commands and choose a supported resolution below.
 
 If the webcam is missing, check the USB connection and camera permissions. The following optional commands list devices and formats. On Debian or Raspberry Pi OS, install missing tools with `sudo apt install usbutils v4l-utils ffmpeg`. On Windows and macOS, the diagnostic commands require `ffmpeg` on your path. Replace `/dev/video0` or `Insta360 Link 2C` with the device you found.
 
@@ -210,27 +212,9 @@ ffmpeg -hide_banner -f avfoundation -list_devices true -i ""
 Now finish the setup:
 
 - Choose the camera from the suggestions under **Device Identifier**. If you type it by hand, use the DirectShow device name on Windows, the AVFoundation device name or index on macOS, or an index or device path such as `/dev/video0` on Linux. Prefer the suggestions: device numbers can change if you plug cameras in differently.
-- Set **Camera Resolution Width** and **Height** to a resolution the camera supports
-- Optionally set **Preview Resolution Reduce Factor** to scale down the live preview and videos, which saves CPU
-
-[Assign the webcam](#add-and-assign-the-cameras), save and check the preview and photo.
-
-## Webcam V4l2
-
-On Linux, check the USB connection (`sudo apt install usbutils` if `lsusb` is missing):
-
-```bash
-lsusb
-```
-
-`lsusb` lists the connected USB devices.
-
-Now finish the setup:
-
-- Add a camera backend of type **V4l2**
-- Choose the camera from the suggestions under **Device Identifier**
-- Set **Camera Resolution Width** and **Height** to a low resolution the camera supports. This resolution is used for the live preview and videos
-- With **Switch To High Resolution For Stills** the camera changes to the **High-Res Resolution** for photos
+- Set **Photo Resolution Width** and **Height** to a resolution the camera supports
+- **Video Resolution Width** and **Height** set the resolution for videos and the live preview. With `0` the camera stays at the photo resolution. A lower resolution saves CPU, but the camera takes a moment to switch for a photo
+- **Preview Resolution Reduce Factor** scales down the live preview and videos, which also saves CPU
 
 [Assign the webcam](#add-and-assign-the-cameras), save and check the preview and photo.
 
@@ -263,7 +247,7 @@ The setup, including calibration, is described in the [wigglegram camera chapter
 This backend is deprecated. digiCamControl has not been actively maintained for a long time. We keep the backend in the app for now but will remove it once digiCamControl stops working.
 :::
 
-The app is tested with a webcam in digiCamControl. In general, all [digiCamControl supported cameras](https://digicamcontrol.com/cameras) can be used.
+The app is tested with a webcam in [digiCamControl](https://digicamcontrol.com/). In general, all [digiCamControl supported cameras](https://digicamcontrol.com/cameras) can be used.
 If the camera supports live preview, a stream is created and used as the preview in the app.
 If the camera does not support live preview, consider setting up the app with two backends: one for stills, the other for preview/video.
 The main camera would be the DSLR to take high-quality images, while the live stream is captured from a secondary backend.

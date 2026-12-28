@@ -17,15 +17,7 @@ Choose [Raspberry Pi OS](#raspberry-pi-os-trixie), [Debian or Ubuntu](#other-deb
 - [Python](https://www.python.org/) 3.11 or later. Raspberry Pi OS Trixie (Python 3.13) and Bookworm (Python 3.11) meet this requirement. Older distributions like Ubuntu 22.04 ship with Python 3.10 and require you to install a newer version of Python first.
 - System: Raspberry Pi 4 or 5 recommended with the latest 64-bit OS (Raspberry Pi OS Trixie). More powerful hardware running Debian/Ubuntu or Windows works too. Raspberry Pi 3 could work but might be slow.
 - Screen: A touchscreen is highly recommended. The recommended minimum resolution is 1024x600.
-- Camera: You can use one or two cameras. Using two cameras lets you dedicate one camera to stills and one to live preview/video. Supported cameras:
-    - DSLR via [gphoto2](http://www.gphoto.org/proj/libgphoto2/support.php) on Linux and macOS
-    - DSLR via [digiCamControl](https://digicamcontrol.com/) on Windows
-    - Raspberry Pi [camera modules](https://www.raspberrypi.com/documentation/accessories/camera.html) via [picamera2](https://github.com/raspberrypi/picamera2).
-    - USB webcams via [linuxpy](https://github.com/tiagocoutinho/linuxpy) or PyAV/ffmpeg.
-    - Wi-Fi-enabled Olympus/OM System cameras via [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) on Linux.
-    - A multicamera array to capture [3D wigglegrams](../wigglegramcamera/index.md).
-
-    See the [camera setup](./configuration/camera_setup.md) for all backends and platforms.
+- Camera: See the [camera setup](./configuration/camera_setup.md) for the supported cameras.
 
 ## Raspberry Pi OS Trixie
 
