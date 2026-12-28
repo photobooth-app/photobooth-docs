@@ -35,6 +35,10 @@
   }
 }
 
+.VPHome .VPHomeFeatures {
+  padding-top: 16px;
+}
+
 /* Tour page: heading, video and rows of picture and text */
 .tour {
   max-width: 1040px;

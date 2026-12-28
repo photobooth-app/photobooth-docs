@@ -14,19 +14,19 @@ To skip one light, turn off **Enable** for that entry and save. The plugin keeps
 
 ## Choose when the lights switch
 
-| Event | When it runs |
-| --- | --- |
-| `on@start` | When the plugin starts, including after a service reload |
-| `on@countdown_start` | At the beginning of each countdown |
-| `off@after_capture` | When the app leaves the capture step, including between shots |
-| `off@after_finished` | When the whole job reaches the finished state |
+| Event                | When it runs                                                  |
+| -------------------- | ------------------------------------------------------------- |
+| `on@start`           | When the plugin starts, including after a service reload      |
+| `on@countdown_start` | At the beginning of each countdown                            |
+| `off@after_capture`  | When the app leaves the capture step, including between shots |
+| `off@after_finished` | When the whole job reaches the finished state                 |
 
 For a two-shot collage, choose the event pair that matches the effect you want.
 
-| Light | First countdown and shot | Between shots | Second countdown and shot | Processing | Finished |
-| --- | --- | --- | --- | --- | --- |
-| Per shot | On | Off | On | Off | Off |
-| Whole job | On | On | On | On | Off |
+| Light     | First countdown and shot | Between shots | Second countdown and shot | Processing | Finished |
+| --------- | ------------------------ | ------------- | ------------------------- | ---------- | -------- |
+| Per shot  | On                       | Off           | On                        | Off        | Off      |
+| Whole job | On                       | On            | On                        | On         | Off      |
 
 - **Per shot** uses the default pair `on@countdown_start` and `off@after_capture`.
 - **Whole job** uses `on@countdown_start` and `off@after_finished`. Remove `off@after_capture` from this entry so the light stays on between shots.
