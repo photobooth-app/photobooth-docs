@@ -14,6 +14,8 @@ Connect your camera, close other apps using it and follow the link for your mode
 | Olympus/OM System Wi-Fi     | [`olympus`](#olympus-wi-fi)         | Linux                 |
 | Wigglegram camera array     | [`wigglecam`](#wigglecam)           | Windows, Linux, macOS |
 
+For a USB webcam, start with **PyAV**. On Linux, **V4l2** also lets you switch to a higher resolution for stills. Choose one backend per webcam.
+
 You can use one camera for all tasks or combine backends. For example, use a DSLR for still photos and a webcam for live preview and video.
 
 ## Add and assign the cameras
@@ -130,7 +132,7 @@ Now finish the setup:
     - **Live Preview Resolution Width** = 1152, downsampled resolution for the live preview
     - **Live Preview Resolution Height** = 648
 - The other settings are usually decent, but depending on your setup, you might increase the frame rates for a smoother live preview or enable **Optimized Lowlight Short Exposure**. It raises the gain before the exposure time gets longer, so moving people don't blur, at the cost of noisier images.
-- Save the configuration
+- [Assign the camera to its tasks](#add-and-assign-the-cameras), save and check the preview and photo.
 
 ### Other OEM and Third-Party Modules {#other-oem-third-party-modules}
 
@@ -174,6 +176,8 @@ Check this [guide on how to disable `gvfs-gphoto2-volume-monitor`](../../help/fa
 
 If the autofocus fails, the camera can't take the picture. The app tries again, up to the configured **Capture Attempts**.
 
+[Assign the DSLR](#add-and-assign-the-cameras) and test the preview and a still photo.
+
 ## Webcam PyAV
 
 Add a **PyAV** backend and look under **Device Identifier** for your webcam. If it appears, skip the terminal commands and choose a supported resolution below.
@@ -185,7 +189,7 @@ If the webcam is missing, check the USB connection and camera permissions. The f
 ```bash [Linux]
 lsusb
 v4l2-ctl --list-devices
-v4l2-ctl -D -d /dev/video0 --list-formats
+v4l2-ctl -d /dev/video0 --list-formats-ext
 ffmpeg -hide_banner -f v4l2 -list_formats all -i /dev/video0
 ```
 
@@ -209,6 +213,8 @@ Now finish the setup:
 - Set **Camera Resolution Width** and **Height** to a resolution the camera supports
 - Optionally set **Preview Resolution Reduce Factor** to scale down the live preview and videos, which saves CPU
 
+[Assign the webcam](#add-and-assign-the-cameras), save and check the preview and photo.
+
 ## Webcam V4l2
 
 On Linux, check the USB connection (`sudo apt install usbutils` if `lsusb` is missing):
@@ -226,6 +232,8 @@ Now finish the setup:
 - Set **Camera Resolution Width** and **Height** to a low resolution the camera supports. This resolution is used for the live preview and videos
 - With **Switch To High Resolution For Stills** the camera changes to the **High-Res Resolution** for photos
 
+[Assign the webcam](#add-and-assign-the-cameras), save and check the preview and photo.
+
 ## Olympus Wi-Fi
 
 Wi-Fi-enabled Olympus (OM System) cameras are supported using the [olympus-wifi](https://github.com/joergmlpts/olympus-wifi) library (since v9.1).
@@ -241,6 +249,8 @@ Now finish the setup:
 - Set the **Device IP** of the camera. The default `192.168.0.10` is the address Olympus cameras usually use.
 - The live view is streamed via RTP/UDP to the local port `40000` by default. Allow the port in a firewall if one is active.
 - Increase the download timeout if transferring large images via Wi-Fi is slow.
+
+[Assign the camera](#add-and-assign-the-cameras) and test a capture over Wi-Fi.
 
 ## Wigglecam
 

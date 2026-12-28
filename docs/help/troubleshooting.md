@@ -20,38 +20,28 @@ cat /proc/meminfo
 
 ## Manually start the app
 
-If the service crashes, stop it and check for a remaining process. Use the final command only if the photobooth process is unresponsive. It forcibly stops all matching processes.
+First open <http://localhost:8000> on the booth. If the home screen appears, the app is already running. To restart it by hand, stop the existing copy first.
 
-```bash
-# stop the photobooth service (if installed)
-systemctl --user stop photobooth-app
+- **Started in a terminal or PowerShell** — press **Ctrl+C** in that window and wait for the prompt.
+- **Installed as a Linux service** — run `systemctl --user stop photobooth-app.service`. If the service keeps failing, check the [service logs](#gather-information-to-troubleshoot).
+- **Never started successfully** — go straight to the commands below.
 
-# check whether there is a process still running but not responsive:
-ps ax | grep photobooth
-
-# kill it
-pkill -9 -f photobooth
-```
-
-Manually start the app and watch the terminal.
-
-::: info
-The app uses the current directory as its data directory! Make sure to `cd` to the correct directory before starting.
-:::
+Use the same [data folder](../reference/datastorage.md) you used during installation. If you chose a different folder, adjust the path before running these commands. Watch the terminal for errors.
 
 ::: code-group
 
 ```bash [Linux and macOS]
-cd ~/photobooth-data
-photobooth
+cd ~/photobooth-data && photobooth
 ```
 
 ```powershell [Windows]
-Set-Location "$HOME\photobooth-data"
+Set-Location "$HOME\photobooth-data" -ErrorAction Stop
 py -m photobooth
 ```
 
 :::
+
+Leave the window open and reload <http://localhost:8000>. When you finish troubleshooting, press **Ctrl+C** before [restarting the Linux service](../setup/installation.md#start-stop-the-service) if you normally use one.
 
 If you need help interpreting an error, include the message in a [discussion](https://github.com/photobooth-app/photobooth-app/discussions).
 
@@ -63,5 +53,4 @@ Run only one instance of the app at a time. Devices such as USB cameras may allo
 [Errno 98] error while attempting to bind on address ('0.0.0.0', 8000): address already in use
 ```
 
-This usually happens when you start a second instance in the terminal while the app is already running as a background service.
-[Stop the service](#manually-start-the-app) and start the app manually again in the terminal.
+If <http://localhost:8000> opens the booth, use that copy or [stop it before restarting](#manually-start-the-app). If another application needs that port, try the booth on port `8001` from your data folder. Run `photobooth --port 8001` on Linux or macOS, or `py -m photobooth --port 8001` on Windows. Open <http://localhost:8001> and use the same port for the Admin Center and any local QR links. This change only applies to that launch.

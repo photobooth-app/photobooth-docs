@@ -11,7 +11,7 @@ Choose the method you used to install the app: [pipx](#update-with-pipx) (Linux 
 
 ## Stop the booth
 
-If the app runs as a service on Linux, stop it. If you started it in a terminal or PowerShell, press **Ctrl+C** there.
+If you started the app in a terminal or PowerShell, press **Ctrl+C** there. Only run the following command if you use the Linux service.
 
 ```sh
 systemctl --user stop photobooth-app.service
@@ -21,23 +21,25 @@ systemctl --user stop photobooth-app.service
 
 Copy the entire working directory to preserve your photos, settings and other app data. If you followed the installation guide, this directory is `~/photobooth-data/`.
 
-On Linux, you can create a backup, for example, with the following command:
+On Linux or macOS, copy the folder to a timestamped backup in your home directory. This works even if the terminal is still in `photobooth-data`.
 
 ```sh
-cp -r ~/photobooth-data photobooth-data_backup_$(date +%Y-%m-%d_%H-%M-%S)
+cp -R ~/photobooth-data ~/photobooth-data_backup_$(date +%Y-%m-%d_%H-%M-%S)
 ```
 
 Or zip the photobooth-data directory:
 
 ```sh
-zip -r photobooth-data_backup_$(date +%Y-%m-%d_%H-%M-%S).zip ~/photobooth-data
+(cd ~ && zip -r photobooth-data_backup_$(date +%Y-%m-%d_%H-%M-%S).zip photobooth-data)
 ```
 
 On Windows, copy the folder with PowerShell:
 
 ```powershell
-Copy-Item -Recurse "$HOME\photobooth-data" "$HOME\photobooth-data_backup_$(Get-Date -Format yyyy-MM-dd)"
+Copy-Item -Recurse "$HOME\photobooth-data" "$HOME\photobooth-data_backup_$(Get-Date -Format yyyy-MM-dd_HH-mm-ss)"
 ```
+
+Check that the backup contains your `database`, `config` and `media` folders. If you're already on v10, skip to the update instructions for [pipx](#update-with-pipx), [Windows](#upgrade-global) or [your own virtual environment](#upgrade-in-virtual-environment).
 
 ## From v9 to v10
 
@@ -72,6 +74,8 @@ Dependencies may need to be reinstalled in some versions. If you encounter any m
 pipx reinstall photobooth-app
 ```
 
+[Restart the booth](#start-the-booth-again) after the upgrade.
+
 ## Upgrade in virtual environment
 
 To upgrade to the latest release, use pip:
@@ -88,6 +92,8 @@ Start the upgrade:
 pip install --upgrade photobooth-app
 ```
 
+[Restart the booth](#start-the-booth-again) after the upgrade.
+
 ## Upgrade global
 
 This is how the [Windows installation](./installation.md#windows) works. To upgrade to the latest release, use pip in PowerShell:
@@ -98,7 +104,7 @@ py -m pip install --upgrade --prefer-binary photobooth-app
 
 ## Start the booth again
 
-Start the service, or [start the app by hand](./installation.md#stop-and-restart) as before.
+If you normally [start the app by hand](./installation.md#stop-and-restart), use the same commands as before. For the Linux service, run the following command.
 
 ```sh
 systemctl --user start photobooth-app.service
