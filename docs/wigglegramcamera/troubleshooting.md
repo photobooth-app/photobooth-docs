@@ -1,4 +1,4 @@
-# Troubleshooting
+# Wigglecam troubleshooting {#troubleshooting}
 
 ## Test the communication
 

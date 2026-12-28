@@ -1,6 +1,6 @@
 /* .vitepress/theme/custom.css */
 :root {
-  --vp-c-brand-1: #196cb0;
+  --vp-c-brand-1: #15629f;
   --vp-c-brand-2: #408ece;
   --vp-c-brand-3: #196cb0;
 }
@@ -58,6 +58,8 @@
 
 .tour a {
   color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .tour-video {
@@ -310,6 +312,14 @@
 
 .dark {
   --vp-c-brand-1: #88c6ff;
+}
+
+.custom-block.danger code {
+  color: #a12028;
+}
+
+.dark .custom-block.danger code {
+  color: #ff9ba7;
 }
 
 /* The QR code opens this standalone test directly on a phone. */

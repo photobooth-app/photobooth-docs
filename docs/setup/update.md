@@ -112,6 +112,12 @@ systemctl --user start photobooth-app.service
 
 Open the gallery to check that your photos are there, then take a test photo. If the app doesn't show up again, check the [troubleshooting](../help/troubleshooting.md) page.
 
+## Try a prerelease
+
+For a test installation, choose a published version from the [PyPI release history](https://pypi.org/project/photobooth-app/#history). In the [installation commands](./installation.md), replace just the package name `photobooth-app` with the exact version, for example `photobooth-app==10.0.0b5`. Keep the other options for your platform.
+
+Use a separate computer or Python environment and an empty data folder for the test. Starting a newer version in your event folder can migrate its settings and database. Check the version in the terminal at startup and read the [release notes](https://github.com/photobooth-app/photobooth-app/releases) for known limitations.
+
 ## Update to development versions
 
 Stable releases are usually published on [PyPI](https://pypi.org/project/photobooth-app/). Only update to development versions if asked to, or if you know what you are doing.
@@ -126,12 +132,6 @@ pip install --upgrade --force-reinstall git+https://github.com/photobooth-app/ph
 
 ```sh
 pipx install --force --system-site-packages git+https://github.com/photobooth-app/photobooth-app.git@main
-```
-
-Or to install a specific version using pipx:
-
-```sh
-pipx install --force --system-site-packages photobooth-app==10.0.0
 ```
 
 Or, if installed in a venv, activate it first:

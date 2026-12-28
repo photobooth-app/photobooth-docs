@@ -90,11 +90,11 @@ rpicam-hello
 
 If the preview opens, the camera works with libcamera. The app also needs the Picamera2 Python package available in its environment.
 If errors come up, fix the camera setup before using it.
-Find [installation instructions](https://www.raspberrypi.com/documentation/accessories/camera.html#installing-a-raspberry-pi-camera) directly from the Raspberry Pi Foundation or the camera manufacturer.
+Check the cable and connector against the [Raspberry Pi camera installation guide](https://www.raspberrypi.com/documentation/accessories/camera-software.html) or the camera manufacturer’s instructions.
 
 ### Set Up the Camera Module {#setup-the-camera-module}
 
-The latest [Camera Module 3](https://www.raspberrypi.com/products/camera-module-3/) is probably the best camera module to use in the app. It supports fast autofocus and comes with a native driver in Raspberry Pi OS.
+The [Camera Module 3](https://www.raspberrypi.com/products/camera-module-3/) supports fast autofocus and comes with a native driver in Raspberry Pi OS. The example below uses this module.
 
 The app switches between a high-resolution camera mode for stills and a lower-resolution camera mode for video/live preview.
 Time to find out which resolutions to use! Run the following command in a terminal:

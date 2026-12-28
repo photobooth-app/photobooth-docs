@@ -3,11 +3,11 @@ title: "Tour"
 layout: page
 ---
 
-<div class="tour">
+<main class="tour">
 <h1>One evening with your photobooth</h1>
 <p>It's free, it's open source, and it works without internet access.</p>
 
-<video class="tour-video" controls loop muted playsinline preload="none" width="1920" height="1080" poster="../assets/photobooth-app-demo-poster.webp">
+<video aria-label="Photobooth demo from countdown to sharing" class="tour-video" controls loop muted playsinline preload="none" width="1920" height="1080" poster="../assets/photobooth-app-demo-poster.webp">
   <source src="../assets/photobooth-app-demo.mp4" type="video/mp4" />
 </video>
 
@@ -48,4 +48,4 @@ layout: page
 </div>
 
 <p class="tour-next"><a href="/setup/">Get started →</a> &nbsp;·&nbsp; <a href="/tour/features">How does it compare? →</a></p>
-</div>
+</main>

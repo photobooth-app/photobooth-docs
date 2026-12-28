@@ -1,4 +1,4 @@
-# Synchronize Media Files (since v9)
+# Synchronize Media Files {#synchronize-media-files-since-v9}
 
 ## Set up the Synchronizer {#setup-the-synchronizer}
 

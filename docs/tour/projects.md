@@ -34,7 +34,7 @@ Additional information:
 
 It's meant for personal, non-commercial use but should survive being used by friends and family.
 
-![2025-04-04 10_42_32-Photo](https://github.com/user-attachments/assets/e6d42a6b-8be7-4ac4-9288-9d8f0a4ab48e)
+![Modular photobox by dtimes](https://github.com/user-attachments/assets/e6d42a6b-8be7-4ac4-9288-9d8f0a4ab48e)
 
 ### Projet de Boîtier pour Photobooth en Impression 3D made in Switzerland
 
@@ -47,9 +47,9 @@ Additional information:
 - Created by [cedric-Swiss](https://github.com/cedric-Swiss)
 - [Questions? Have a look in the show and tell section in GitHub discussions](https://github.com/photobooth-app/photobooth-app/discussions/369)
 
-![20241110_104317 - Copie](https://github.com/user-attachments/assets/48eae42a-eab4-4fdf-a107-9f85524e6d91){ width="300" }
-![20241110_104329 - Copie](https://github.com/user-attachments/assets/21bfef2a-9ff5-4ba2-becb-af5c871f13f3){ width="300" }
-![couv - Copie](https://github.com/user-attachments/assets/ecc80ecb-e76c-4334-b8b8-e7a151d2d3c5){ width="300" }
+![3D-printed Raspberry Pi enclosure by cedric-Swiss](https://github.com/user-attachments/assets/48eae42a-eab4-4fdf-a107-9f85524e6d91){ width="300" }
+![Another view of the printed photobooth enclosure](https://github.com/user-attachments/assets/21bfef2a-9ff5-4ba2-becb-af5c871f13f3){ width="300" }
+![Raspberry Pi photobooth enclosure project overview](https://github.com/user-attachments/assets/ecc80ecb-e76c-4334-b8b8-e7a151d2d3c5){ width="300" }
 
 ### Other photobooth-app projects
 

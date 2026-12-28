@@ -7,7 +7,7 @@ WLED is installed on inexpensive ESP8266/ESP32 modules to control NeoPixels like
 See an example using the 4x4 led matrix module:
 
 <figure>
-  <video controls playsinline>
+  <video controls playsinline aria-label="WLED matrix during still, wigglegram and video captures">
     <source src="../../assets/wled/wled-4x4-matrix-demo.mp4" type="video/mp4">
     <source src="../../assets/wled/wled-4x4-matrix-demo.webm" type="video/webm">
     </video>

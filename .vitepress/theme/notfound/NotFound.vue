@@ -15,10 +15,10 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="not-found">
+    <main class="not-found">
         <component :is="scene" v-if="scene" />
-        <noscript>404 · Page not found</noscript>
-    </div>
+        <noscript>404 · Page not found. <a href="/">Back to start</a></noscript>
+    </main>
 </template>
 
 <style scoped>

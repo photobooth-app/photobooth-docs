@@ -4,9 +4,11 @@ outline: [2, 3]
 
 # Installation 🔧
 
-[![current release](https://img.shields.io/pypi/v/photobooth-app)](https://pypi.org/project/photobooth-app/)
-
 Install [Photobooth-App](https://pypi.org/project/photobooth-app/) on the computer that will run the booth. You can try it without a camera, printer or [enclosure](https://github.com/photobooth-app/photobooth-3d).
+
+::: info Which version am I installing?
+These instructions describe **Photobooth-App 10**. The commands below install the latest stable version on [PyPI](https://pypi.org/project/photobooth-app/). If PyPI still lists 9.x as stable, the menus and camera settings differ. For a test booth, see [how to choose a v10 prerelease](./update.md#try-a-prerelease).
+:::
 
 Choose [Raspberry Pi OS](#raspberry-pi-os-trixie), [Debian or Ubuntu](#other-debian-ubuntu-systems), [Windows](#windows) or [macOS](#macos). If the app is already running, [take your first photo](#take-your-first-photo).
 

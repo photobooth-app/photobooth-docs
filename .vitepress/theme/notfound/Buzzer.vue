@@ -116,7 +116,6 @@ function press() {
                 v-else
                 type="button"
                 class="buzzer"
-                aria-label="Press the buzzer"
                 @click="press"
             >
                 Buzz
