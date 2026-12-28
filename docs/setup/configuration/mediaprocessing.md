@@ -18,7 +18,7 @@ Open **Configuration → App → Media Processing** for settings shared by all a
 | Full Image Quality | 90 | Adjust JPEG, WebP and AVIF quality for full-size output. Higher values generally produce larger files. |
 | Full Resampling Method | bicubic | Compare bilinear, bicubic and Lanczos on fine details such as hair or lettering. |
 | Preview Still Length / Thumbnail Still Length | 1200 / 400 px | Adjust the size of gallery previews and thumbnails independently of print output. |
-| Display Image Quality / Display Resampling Method | 85 / fast | Tune gallery loading speed and detail. The fast method uses JPEG decoder scaling or bilinear resizing. |
+| Display Image Quality / Display Resampling Method | 85 / bicubic | Tune gallery loading speed and detail. Bilinear is a little faster, but softer on fine details. |
 
 For a 6 × 4 inch print at 300 pixels per inch, aim for 1800 × 1200 pixels after cropping. Set **Full Still Length** to at least 1800 and check the canvas size for a collage. Print a [test photo](../../extras/printerexample.md) with the actual printer and paper. Compare new captures after changing settings because existing previews may still be cached.
 
